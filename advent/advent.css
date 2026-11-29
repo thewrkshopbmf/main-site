@@ -1,0 +1,112 @@
+/* When God Came Near (Advent devotional). Builds on the shared editorial system in /patterns/patterns.css.
+   Same light green palette as the rest of the site, with a muted gold accent for the season
+   and a serif reading face for the devotional prose. */
+body.wg-page {
+  --gold-warm: #9a7a45;
+  --gold-soft: #f3ead8;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+}
+
+/* ---------- landing ---------- */
+.wg-hero {
+  background: linear-gradient(180deg, #edf0e7 0%, #f6f4ec 100%);
+  padding: 4.5rem 0 3.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.wg-hero .pt-eyebrow { color: var(--gold-warm); }
+.wg-h1 {
+  font-family: var(--serif); font-weight: 400; letter-spacing: -.01em;
+  font-size: clamp(2.8rem, 8vw, 4.6rem); line-height: 1.02; margin: 0 0 1.1rem; color: var(--ink);
+}
+.wg-sub { font-family: var(--serif); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.45; color: var(--ash); margin: 0 0 1rem; max-width: 620px; }
+.wg-motto { font-style: italic; color: var(--gold-warm); margin: 0 0 1.75rem; font-family: var(--serif); font-size: 1.1rem; }
+.wg-promise { font-size: 0.85rem; color: var(--steel); margin: 1.1rem 0 0; }
+.pt-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.wg-welcome p { font-family: var(--serif); font-size: 1.12rem; line-height: 1.8; margin: 0 0 1.1rem; }
+.wg-welcome .pt-label { margin-bottom: 1rem; }
+.wg-five { list-style: none; counter-reset: five; padding: 0; margin: 0.5rem 0 1.6rem; border-top: 1px solid var(--line); }
+.wg-five li { counter-increment: five; display: grid; grid-template-columns: 2.2rem 1fr; gap: 0 .75rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.wg-five li::before { content: counter(five); grid-row: span 2; font-family: var(--serif); font-size: 1.4rem; color: var(--gold-warm); line-height: 1.2; }
+.wg-five strong { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.wg-five span { color: var(--ash); }
+
+.wg-prologue {
+  display: block; text-decoration: none; background: var(--gold-soft); border: 1px solid #e4d6b8;
+  border-radius: 10px; padding: 1.1rem 1.25rem; margin: 1.25rem 0 1.5rem;
+}
+.wg-prologue strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.3rem; margin: .2rem 0; }
+.wg-prologue em { font-style: normal; color: var(--steel); font-size: .92rem; }
+.wg-d { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-warm); }
+
+.wg-mvs { display: grid; gap: 1.1rem; }
+.wg-mv { display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem; background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 1.4rem 1.5rem; }
+.wg-mvnum { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); }
+.wg-mvhead h3 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; margin: .3rem 0 .4rem; color: var(--ink); }
+.wg-mvhead p { margin: 0; color: var(--ash); font-style: italic; }
+.wg-list { list-style: none; margin: 0; padding: 0; }
+.wg-list li + li { border-top: 1px solid var(--line); }
+.wg-list a { display: grid; grid-template-columns: 4.5rem 1fr auto; align-items: baseline; gap: .75rem; padding: .6rem 0; text-decoration: none; }
+.wg-list a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.wg-list strong { font-weight: 400; font-family: var(--serif); font-size: 1.08rem; }
+.wg-list .wg-opt strong { font-style: italic; color: var(--ash); }
+.wg-lock { display: none; font-style: normal; font-size: .78rem; color: var(--steel); white-space: nowrap; }
+.wg-list li.is-locked a { pointer-events: none; }
+.wg-list li.is-locked strong { color: var(--steel); }
+.wg-list li.is-locked .wg-lock { display: inline; }
+.wg-list li.is-today { background: var(--gold-soft); margin: 0 -.6rem; padding: 0 .6rem; border-radius: 6px; }
+
+/* ---------- reading pages ---------- */
+.wg-dayhead { background: linear-gradient(180deg, #edf0e7 0%, #f6f4ec 100%); padding: 3.25rem 0 2.25rem; border-bottom: 1px solid var(--line); }
+.wg-topline { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.wg-dayhead .pt-eyebrow { color: var(--gold-warm); margin: 0 0 .9rem; }
+.wg-count { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); }
+.wg-count span { font-size: .95rem; color: var(--steel); }
+.wg-title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1.1; margin: 0 0 .7rem; color: var(--ink); }
+.wg-tagline { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--ash); margin: 0 0 1.4rem; }
+.wg-scripture { margin: 0; font-size: 1.05rem; }
+.wg-scripture span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); margin-bottom: .25rem; }
+.wg-scripture a { font-weight: 700; }
+.wg-hint { font-size: .88rem; color: var(--steel); margin: .35rem 0 0; }
+
+.wg-body { padding-top: 2.5rem; padding-bottom: 3rem; }
+.wg-label { font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold-warm); margin: 0 0 1rem; }
+.wg-reading p { font-family: var(--serif); font-size: 1.16rem; line-height: 1.85; margin: 0 0 1.15rem; color: var(--ink); }
+.wg-respond { display: grid; gap: .9rem; margin: 2.5rem 0 1.5rem; }
+.wg-card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.35rem; }
+.wg-card p { margin: 0; font-size: 1.06rem; line-height: 1.7; }
+.wg-question { background: var(--parchment); border-color: transparent; }
+.wg-question p { font-family: var(--serif); font-size: 1.22rem; line-height: 1.5; }
+.wg-prayer { font-family: var(--serif); font-style: italic; }
+.wg-truth { text-align: center; padding: 2rem 1.25rem; margin: 2rem 0 1.5rem; border-top: 1px solid #e4d6b8; border-bottom: 1px solid #e4d6b8; }
+.wg-truth p { font-family: var(--serif); font-size: clamp(1.35rem, 3.4vw, 1.75rem); line-height: 1.4; margin: 0; color: var(--ink); }
+.wg-closing { text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--gold-warm); margin: 2rem 0; }
+
+.wg-tools { display: flex; gap: .6rem; justify-content: center; margin: 0 0 2rem; }
+.wg-tool { font: inherit; font-size: .88rem; background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
+.wg-tool:hover { background: var(--parchment); }
+
+.wg-pager { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.wg-pager a { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: .95rem 1.1rem; background: var(--white); }
+.wg-pager a:hover { border-color: var(--ink); }
+.wg-pager span { font-size: .8rem; color: var(--steel); display: block; }
+.wg-pager strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.08rem; margin: .15rem 0; }
+.wg-pager em { font-style: normal; font-size: .8rem; color: var(--gold-warm); }
+.wg-next { text-align: right; }
+.wg-pager a.is-locked { pointer-events: none; opacity: .55; }
+
+@media (max-width: 760px) {
+  .wg-mv { grid-template-columns: 1fr; gap: .75rem; }
+  .wg-list a { grid-template-columns: 3.6rem 1fr; }
+  .wg-list .wg-lock { grid-column: 2; }
+  .wg-pager { grid-template-columns: 1fr; }
+  .wg-next { text-align: left; }
+}
+
+@media print {
+  #site-header, footer, .wg-tools, .wg-pager, .pt-crumbs, .wg-hint { display: none !important; }
+  .wg-dayhead { background: none; padding: 0 0 1rem; }
+  .wg-card { border: none; padding: .4rem 0; }
+  .wg-reading p { font-size: 12pt; line-height: 1.6; }
+  .wg-body::after { content: "When God Came Near · TheWrkShop.com · © 2026 TheWrkShop"; display: block; margin-top: 2rem; font-size: 9pt; color: #555; text-align: center; }
+}

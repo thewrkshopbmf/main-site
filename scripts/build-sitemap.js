@@ -60,6 +60,7 @@ const RECURSIVE_PUBLIC_DIRS = [
   'belief',
   'prayer',
   'after-the-amen',
+  'advent',
   'patterns',
   'tools',
   'privacy',
@@ -271,6 +272,19 @@ async function main() {
   for (const dir of RECURSIVE_PUBLIC_DIRS) {
     const absDir = path.join(ROOT, dir);
     allUrls.push(...await walkPublicHtml(absDir, dir));
+  }
+
+  // 3) Advent readings stay out until they open (scripts/build-advent-release.js)
+  let adventLocked = new Set();
+  try {
+    const { pages } = JSON.parse(await fs.readFile(path.join(ROOT, 'content', 'advent', 'schedule.json'), 'utf-8'));
+    const today = todayCentralISO();
+    adventLocked = new Set(pages.filter(p => p.release > today).map(p => p.path));
+  } catch {}
+  for (let i = allUrls.length - 1; i >= 0; i--) {
+    const u = new URL(allUrls[i].loc);
+    const p = u.pathname.replace(/index\.html$/, '');
+    if (adventLocked.has(p)) allUrls.splice(i, 1);
   }
 
   const finalUrls = dedupeAndSort(allUrls);
