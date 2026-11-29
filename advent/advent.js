@@ -56,3 +56,32 @@
     b.addEventListener('click', function () { window.print(); });
   });
 })();
+
+// Go deeper: open a question, step through the walk, and the "let it go" box (nothing is stored).
+(function () {
+  document.querySelectorAll('.gd-ask').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!open));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+    });
+  });
+  document.querySelectorAll('.gd-next').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = document.querySelector('.gd-step[data-step="' + b.getAttribute('data-next') + '"]');
+      if (next) { next.hidden = false; b.hidden = true; next.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    });
+  });
+  var letgo = document.getElementById('gd-letgo');
+  if (letgo) {
+    letgo.addEventListener('click', function () {
+      var t = document.getElementById('gd-text');
+      if (!t.value.trim()) { t.focus(); return; }
+      t.classList.add('is-going');
+      setTimeout(function () {
+        t.value = ''; t.classList.remove('is-going'); t.hidden = true; letgo.hidden = true;
+        var after = document.querySelector('.gd-after'); if (after) after.hidden = false;
+      }, 1200);
+    });
+  }
+})();

@@ -114,6 +114,14 @@ function normalizeBlock(block) {
 
   if (type === 'flow') return normalizeFlowBlock(block);
 
+  // A plain link line, e.g. "Go deeper (3 min): …" pointing to a page on the site
+  if (type === 'link') {
+    const text = cleanString(block.text);
+    const href = cleanString(block.href);
+    if (!text || !/^(https:\/\/[^\s"'<>]+|\/[^\s"'<>]*)$/.test(href)) return text ? { type: 'paragraph', text } : null;
+    return { type, text, href };
+  }
+
   // A small "Source:" line under a claim, linking to where it comes from
   if (type === 'source') {
     const text = cleanString(block.text);
@@ -268,7 +276,7 @@ function normalizeDailyEntry(entry) {
 
 function blockToPlainText(block) {
   if (!block) return '';
-  if (block.type === 'paragraph' || block.type === 'callout' || block.type === 'quote' || block.type === 'subhead') {
+  if (block.type === 'paragraph' || block.type === 'callout' || block.type === 'quote' || block.type === 'subhead' || block.type === 'link') {
     return cleanString(block.text);
   }
   if (block.type === 'lines' || block.type === 'bullet_list' || block.type === 'numbered_list') {
@@ -324,6 +332,10 @@ function renderBlock(block) {
   }
 
   if (block.type === 'flow') return renderFlowHtml(block, escapeHtml);
+
+  if (block.type === 'link') {
+    return `<p class="daily-link-line"><a href="${escapeHtml(block.href)}">${escapeHtml(block.text)} →</a></p>`;
+  }
 
   if (block.type === 'source') {
     const label = block.href

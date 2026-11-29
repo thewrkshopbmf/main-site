@@ -28,7 +28,7 @@ SRC = os.path.join(ROOT, 'content', 'advent', 'when-god-came-near-master-v2.txt'
 OUT = os.path.join(ROOT, 'advent')
 SITE = 'https://thewrkshop.com'
 YEAR = 2026
-CSS_V = '1'
+CSS_V = '2'
 
 TITLE = 'When God Came Near'
 SUBTITLE = '25 Days to Discover Why Jesus Came—and Why It Changes Everything'
@@ -61,6 +61,22 @@ MOVEMENTS = [
 SECTION_HEADS = ['THE READING', 'THE QUESTION THAT FOLLOWS YOU', 'THE PRAYER', 'ONE PRACTICE', 'THE TRUTH TO CARRY']
 LABELS = {'THE READING': 'The Reading', 'THE QUESTION THAT FOLLOWS YOU': 'The Question That Follows You',
           'THE PRAYER': 'The Prayer', 'ONE PRACTICE': 'One Practice', 'THE TRUTH TO CARRY': 'The Truth to Carry'}
+
+
+DEEPER_DIR = os.path.join(ROOT, 'content', 'advent', 'deeper')
+
+
+def load_deeper():
+    out = {}
+    if os.path.isdir(DEEPER_DIR):
+        for f in sorted(os.listdir(DEEPER_DIR)):
+            if f.endswith('.json'):
+                d = json.load(open(os.path.join(DEEPER_DIR, f), encoding='utf-8'))
+                out[d['day']] = d
+    return out
+
+
+DEEPER = load_deeper()
 
 
 def esc(s):
@@ -332,9 +348,96 @@ def reading_page(r, prev, nxt):
           <p>{esc(r["truth"])}</p>
         </aside>
 
+        {deeper_card(n) if kind == 'day' else ''}
         {TOOLS}
 
         {pager(prev, nxt)}
+      </div>
+    </article>
+  </main>
+''' + FOOT
+
+
+def deeper_card(n):
+    d = DEEPER.get(n)
+    if not d:
+        return ''
+    return f'''<a class="wg-deeper" href="/advent/deeper/{d["slug"]}/">
+          <span class="wg-label">Go deeper · about 3 minutes</span>
+          <strong>{esc(d["link_text"])}</strong>
+          <em>A short conversation: pick the question that is yours.</em>
+        </a>'''
+
+
+def verse_html(v):
+    return f'<blockquote class="gd-verse"><p>{esc(v["text"])}</p><cite>{esc(v["ref"])} (NIV)</cite></blockquote>'
+
+
+def deeper_page(d):
+    n = d['day']
+    path = f'/advent/deeper/{d["slug"]}/'
+    title = f'{d["title"]} | When God Came Near | TheWrkShop'
+    desc = f'{d["intro"][0]} A three-minute conversation from Day {n} of When God Came Near, an Advent journey from TheWrkShop.'
+    if len(desc) > 165:
+        desc = f'{d["title"]}: a three-minute conversation from Day {n} of When God Came Near, TheWrkShop’s Advent journey.'
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": d['title'], "description": desc,
+          "url": SITE + path, "image": SITE + OG, "datePublished": release_date('day', n), "inLanguage": "en-US",
+          "isAccessibleForFree": True, "author": PUBLISHER, "publisher": PUBLISHER,
+          "isPartOf": {"@type": "CreativeWorkSeries", "name": TITLE, "url": SITE + '/advent/'}}
+    intro = ''.join(f'<p>{esc(p)}</p>' for p in d['intro'])
+    walk = ''
+    if d.get('walk'):
+        steps = []
+        for i, st in enumerate(d['walk']):
+            body = ''.join(f'<p>{esc(t)}</p>' for t in st['text'])
+            nxt = f'<button type="button" class="gd-next" data-next="{i + 1}">Next</button>' if i + 1 < len(d['walk']) else ''
+            steps.append(f'<li class="gd-step" data-step="{i}"{" hidden" if i else ""}><span class="wg-label">{esc(st["label"])}</span>{body}{verse_html(st["verse"])}{nxt}</li>')
+        walk = f'<ol class="gd-walk">{"".join(steps)}</ol>'
+    qs = []
+    for i, q in enumerate(d['questions']):
+        body = ''.join(f'<p>{esc(t)}</p>' for t in q['a'])
+        link = f'<p class="gd-link"><a href="{esc(q["link"]["href"])}">{esc(q["link"]["text"])} →</a></p>' if q.get('link') else ''
+        qs.append(f'''<div class="gd-q">
+            <button type="button" class="gd-ask" aria-expanded="false" aria-controls="gd-a{i}">{esc(q["q"])}</button>
+            <div class="gd-a" id="gd-a{i}" hidden>{body}{verse_html(q["verse"])}{link}</div>
+          </div>''')
+    rb = ''
+    if d.get('release_box'):
+        r = d['release_box']
+        rb = f'''<div class="gd-release">
+          <label for="gd-text">{esc(r["label"])}</label>
+          <textarea id="gd-text" rows="3" autocomplete="off" spellcheck="false"></textarea>
+          <button type="button" class="pt-btn pt-btn--ghost" id="gd-letgo">{esc(r["button"])}</button>
+          <p class="gd-after" hidden>{esc(r["after"])}</p>
+        </div>'''
+    return head(title, desc, path, ld) + f'''<body class="pt-page wg-page wg-day gd-page" data-release="{release_date('day', n)}">
+  <div id="site-header"></div>
+  <main>
+    <article>
+      <header class="wg-dayhead">
+        <div class="pt-narrow">
+          <nav class="pt-crumbs" aria-label="Breadcrumb"><a href="/advent/">When God Came Near</a> / <a href="{url('day', n)}">Day {n}</a> / Go deeper</nav>
+          <span class="pt-eyebrow">{esc(d["kicker"])}</span>
+          <h1 class="wg-title">{esc(d["title"])}</h1>
+        </div>
+      </header>
+      <div class="pt-narrow wg-body">
+        <section class="wg-reading">{intro}</section>
+        {walk}
+        <section class="gd-questions" aria-labelledby="gd-prompt">
+          <h2 id="gd-prompt" class="wg-label">{esc(d["prompt"])}</h2>
+          {"".join(qs)}
+        </section>
+        <aside class="wg-truth">
+          <h2 class="wg-label">{esc(d["step_label"])}</h2>
+          <p>{esc(d["step"])}</p>
+        </aside>
+        {rb}
+        <nav class="wg-pager" aria-label="Back to the reading">
+          <a class="wg-prev" href="{url('day', n)}"><span>← Back</span><strong>Day {n}: {esc(DAY_TITLES[n])}</strong><em>When God Came Near</em></a>
+          <a class="wg-next" href="/advent/"><span>All readings →</span><strong>Return to the contents</strong><em>When God Came Near</em></a>
+        </nav>
+        <p class="gd-note">Scripture quotations are from the NIV.</p>
       </div>
     </article>
   </main>
@@ -507,11 +610,15 @@ def main():
         page = reading_page(u, prev, nxt) if u['kind'] != 'reflection' else reflection_page(u, prev, nxt)
         write(slug(u['kind'], u['n']), page)
 
+    for d in DEEPER.values():
+        write(f'deeper/{d["slug"]}', deeper_page(d))
+
     schedule = [{"path": url(u['kind'], u['n']), "release": release_date(u['kind'], u['n']), "title": u['title']} for u in seq]
+    schedule += [{"path": f'/advent/deeper/{d["slug"]}/', "release": release_date('day', d['day']), "title": d['title']} for d in DEEPER.values()]
     with open(os.path.join(ROOT, 'content', 'advent', 'schedule.json'), 'w', encoding='utf-8') as fh:
         json.dump({"title": TITLE, "year": YEAR, "pages": schedule}, fh, ensure_ascii=False, indent=2)
         fh.write('\n')
-    print(f'Wrote {len(seq) + 1} pages to advent/ and content/advent/schedule.json')
+    print(f'Wrote {len(seq) + 1 + len(DEEPER)} pages to advent/ and content/advent/schedule.json')
 
 
 if __name__ == '__main__':

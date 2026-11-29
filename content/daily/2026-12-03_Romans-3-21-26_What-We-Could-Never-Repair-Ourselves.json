@@ -161,6 +161,11 @@
       "label": "When God Came Near",
       "blocks": [
         {
+          "type": "link",
+          "text": "Go deeper (about 3 minutes): How can God forgive and still be just?",
+          "href": "/advent/deeper/forgiven/"
+        },
+        {
           "type": "paragraph",
           "text": "Day 3 of 25 in When God Came Near, an Advent journey through Movement I: The Need. Every reading is at thewrkshop.com/advent."
         }

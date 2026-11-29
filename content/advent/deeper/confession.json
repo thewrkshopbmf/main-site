@@ -1,0 +1,66 @@
+{
+  "day": 2,
+  "slug": "confession",
+  "status": "draft for S to review",
+  "kicker": "Go deeper · Day 2 · About 3 minutes",
+  "title": "The Sin We’re Tempted to Hide",
+  "link_text": "Do I confess to God, or to someone?",
+  "intro": [
+    "The angel told Joseph to name Him Jesus, “because he will save his people from their sins” (Matthew 1:21).",
+    "Save us from them. Not help us hide them.",
+    "Most men know how to manage a sin. Fewer know how to bring one into the light."
+  ],
+  "prompt": "Which question is yours today?",
+  "questions": [
+    {
+      "q": "What is confession, really?",
+      "a": [
+        "Confession is agreeing with God about what is true.",
+        "Not groveling. Not a performance review. Not promising to do better first.",
+        "Just naming it. Out loud, to Him.",
+        "David knew what hiding costs: “When I kept silent, my bones wasted away through my groaning all day long” (Psalm 32:3).",
+        "And he knew what the light gives: “I said, ‘I will confess my transgressions to the LORD.’ And you forgave the guilt of my sin” (Psalm 32:5)."
+      ],
+      "verse": { "ref": "1 John 1:9", "text": "If we confess our sins, he is faithful and just and will forgive us our sins and purify us from all unrighteousness." }
+    },
+    {
+      "q": "Do I confess to God, or to a man?",
+      "a": [
+        "Both. For different reasons.",
+        "To God, for forgiveness. He is the One we have sinned against, and the One who forgives.",
+        "To a trusted brother, for healing. Some things lose their grip the moment another man knows.",
+        "Choose him carefully: someone who follows Jesus, keeps a confidence and will pray, not lecture. One man is enough to start.",
+        "If what you are carrying has hurt someone, talk with a pastor or a counselor about how to make it right."
+      ],
+      "verse": { "ref": "James 5:16", "text": "Therefore confess your sins to each other and pray for each other so that you may be healed. The prayer of a righteous person is powerful and effective." }
+    },
+    {
+      "q": "What if it’s the same sin again?",
+      "a": [
+        "Then you confess it again.",
+        "Grace is not running out on you. “His compassions never fail. They are new every morning” (Lamentations 3:22–23).",
+        "But a sin that keeps coming back is usually guarding something underneath it: a fear, a wound, a need.",
+        "Ask God what it is protecting. Then stop fighting it alone."
+      ],
+      "verse": { "ref": "Romans 8:1", "text": "Therefore, there is now no condemnation for those who are in Christ Jesus," },
+      "link": { "href": "/tools/pattern-finder/", "text": "Find the pattern underneath (Pattern Finder, 3–5 minutes)" }
+    },
+    {
+      "q": "What if I’ve hidden it so long that telling anyone feels impossible?",
+      "a": [
+        "Then start where it is safest. With God, tonight.",
+        "He already knows. Confession doesn’t inform Him. It frees you.",
+        "Then ask Him for one name. One man you could tell this week.",
+        "The longer something stays in the dark, the bigger it looks. In the light it is the size it really is, and it is covered."
+      ],
+      "verse": { "ref": "Proverbs 28:13", "text": "Whoever conceals their sins does not prosper, but the one who confesses and renounces them finds mercy." }
+    }
+  ],
+  "step_label": "One step",
+  "step": "Take a moment. Name it to God in one sentence. No explaining, no excuses. Then ask Him who your one brother is.",
+  "release_box": {
+    "label": "If it helps, write that sentence here. Nothing is saved or sent. When you are done, let it go.",
+    "button": "Let it go",
+    "after": "Gone. “As far as the east is from the west, so far has he removed our transgressions from us” (Psalm 103:12)."
+  }
+}
