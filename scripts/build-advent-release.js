@@ -1,0 +1,30 @@
+// When God Came Near (Advent): each reading opens on its date at 12:01 am Central.
+// Until then its address redirects to /advent/, where it shows "Opens Dec N".
+// The site rebuilds every night at 12:01 am Central, so readings open on their own.
+// The staging preview shows every reading so S can review ahead.
+import fs from 'fs/promises';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { todayCentralISO } from './shared/render-content.js';
+import { isStagingPreview } from './shared/seasonal.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const REDIRECTS = path.join(ROOT, '_redirects');
+
+const today = todayCentralISO();
+const { pages } = JSON.parse(await fs.readFile(path.join(ROOT, 'content', 'advent', 'schedule.json'), 'utf-8'));
+
+let lines = [];
+try { lines = (await fs.readFile(REDIRECTS, 'utf-8')).split('\n').filter(Boolean); } catch {}
+const ours = new Set(pages.flatMap(p => [p.path, p.path + 'index.html', p.path.replace(/\/$/, '')]));
+lines = lines.filter(l => !ours.has(l.split(/\s+/)[0]));
+
+const locked = isStagingPreview() ? [] : pages.filter(p => p.release > today);
+const rules = locked.flatMap(p => [p.path, p.path + 'index.html', p.path.replace(/\/$/, '')].map(u => `${u}   /advent/   302!`));
+
+// Rules go ahead of the catch-all "200" passthroughs so they apply.
+const isPassthrough = (l) => /\s200!?$/.test(l);
+const ordered = [...lines.filter(l => !isPassthrough(l)), ...rules, ...lines.filter(isPassthrough)];
+await fs.writeFile(REDIRECTS, ordered.join('\n') + '\n', 'utf-8');
+
+console.log(`Advent: ${pages.length - locked.length} of ${pages.length} readings open on ${today}${isStagingPreview() ? ' (staging preview: all open)' : ''}`);

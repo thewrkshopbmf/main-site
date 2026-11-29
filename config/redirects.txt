@@ -27,6 +27,7 @@
 /insert_content/*   /404.html   404!
 /config/*   /404.html   404!
 /netlify/*   /404.html   404!
+/scripts/advent/*   /404.html   404!
 /scripts/belief/*   /404.html   404!
 /scripts/firebase/*   /404.html   404!
 /scripts/infographics/*   /404.html   404!
@@ -36,6 +37,7 @@
 /scripts/prayer/*   /404.html   404!
 /scripts/shared/*   /404.html   404!
 /scripts/studies/*   /404.html   404!
+/scripts/build-advent-release.js   /404.html   404!
 /scripts/build-blog.js   /404.html   404!
 /scripts/build-daily.js   /404.html   404!
 /scripts/build-home.js   /404.html   404!
