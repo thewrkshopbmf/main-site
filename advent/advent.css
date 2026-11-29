@@ -110,3 +110,35 @@ body.wg-page {
   .wg-reading p { font-size: 12pt; line-height: 1.6; }
   .wg-body::after { content: "When God Came Near · TheWrkShop.com · © 2026 TheWrkShop"; display: block; margin-top: 2rem; font-size: 9pt; color: #555; text-align: center; }
 }
+
+/* ---------- go deeper ---------- */
+.wg-deeper { display: block; text-decoration: none; background: var(--gold-soft); border: 1px solid #e4d6b8; border-radius: 10px; padding: 1.1rem 1.3rem; margin: 0 0 1.75rem; }
+.wg-deeper .wg-label { margin: 0 0 .35rem; display: block; }
+.wg-deeper strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: var(--ink); }
+.wg-deeper em { font-style: normal; font-size: .9rem; color: var(--steel); }
+.wg-deeper:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+.gd-walk { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+.gd-step { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.35rem; margin-bottom: .8rem; }
+.gd-step p { margin: 0 0 .6rem; font-size: 1.06rem; line-height: 1.7; }
+.gd-next, .gd-ask { font: inherit; cursor: pointer; }
+.gd-next { margin-top: .4rem; background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: .45rem 1.1rem; font-size: .9rem; }
+.gd-verse { margin: .9rem 0 .2rem; padding: .7rem 1rem; border-left: 3px solid var(--gold-warm); background: var(--parchment); }
+.gd-verse p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1.6; }
+.gd-verse cite { display: block; margin-top: .35rem; font-style: normal; font-size: .82rem; color: var(--steel); }
+.gd-questions { margin: 2rem 0; }
+.gd-q { border-top: 1px solid var(--line); }
+.gd-q:last-child { border-bottom: 1px solid var(--line); }
+.gd-ask { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 1rem 2rem 1rem 0; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); position: relative; }
+.gd-ask::after { content: "+"; position: absolute; right: .25rem; top: .9rem; font-family: inherit; color: var(--gold-warm); font-size: 1.4rem; }
+.gd-ask[aria-expanded="true"]::after { content: "–"; }
+.gd-a { padding: 0 0 1.2rem; }
+.gd-a p { margin: 0 0 .7rem; font-size: 1.06rem; line-height: 1.7; }
+.gd-link a { font-weight: 700; }
+.gd-release { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.35rem; margin: 0 0 2rem; }
+.gd-release label { display: block; font-size: .95rem; color: var(--ash); margin-bottom: .6rem; }
+.gd-release textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.05rem; padding: .7rem; border: 1px solid var(--line); border-radius: 8px; margin-bottom: .7rem; resize: vertical; }
+.gd-release textarea.is-going { transition: opacity 1.2s ease; opacity: 0; }
+.gd-after { font-family: var(--serif); font-style: italic; color: var(--gold-warm); margin: .6rem 0 0; }
+.gd-note { font-size: .8rem; color: var(--steel); text-align: center; margin-top: 1.5rem; }
+@media print { .gd-ask::after, .gd-next, .gd-release { display: none !important; } .gd-a, .gd-step { display: block !important; } }

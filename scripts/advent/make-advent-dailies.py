@@ -117,12 +117,17 @@ def main():
         ]
         journey = [f'Day {n} of 25 in When God Came Near, an Advent journey through Movement {mv[0]}: {mv[1]}. '
                    f'Every reading is at thewrkshop.com/advent.']
+        if n in ba.DEEPER:
+            d = ba.DEEPER[n]
+            deeper_block = {"type": "link", "text": f'Go deeper (about 3 minutes): {d["link_text"]}', "href": f'/advent/deeper/{d["slug"]}/'}
         if n % 5 == 0:
             refl = reflections[n // 5 - 1]
             journey.append(f'Optional today: the Movement {mv[0]} reflection, “{refl["title"]},” to gather what you have discovered. '
                            f'Use it alone or with a friend: thewrkshop.com/advent/reflection-{n // 5}/')
-        sections.append({"key": "the_journey", "label": "When God Came Near",
-                         "blocks": [{"type": "paragraph", "text": t} for t in journey]})
+        blocks = [{"type": "paragraph", "text": t} for t in journey]
+        if n in ba.DEEPER:
+            blocks.insert(0, deeper_block)
+        sections.append({"key": "the_journey", "label": "When God Came Near", "blocks": blocks})
 
         entry = {
             "date": f'2026-12-{n:02d}',

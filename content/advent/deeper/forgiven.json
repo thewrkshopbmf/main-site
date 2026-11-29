@@ -1,0 +1,69 @@
+{
+  "day": 3,
+  "slug": "forgiven",
+  "status": "draft for S to review",
+  "kicker": "Go deeper · Day 3 · About 3 minutes",
+  "title": "How Can God Forgive and Still Be Just?",
+  "link_text": "How can God forgive and still be just?",
+  "intro": [
+    "When we are wronged, we want justice. When we are wrong, we want mercy.",
+    "God gives both. At the same time. In one place.",
+    "Walk through it in four steps."
+  ],
+  "walk": [
+    {
+      "label": "1 · The problem",
+      "text": ["Every one of us has fallen short. Not just the worst of us. All of us.", "That is not a mood. It is a verdict."],
+      "verse": { "ref": "Romans 3:23", "text": "for all have sinned and fall short of the glory of God," }
+    },
+    {
+      "label": "2 · The gift",
+      "text": ["Then comes the word nobody earns: freely.", "Justified means declared right. Not because we fixed ourselves, but because of what Jesus did."],
+      "verse": { "ref": "Romans 3:24", "text": "and all are justified freely by his grace through the redemption that came by Christ Jesus." }
+    },
+    {
+      "label": "3 · The cost",
+      "text": ["Free to us. Not free to Him.", "The penalty was not ignored. It was carried."],
+      "verse": { "ref": "Isaiah 53:5", "text": "But he was pierced for our transgressions, he was crushed for our iniquities; the punishment that brought us peace was on him, and by his wounds we are healed." }
+    },
+    {
+      "label": "4 · The verdict",
+      "text": ["So God is both: just, because sin was paid for, and the One who justifies, because He gives that payment to everyone who trusts Jesus.", "Justice kept. Mercy given. Both at the cross."],
+      "verse": { "ref": "Romans 3:26", "text": "he did it to demonstrate his righteousness at the present time, so as to be just and the one who justifies those who have faith in Jesus." }
+    }
+  ],
+  "prompt": "Where are you with this?",
+  "questions": [
+    {
+      "q": "I’ve trusted Christ, but I still feel guilty.",
+      "a": [
+        "Feelings are real. They are not the judge.",
+        "If you belong to Jesus, the verdict is already in, and it does not change on a bad day.",
+        "When the guilt comes back, answer it with what God has said, not with another round of trying harder."
+      ],
+      "verse": { "ref": "Romans 5:1", "text": "Therefore, since we have been justified through faith, we have peace with God through our Lord Jesus Christ," }
+    },
+    {
+      "q": "I believe it, but I keep trying to earn it.",
+      "a": [
+        "Most capable men do. Earning is what we know.",
+        "But a gift you pay for is no longer a gift.",
+        "Obedience still matters. It just moves from the price of His love to the response to it."
+      ],
+      "verse": { "ref": "Ephesians 2:8–9", "text": "For it is by grace you have been saved, through faith—and this is not from yourselves, it is the gift of God— not by works, so that no one can boast." }
+    },
+    {
+      "q": "I’m not sure I’ve ever really trusted Jesus.",
+      "a": [
+        "That is an honest place to stand, and a good one to say out loud.",
+        "Trusting Jesus means turning from running your own life and relying on Him: on His death for your sin and His life as your Lord.",
+        "There is no perfect wording. You can tell Him exactly where you are.",
+        "And you don’t have to sort this out alone. Talk with a pastor or a Christian friend, or reach out to us."
+      ],
+      "verse": { "ref": "2 Corinthians 5:21", "text": "God made him who had no sin to be sin for us, so that in him we might become the righteousness of God." },
+      "link": { "href": "/#contact", "text": "Reach out to TheWrkShop" }
+    }
+  ],
+  "step_label": "One step",
+  "step": "Take a moment and say it back to God in your own words: “Because of Jesus, the verdict on me is …” Then thank Him for what it cost."
+}

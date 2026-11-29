@@ -153,6 +153,11 @@
       "label": "When God Came Near",
       "blocks": [
         {
+          "type": "link",
+          "text": "Go deeper (about 3 minutes): Do I confess to God, or to someone?",
+          "href": "/advent/deeper/confession/"
+        },
+        {
           "type": "paragraph",
           "text": "Day 2 of 25 in When God Came Near, an Advent journey through Movement I: The Need. Every reading is at thewrkshop.com/advent."
         }

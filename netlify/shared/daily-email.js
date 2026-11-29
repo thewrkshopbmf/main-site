@@ -44,6 +44,12 @@ function blockHtml(block) {
       const tag = block.type === 'bullet_list' ? 'ul' : 'ol';
       return `<${tag} style="margin:0 0 12px;padding-left:22px;line-height:1.6;color:${C.text};">${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</${tag}>`;
     }
+    case 'link': {
+      const href = /^\//.test(block.href || '') ? `${SITE_URL}${block.href}` : (block.href || '');
+      return href
+        ? `<p style="${p}"><a href="${escapeHtml(href)}" style="color:${C.accent};font-weight:700;">${escapeHtml(block.text)} →</a></p>`
+        : `<p style="${p}">${escapeHtml(block.text)}</p>`;
+    }
     case 'flow':
       return Array.isArray(block.steps) ? renderFlowEmailHtml(block, escapeHtml) : '';
     default:
@@ -86,6 +92,7 @@ export function dailyBodyText(daily, url) {
     (sec.blocks || []).forEach(b => {
       if (b.type === 'flow' && Array.isArray(b.steps)) out.push(flowPlainText(b, { arrows: true }));
       else if (Array.isArray(b.items)) b.items.forEach(i => out.push((b.type === 'lines' ? '' : '• ') + clean(i)));
+      else if (b.type === 'link' && b.href) out.push(`${clean(b.text)}: ${/^\//.test(b.href) ? SITE_URL + b.href : b.href}`);
       else if (b.text) out.push((b.type === 'callout' ? (clean(b.prefix) || '👉') + ' ' : '') + clean(b.text));
     });
   });
