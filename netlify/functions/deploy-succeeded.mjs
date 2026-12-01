@@ -1,7 +1,7 @@
 // Netlify runs this automatically after every successful deploy.
 // When a production deploy puts a new Daily live, ping IndexNow (netlify/shared/indexnow.js) and
 // email it to the list, but never
-// before 5:30 am Central (the 12:01 am release waits for the 5:30 scheduled send).
+// before 6:30 am Central (the 12:01 am release waits for the 6:35 scheduled send).
 import { sendTodaysDaily } from '../shared/daily-list.js';
 import { sendThisWeekend } from '../shared/weekend-list.js';
 import { pingIndexNow } from '../shared/indexnow.js';
