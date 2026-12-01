@@ -10,6 +10,15 @@ const TO = 'steven@thewrkshop.com';
 export default async (req) => {
   const host = new URL(req.url).hostname;
   if (!host.startsWith('staging--')) return new Response('Not found', { status: 404 });
+  if (new URL(req.url).searchParams.has('check')) {
+    // Diagnostics only: what does Substack return to the site? Sends nothing.
+    try {
+      const r = await fetch('https://thewrkshop.substack.com/api/v1/archive?sort=new&limit=12', {
+        headers: { Accept: 'application/json', 'User-Agent': 'TheWrkShop Daily email (thewrkshop.com)' } });
+      const text = await r.text();
+      return Response.json({ status: r.status, type: r.headers.get('content-type'), start: text.slice(0, 300) }, { headers: { 'Cache-Control': 'no-store' } });
+    } catch (err) { return Response.json({ fetchError: err.message, cause: String(err.cause || '') }); }
+  }
   try {
     const daily = await fetchLiveDaily();
     const image = await fetchSubstackCover(daily.date);
