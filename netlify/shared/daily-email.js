@@ -100,8 +100,27 @@ export function dailyBodyText(daily, url) {
   return out.join('\n');
 }
 
-// Outer email layout: logo, title, content, footer.
-export function emailLayout({ title, preheader = '', bodyHtml, footerHtml = '' }) {
+// An image URL that every email app can show. Substack cover images are re-served as a
+// 1200px-wide JPEG (Substack's default can be WebP, which Outlook doesn't show).
+export function emailImageUrl(url) {
+  const s = String(url || '');
+  const m = s.match(/https(?::|%3A)(?:\/|%2F){2}substack-post-media\.s3\.amazonaws\.com(?:\/|%2F)[^?#\s]+/i);
+  if (m) {
+    const raw = decodeURIComponent(m[0]);
+    return `https://substackcdn.com/image/fetch/w_1200,c_limit,f_jpg,q_auto:good,fl_progressive:steep/${encodeURIComponent(raw)}`;
+  }
+  return /^https:\/\//.test(s) ? s : '';
+}
+
+// Full-width picture under the logo (e.g. the day's Substack cover), linked to the post.
+function heroImageHtml(image, href) {
+  if (!image || !image.src) return '';
+  const img = `<img src="${escapeHtml(image.src)}" width="600" alt="${escapeHtml(image.alt || '')}" style="display:block;width:100%;max-width:600px;height:auto;border:0;">`;
+  return `<tr><td style="padding:0;line-height:0;font-size:0;">${href ? `<a href="${escapeHtml(href)}">${img}</a>` : img}</td></tr>`;
+}
+
+// Outer email layout: logo, optional picture, title, content, footer.
+export function emailLayout({ title, preheader = '', bodyHtml, footerHtml = '', heroHtml = '' }) {
   return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title></head>
 <body style="margin:0;padding:0;background:${C.wash};">
@@ -112,6 +131,7 @@ export function emailLayout({ title, preheader = '', bodyHtml, footerHtml = '' }
       <tr><td align="center" style="background:${INK};padding:18px;">
         <a href="${SITE_URL}"><img src="${SITE_URL}/assets/images/thewrkshop-logo-transparent-trimmed.png" width="104" height="80" alt="TheWrkShop" style="display:block;border:0;"></a>
       </td></tr>
+      ${heroHtml}
       <tr><td style="padding:28px 28px 8px;font-family:Georgia,'Times New Roman',serif;font-size:17px;color:${C.text};">
         <h1 style="margin:0 0 10px;color:${INK};font-size:26px;line-height:1.25;">${escapeHtml(title)}</h1>
         ${bodyHtml}
@@ -125,7 +145,7 @@ export function emailLayout({ title, preheader = '', bodyHtml, footerHtml = '' }
 </body></html>`;
 }
 
-export function dailyEmail(daily, { url, unsubscribeUrl }) {
+export function dailyEmail(daily, { url, unsubscribeUrl, image }) {
   const title = clean(daily.title) || 'The Daily';
   const firstVerse = scripturesOf(daily)[0];
   const preheader = clean(daily.subtitle) || clean(daily.tagline) || (firstVerse ? `${clean(firstVerse.ref)} — ${clean(firstVerse.text)}` : '');
@@ -133,7 +153,7 @@ export function dailyEmail(daily, { url, unsubscribeUrl }) {
 <a href="${escapeHtml(unsubscribeUrl)}" style="color:${C.muted};">Unsubscribe</a> · <a href="${SITE_URL}/daily-archive.html" style="color:${C.muted};">Past Dailies</a> · <a href="https://thewrkshop.substack.com/subscribe" style="color:${C.muted};">TheWrkShop on Substack</a><br>— TheWrkShop`;
   return {
     subject: dailySubject(daily),
-    html: emailLayout({ title, preheader, bodyHtml: dailyBodyHtml(daily, url), footerHtml }),
+    html: emailLayout({ title, preheader, bodyHtml: dailyBodyHtml(daily, url), footerHtml, heroHtml: heroImageHtml(image, url) }),
     text: `${dailyBodyText(daily, url)}\n\n—\nYou're receiving The Daily because you signed up at thewrkshop.com.\nUnsubscribe: ${unsubscribeUrl}\nTheWrkShop on Substack: https://thewrkshop.substack.com/subscribe\n`
   };
 }
