@@ -130,11 +130,11 @@ export function dailyEmail(daily, { url, unsubscribeUrl }) {
   const firstVerse = scripturesOf(daily)[0];
   const preheader = clean(daily.subtitle) || clean(daily.tagline) || (firstVerse ? `${clean(firstVerse.ref)} — ${clean(firstVerse.text)}` : '');
   const footerHtml = `You're receiving The Daily because you signed up at thewrkshop.com.<br>
-<a href="${escapeHtml(unsubscribeUrl)}" style="color:${C.muted};">Unsubscribe</a> · <a href="${SITE_URL}/daily-archive.html" style="color:${C.muted};">Past Dailies</a><br>— TheWrkShop`;
+<a href="${escapeHtml(unsubscribeUrl)}" style="color:${C.muted};">Unsubscribe</a> · <a href="${SITE_URL}/daily-archive.html" style="color:${C.muted};">Past Dailies</a> · <a href="https://thewrkshop.substack.com/subscribe" style="color:${C.muted};">TheWrkShop on Substack</a><br>— TheWrkShop`;
   return {
     subject: dailySubject(daily),
     html: emailLayout({ title, preheader, bodyHtml: dailyBodyHtml(daily, url), footerHtml }),
-    text: `${dailyBodyText(daily, url)}\n\n—\nYou're receiving The Daily because you signed up at thewrkshop.com.\nUnsubscribe: ${unsubscribeUrl}\n`
+    text: `${dailyBodyText(daily, url)}\n\n—\nYou're receiving The Daily because you signed up at thewrkshop.com.\nUnsubscribe: ${unsubscribeUrl}\nTheWrkShop on Substack: https://thewrkshop.substack.com/subscribe\n`
   };
 }
 
