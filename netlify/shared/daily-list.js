@@ -98,8 +98,9 @@ export async function fetchSubstackCover(date) {
       signal: AbortSignal.timeout(8000)
     });
     if (!res.ok) return null;
-    const posts = await res.json();
-    const post = (Array.isArray(posts) ? posts : []).find(p =>
+    const body = await res.json();
+    const posts = Array.isArray(body) ? body : (Array.isArray(body && body.posts) ? body.posts : []);
+    const post = posts.find(p =>
       p && p.cover_image && p.post_date && centralNow(new Date(p.post_date)).date === date);
     const src = post ? emailImageUrl(post.cover_image) : '';
     return src ? { src, alt: String(post.title || '') } : null;
