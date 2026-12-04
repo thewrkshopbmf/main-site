@@ -93,7 +93,9 @@ function audioHtml(e, esc) {
 }
 
 // The Dailies a weekend post was drawn from: everything published in the 7 days up to the post.
-const SERIES_TITLE_RE = /^the battle before the battle$/i;
+// Series titles ("The Battle Before the Battle", "When God Came Near · Day 3") repeat every day,
+// so the list shows that day's subtitle instead.
+const SERIES_TITLE_RE = /^the battle before the battle$|\s[·\-–—|:]\s*day\s+\d+\s*$/i;
 function dailyName(d) {
   const t = String(d.title || '').trim();
   return (SERIES_TITLE_RE.test(t) && d.subtitle) ? String(d.subtitle).trim() : (t || String(d.subtitle || '').trim());
@@ -101,13 +103,18 @@ function dailyName(d) {
 function weekDailiesFor(post, dailies) {
   const end = post.date;
   const start = new Date(new Date(end + 'T12:00:00Z').getTime() - 6 * 864e5).toISOString().slice(0, 10);
-  return dailies
+  const week = dailies
     .filter(d => d.date >= start && d.date <= end && d.href)
-    .sort((a, b) => a.date.localeCompare(b.date))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  // A title shared by more than one day of the week (a series name) says nothing new: use the subtitle.
+  const counts = {};
+  week.forEach(d => { const t = dailyName(d).toLowerCase(); counts[t] = (counts[t] || 0) + 1; });
+  const nameFor = d => (counts[dailyName(d).toLowerCase()] > 1 && String(d.subtitle || '').trim()) ? String(d.subtitle).trim() : dailyName(d);
+  return week
     .map(d => ({
       date: d.date,
       day: new Date(d.date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }),
-      title: dailyName(d),
+      title: nameFor(d),
       verse_ref: d.verse_ref || '',
       href: d.href
     }));
