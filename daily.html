@@ -477,10 +477,13 @@
           el.setAttribute('datetime', d.date);
         }
 
-        if (d.title) document.getElementById('dTitle').textContent = d.title;
-        if (d.subtitle) {
+        // The day's own name leads; the series name ("When God Came Near · Day 4") sits underneath.
+        const leadTitle = cleanString(d.headline) || cleanString(d.subtitle) || cleanString(d.title);
+        const underTitle = cleanString(d.headline_sub) || (cleanString(d.title) !== leadTitle ? cleanString(d.title) : '');
+        if (leadTitle) document.getElementById('dTitle').textContent = leadTitle;
+        if (underTitle) {
           const sub = document.getElementById('dSubtitle');
-          sub.textContent = d.subtitle; sub.hidden = false;
+          sub.textContent = underTitle; sub.hidden = false;
         }
         if (d.tagline) {
           const tag = document.getElementById('dTagline');
