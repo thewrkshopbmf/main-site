@@ -596,7 +596,10 @@ async function writeEntryPage(tpl, e, prev, next, opts = {}) {
         : 'Scripture, reflection, and one clear step to live it out.',
       TITLE: escapeHtml(cleanString(e.headline) || e.title || 'Untitled'),
       SUBTITLE_HTML: (() => {
-        const sub = cleanString(e.headline) ? cleanString(e.headline_sub) : cleanString(e.subtitle);
+        // The day's own name leads; the series name ("When God Came Near · Day 4") sits underneath.
+        const lead = cleanString(e.headline) || cleanString(e.title);
+        const series = cleanString(e.title) !== lead ? cleanString(e.title) : '';
+        const sub = cleanString(e.headline) ? (cleanString(e.headline_sub) || series) : cleanString(e.subtitle);
         return sub ? `<span class="daily-subtitle" id="dSubtitle">${escapeHtml(sub)}</span>` : '';
       })(),
       TOPICS_HTML: topicsLineHtml(topicsFor(e)),

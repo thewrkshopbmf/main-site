@@ -307,7 +307,8 @@
               date: x.date,
               title: x.headline || x.subtitle || x.title || '',
               category: x.category || 'Daily Formation',
-              subtitle: x.headline ? (x.tagline || '') : '',
+              // The day's own name leads; the series name ("When God Came Near · Day 4") sits underneath.
+              subtitle: (x.title && x.title !== (x.headline || x.subtitle)) ? x.title : (x.headline ? (x.tagline || '') : ''),
               verse: x.verse_ref || '',
               topics: Array.isArray(x.topic_names) ? x.topic_names : (x.category ? [x.category] : []),
               href: (x.href && x.href.startsWith('/')) ? x.href : ('/' + (x.href || '').replace(/^\/+/, ''))
