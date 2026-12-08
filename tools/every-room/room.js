@@ -1,61 +1,12 @@
 /* The Every Room Check. Are you the same man in every room?
-   Seven rooms, one honest rating each, plus one closing question. Answers stay in this
-   browser tab (sessionStorage) and are never sent anywhere. Analytics: start/finish only. */
+   Nine rooms (tools/every-room/rooms-data.js), one honest rating each, plus one closing question. Answers stay in this
+   browser tab (sessionStorage). Only if he chooses "Ask the people who see you" are his room
+   ratings (never his hidden-room answer) saved with his invite, so he can compare. Analytics: start/finish only. */
 (function () {
   'use strict';
 
-  var ROOMS = [
-    {
-      id: 'home', name: 'At home', place: 'At home, with the people closest to you',
-      look: 'The people who know you best often get what’s left. Patience runs out at the front door, and the man everyone else gets never quite makes it home.',
-      verse: '“But as for me and my household, we will serve the LORD.”', ref: 'Joshua 24:15 (NIV)',
-      step: 'Tonight, ask one person at home: “What’s it like to be on the other side of me?” Then just listen. Don’t explain.',
-      res: { href: '/tools/pattern-finder/', label: 'The Pattern Finder', why: 'find the reaction that keeps showing up at home' }
-    },
-    {
-      id: 'work', name: 'At work', place: 'At work, around the people you lead or answer to',
-      look: 'You’re known for getting it done. But there may be a version of you built for the meeting: the shortcut, the short fuse, the image you protect.',
-      verse: '“Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.”', ref: 'Colossians 3:23 (NIV)',
-      step: 'Before your next meeting, take a moment and ask: “Who am I trying to impress in there?”',
-      res: { href: '/leadership/', label: 'Leadership & Culture', why: 'lead from who you are, not who you perform' }
-    },
-    {
-      id: 'church', name: 'At church', place: 'At church, among other believers',
-      look: 'You know the words. You know when to nod. Sunday you can be the easiest version of yourself to keep up, and the hardest to see past.',
-      verse: '“These people honor me with their lips, but their hearts are far from me.”', ref: 'Matthew 15:8 (NIV)',
-      step: 'This Sunday, tell one man one true thing about your week. Not the polished version.',
-      res: { href: '/tools/unexamined-heart/', label: 'The Unexamined Heart', why: 'a 2 Kings 5 reflection on what pride keeps covered' }
-    },
-    {
-      id: 'friends', name: 'With the guys', place: 'With your friends and the guys you trust most',
-      look: 'The guys get the jokes and the highlight reel. Nobody gets the weight. Being liked can quietly replace being known.',
-      verse: '“As iron sharpens iron, so one person sharpens another.”', ref: 'Proverbs 27:17 (NIV)',
-      step: 'Text one friend this week: “How are you really doing?” And when he asks back, answer honestly.',
-      res: { href: '/tools/sharpened/', label: 'Sharpened, Not Sheltered', why: 'what comes out of you when iron hits iron' }
-    },
-    {
-      id: 'online', name: 'Online', place: 'On your phone and online',
-      look: 'The phone is a room too. What you scroll, say and save tells the truth about what’s feeding you, and it’s the room with the fewest witnesses.',
-      verse: '“I will not look with approval on anything that is vile.”', ref: 'Psalm 101:3 (NIV)',
-      step: 'Tonight, put your phone in another room an hour before bed. Notice what you reach for instead.',
-      res: { href: '/tools/what-feeds-it/', label: 'What’s Feeding It?', why: 'a private self-check on what you let in' }
-    },
-    {
-      id: 'alone', name: 'Alone', place: 'Alone, when no one is watching',
-      look: 'When no one is watching, the real man shows up. This is where drift starts, long before anyone else can see it.',
-      verse: '“Search me, God, and know my heart; test me and know my anxious thoughts.”', ref: 'Psalm 139:23 (NIV)',
-      step: 'Before bed tonight, take a moment and pray Psalm 139:23 out loud. Ask God to show you one thing, and write it down.',
-      res: { href: '/tools/invisible-life/', label: 'The Invisible Life', why: 'the life everyone sees is built by the life no one sees' }
-    },
-    {
-      id: 'pressure', name: 'Under pressure', place: 'Under pressure, when things go wrong',
-      look: 'Pressure doesn’t create who you are. It reveals it. The reaction shows up before the man you want to be has a chance to.',
-      verse: '“Everyone should be quick to listen, slow to speak and slow to become angry.”', ref: 'James 1:19 (NIV)',
-      step: 'The next time pressure hits, take a moment before you answer. Name what you feel before you act on it.',
-      res: { href: '/tools/interruption-lab/', label: 'The Pattern Interruption Lab', why: 'practice the pause before you need it' }
-    }
-  ];
-  var SCALE = ['Not even close', 'Some days', 'About half the time', 'Most of the time', 'Every time'];
+  var ROOMS = window.TWS_ROOMS || [];
+  var SCALE = window.TWS_ROOM_SCALE || [];
   // For the man who'd be fine if someone walked in on any room, or whose rooms are all strong:
   // the danger at the top. Success is one of the greatest gateways for the evil one.
   var SUMMIT = {
@@ -80,13 +31,13 @@
   var NONE = -1; // "none of them" on the last question
 
   var N = ROOMS.length;
-  var KEY = 'tws.everyRoom.v1';
+  var KEY = 'tws.everyRoom.v2';
   var SHARE_URL = 'https://thewrkshop.com/tools/every-room/';
 
   var app = document.getElementById('erApp');
   var st = fresh();
 
-  function fresh() { return { stage: 'intro', step: 0, answers: {}, hidden: null }; }
+  function fresh() { return { stage: 'intro', step: 0, answers: {}, hidden: null, askName: '', invite: null }; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -110,14 +61,21 @@
     return { max: max, min: min, spread: max - min, gap: gap, best: best };
   }
 
+  function lookFors(r) {
+    var li = function (x) { return '<li>' + esc(x) + '</li>'; };
+    return '<div class="er-look"><div><b>At its best</b><ul>' + r.best.map(li).join('') + '</ul></div>' +
+      '<div><b>When it drifts</b><ul>' + r.drift.map(li).join('') + '</ul></div></div>';
+  }
+
   function render() {
     var html = '';
     if (st.stage === 'intro') {
       html =
-        '<h2 class="pt-h2">Seven rooms. One honest answer each.</h2>' +
-        '<p>Every man lives in more than one room: home, work, church, with his friends, on his phone, alone, under pressure. Most of us are a slightly different man in each.</p>' +
+        '<h2 class="pt-h2">Nine rooms. One honest answer each.</h2>' +
+        '<p>Every man lives in more than one room: home, work, church, with his friends, online, in private conversations, alone, in his own thoughts, under pressure. Most of us are a slightly different man in each.</p>' +
+        '<p>This isn’t about judging. It’s about knowing. Each room shows what it looks like at its best and when it drifts, so you have something real to measure against.</p>' +
         '<p>For each room, answer one question: <strong>“In this room, how much am I the man I say I am?”</strong> Answer for the last month, not your best day.</p>' +
-        '<p class="pt-muted">About 2 minutes. Private: your answers never leave this browser.</p>' +
+        '<p class="pt-muted">About 3 minutes. Private: your answers stay in this browser. At the end you can ask your wife, your kids or a friend to answer for the rooms they see.</p>' +
         '<div class="pt-actions">' + btn('Start the check →', 'start', 'pt-btn--ember') + '</div>';
     } else if (st.stage === 'rooms') {
       var r = ROOMS[st.step];
@@ -125,6 +83,7 @@
         '<div class="pt-tool-top"><span class="pt-count">Room ' + (st.step + 1) + ' of ' + N + '</span></div>' +
         '<div class="pt-track" aria-hidden="true"><div style="width:' + (st.step / (N + 1) * 100) + '%"></div></div>' +
         '<h2 class="pt-h2">' + esc(r.place) + '</h2>' +
+        lookFors(r) +
         '<fieldset class="pt-fieldset"><legend class="pt-legend">How much am I the man I say I am here?</legend>' +
         SCALE.map(function (c, i) {
           return '<label class="pt-option"><input type="radio" name="answer" value="' + (i + 1) + '"' + (st.answers[st.step] === i + 1 ? ' checked' : '') + '>' + esc(c) + '</label>';
@@ -147,6 +106,7 @@
       html = renderResult();
     }
     app.innerHTML = html;
+    if (st.stage === 'result' && st.invite) askDone(st.invite);
   }
 
   function renderResult() {
@@ -169,7 +129,7 @@
     var summit = atTop ? renderSummit(st.hidden === NONE) : '';
 
     return '<span class="pt-eyebrow">Your Every Room Check</span>' +
-      '<h2 class="pt-h2">Your widest gap: ' + esc(g.name.toLowerCase()) + '.</h2>' + headline +
+      '<h2 class="pt-h2">' + (res.spread === 0 ? 'Every room, the same answer.' : 'Your widest gap: ' + esc(g.name.toLowerCase()) + '.') + '</h2>' + headline +
       '<div class="pt-bars">' + ROOMS.map(function (r, i) {
         var v = st.answers[i];
         return '<div class="pt-bar-row' + (i === res.gap ? ' is-top' : '') + '"><div class="pt-bar-head">' + esc(r.name) +
@@ -186,12 +146,64 @@
         '<a class="pt-btn pt-btn--ghost" href="/join/?from=every-room">Get The Daily, free</a>' +
       '</div>' +
       '<div class="pt-callout"><p><strong>The same man in every room doesn’t happen alone.</strong> It happens with other men who see all of you. <a href="/get-known.html">Find an online group →</a></p></div>' +
-      '<h3 class="pt-h3" style="margin-top:1.75rem;">Send it to a brother</h3>' +
-      '<p class="pt-muted">Your answers aren’t included. Only the link, and your widest room if you choose.</p>' +
+      '<div class="er-ask pt-no-print" id="erAsk">' +
+        '<h3 class="pt-h3">Ask the people who see you</h3>' +
+        '<p>You see yourself from the inside. Your wife, your kids and your friends see you from the outside. Send them a link. They rate you only in the rooms they actually see (never your thoughts), and their answers come back to you, side by side with yours.</p>' +
+        '<p class="pt-muted">They never see your answers. Your hidden-room answer is never saved or shared. If you invite people, your room ratings are saved with your invite so you can compare.</p>' +
+        '<div class="pt-field"><label for="erName">Your first name <span class="pt-optional">(so they know who’s asking)</span></label><input id="erName" type="text" maxlength="40" autocomplete="given-name"></div>' +
+        '<div class="pt-field"><label for="erEmail">Your email <span class="pt-optional">(optional: we’ll email you when someone answers)</span></label><input id="erEmail" type="email" maxlength="254" autocomplete="email"></div>' +
+        '<div class="pt-hp" aria-hidden="true"><input id="erCompany" tabindex="-1" autocomplete="off"></div>' +
+        '<div class="pt-actions">' + btn('Create my invite link →', 'ask', 'pt-btn--ember') + '</div>' +
+        '<p class="pt-error" id="erAskErr" role="alert"></p>' +
+      '</div>' +
+      '<h3 class="pt-h3" style="margin-top:1.75rem;">Send the check to a brother</h3>' +
+      '<p class="pt-muted">So he can take it for himself. Your answers aren’t included. Only the link, and your widest room if you choose.</p>' +
       '<label class="pt-check" style="display:flex;gap:.5rem;align-items:center;margin:.25rem 0 0;"><input type="checkbox" id="erIncl"> Include my widest room</label>' +
       '<div class="pt-actions pt-no-print">' +
         btn('Share…', 'share', 'pt-btn--ghost') + btn('Copy message', 'copy', 'pt-btn--ghost') + btn('Print / save PDF', 'print', 'pt-btn--ghost') + btn('Start over', 'reset', 'pt-btn--ghost') +
       '</div><p class="pt-muted" id="erNote" role="status" aria-live="polite"></p>';
+  }
+
+  function askDone(d) {
+    var box = document.getElementById('erAsk');
+    var who = st.askName ? st.askName : 'I';
+    var msg = (st.askName ? st.askName + ' here. ' : '') + 'I took the Every Room Check, about being the same man in every room. Would you rate me honestly in the rooms you see? It takes 2 minutes and your answers come only to me: ' + d.invite_url;
+    box.innerHTML =
+      '<h3 class="pt-h3">Your invite link is ready</h3>' +
+      '<p>Send it to your wife, your kids, a friend or a coworker. Everyone can use the same link, and each answer comes back to you separately.</p>' +
+      '<p class="er-linkbox">' + esc(d.invite_url) + '</p>' +
+      '<div class="pt-actions">' +
+        '<a class="pt-btn pt-btn--ember" href="sms:?&body=' + encodeURIComponent(msg) + '">Text it</a>' +
+        '<a class="pt-btn pt-btn--ghost" href="mailto:?subject=' + encodeURIComponent('Would you answer this honestly for me?') + '&body=' + encodeURIComponent(msg) + '">Email it</a>' +
+        '<button class="pt-btn pt-btn--ghost" type="button" data-copy="' + esc(msg) + '">Copy message</button>' +
+      '</div>' +
+      '<div class="pt-callout"><p><strong>Save your answers link.</strong> This is where their answers show up next to yours. ' + (d.emailed ? 'We also emailed it to you.' : 'Bookmark it or email it to yourself. It’s the only way back.') + '</p>' +
+      '<p><a class="pt-btn pt-btn--ghost" href="' + esc(d.results_url) + '">Open my answers page →</a> <a class="pt-btn pt-btn--ghost" href="mailto:?subject=' + encodeURIComponent('My Every Room Check answers') + '&body=' + encodeURIComponent(d.results_url) + '">Email it to myself</a></p></div>' +
+      '<p class="pt-muted" id="erAskNote" role="status" aria-live="polite"></p>';
+    void who;
+  }
+
+  async function createInvite() {
+    var err = document.getElementById('erAskErr');
+    var name = (document.getElementById('erName').value || '').trim();
+    var email = (document.getElementById('erEmail').value || '').trim();
+    err.textContent = '';
+    if (!name) { err.textContent = 'Add your first name so they know who’s asking.'; return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'That email doesn’t look right. Fix it or leave it blank.'; return; }
+    var self = {};
+    ROOMS.forEach(function (r, i) { self[r.id] = st.answers[i]; });
+    var b = app.querySelector('[data-act="ask"]'); b.disabled = true; b.textContent = 'Creating…';
+    try {
+      var res = await fetch('/every-room/check', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ first_name: name, email: email, self: self, company: document.getElementById('erCompany').value }) });
+      var d = await res.json().catch(function () { return {}; });
+      if (!res.ok || !d.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
+      st.askName = name; st.invite = d; save();
+      askDone(d);
+      track('every_room_invite_created');
+    } catch (e) {
+      err.textContent = e.message; b.disabled = false; b.textContent = 'Create my invite link →';
+    }
   }
 
   function renderSummit(saidNone) {
@@ -215,7 +227,7 @@
     var incl = document.getElementById('erIncl');
     var g = ROOMS[result().gap];
     var mine = incl && incl.checked ? 'My widest gap: ' + g.name.toLowerCase() + '. ' : '';
-    return 'Are you the same man in every room? I took TheWrkShop’s Every Room Check. ' + mine + 'Two minutes, seven rooms, completely private: ' + SHARE_URL;
+    return 'Are you the same man in every room? I took TheWrkShop’s Every Room Check. ' + mine + 'Three minutes, nine rooms, completely private: ' + SHARE_URL;
   }
   function note(t) { var n = document.getElementById('erNote'); if (n) n.textContent = t; }
 
@@ -225,6 +237,13 @@
   });
 
   app.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-copy]');
+    if (c) {
+      var txt = c.getAttribute('data-copy');
+      var n = document.getElementById('erAskNote');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { if (n) n.textContent = 'Copied. Paste it into a text or email.'; });
+      return;
+    }
     var t = e.target.closest('[data-act]');
     if (!t) return;
     var act = t.getAttribute('data-act');
@@ -244,6 +263,7 @@
       }
     } else if (act === 'reset') { st = fresh(); try { sessionStorage.removeItem(KEY); } catch (e2) {} }
     else if (act === 'print') { window.print(); return; }
+    else if (act === 'ask') { createInvite(); return; }
     else if (act === 'copy') {
       var text = shareText();
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { note('Copied. Paste it into a text or email.'); track('share', { method: 'copy', content_type: 'every_room' }); });
