@@ -24,7 +24,9 @@ const EXCLUDED_ROOT_HTML = new Set([
 
 const EXCLUDED_RELATIVE_HTML = new Set([
   'pages/details/header.html',
-  'join/welcome/index.html' // shown only after a man confirms his /join sign-up (noindex)
+  'join/welcome/index.html', // shown only after a man confirms his /join sign-up (noindex)
+  'tools/every-room/ask/index.html', // private invite page (noindex)
+  'tools/every-room/results/index.html' // his private answers page (noindex)
 ]);
 
 // Folders that should never be crawled for sitemap URLs

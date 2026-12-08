@@ -6,22 +6,14 @@
   <title>The Every Room Check: Are You the Same Man in Every Room? | TheWrkShop</title>
   <link rel="stylesheet" href="/style.css"/>
   <link rel="stylesheet" href="/patterns/patterns.css"/>
-  <style>
-    .er-summit { margin:1.75rem 0 0; padding:1.25rem 1.35rem; background:#fbf3e4; border:1px solid #e8d6b6; border-left:5px solid #b47737; border-radius:6px; }
-    .er-summit .pt-h3 { color:#8a5524; }
-    .er-men { margin:1rem 0; }
-    .er-men summary { cursor:pointer; font-weight:700; color:#243d37; }
-    .er-men ol { margin:.75rem 0 0; padding-left:1.3rem; line-height:1.55; }
-    .er-men li { margin:0 0 .5rem; }
-    @media print { .er-men ol { display:block; } }
-  </style>
+  <link rel="stylesheet" href="/tools/every-room/every-room.css?v=1"/>
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico?v=2">
-  <meta name="description" content="A free 2-minute integrity check for men: rate seven rooms of your life, from home to alone to under pressure, and find where the gap is widest. Private: answers stay in your browser."/>
+  <meta name="description" content="A free 3-minute integrity check for men: rate nine rooms of your life, from home to your thoughts to under pressure, and find where the gap is widest. Private: answers stay in your browser."/>
   <link rel="canonical" href="https://thewrkshop.com/tools/every-room/"/>
   <meta property="og:site_name" content="TheWrkShop"/>
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="The Every Room Check"/>
-  <meta property="og:description" content="Are you the same man in every room? Two minutes, seven rooms, completely private."/>
+  <meta property="og:description" content="Are you the same man in every room? Three minutes, nine rooms. Then ask your wife, kids or friends how they see you."/>
   <meta property="og:url" content="https://thewrkshop.com/tools/every-room/"/>
   <meta property="og:image" content="https://thewrkshop.com/assets/og/site.png"/>
   <meta property="og:image:width" content="1200"/>
@@ -33,7 +25,7 @@
   "@type": "WebApplication",
   "name": "The Every Room Check",
   "url": "https://thewrkshop.com/tools/every-room/",
-  "description": "A free 2-minute reflection for men on integrity: rate seven rooms of your life and find where the gap between who you are and who you say you are is widest.",
+  "description": "A free 3-minute reflection for men on integrity: rate nine rooms of your life and find where the gap between who you are and who you say you are is widest.",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
@@ -56,7 +48,7 @@
         <nav class="pt-crumbs" aria-label="Breadcrumb"><a href="/resources.html">Resources</a> / The Every Room Check</nav>
         <span class="pt-eyebrow">The Every Room Check</span>
         <h1 class="pt-h1">Are you the <em>same man</em> in every room?</h1>
-        <p class="pt-lead">Most men don’t fall apart in public. They drift in private. Two minutes, seven rooms: find where the gap is widest, and one step to start closing it.</p>
+        <p class="pt-lead">Most men don’t fall apart in public. They drift in private. Three minutes, nine rooms: find where the gap is widest, one step to start closing it, and a way to ask the people who see you.</p>
       </div>
     </section>
 
@@ -65,7 +57,7 @@
         <div class="pt-tool-card" id="erApp" aria-live="polite">
           <noscript><p>The Every Room Check needs JavaScript turned on.</p></noscript>
         </div>
-        <p class="pt-note">Private by design: your answers stay in this browser tab and are never stored on a server or sent anywhere. This is a reflection, not a test or a diagnosis. It shows what you reported about the last month, not who you have to be.</p>
+        <p class="pt-note">Private by design: your answers stay in this browser tab. Nothing is saved unless you choose to invite others, and then only your room ratings (never your last answer). This is a reflection, not a test or a diagnosis. It shows what you reported about the last month, not who you have to be.</p>
       </div>
     </section>
 
@@ -99,6 +91,7 @@
   </footer>
 
   <script src="/script.js"></script>
-  <script src="/tools/every-room/room.js?v=2"></script>
+  <script src="/tools/every-room/rooms-data.js?v=1"></script>
+  <script src="/tools/every-room/room.js?v=3"></script>
 </body>
 </html>
