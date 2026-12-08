@@ -63,8 +63,8 @@
 
   function lookFors(r) {
     var li = function (x) { return '<li>' + esc(x) + '</li>'; };
-    return '<div class="er-look"><div><b>At its best</b><ul>' + r.best.map(li).join('') + '</ul></div>' +
-      '<div><b>When it drifts</b><ul>' + r.drift.map(li).join('') + '</ul></div></div>';
+    return '<div class="er-look"><div class="er-look-drift"><b>When it drifts</b><ul>' + r.drift.map(li).join('') + '</ul></div>' +
+      '<div class="er-look-best"><b>At its best</b><ul>' + r.best.map(li).join('') + '</ul></div></div>';
   }
 
   function render() {
@@ -73,8 +73,8 @@
       html =
         '<h2 class="pt-h2">Nine rooms. One honest answer each.</h2>' +
         '<p>Every man lives in more than one room: home, work, church, with his friends, online, in private conversations, alone, in his own thoughts, under pressure. Most of us are a slightly different man in each.</p>' +
-        '<p>This isn’t about judging. It’s about knowing. Each room shows what it looks like at its best and when it drifts, so you have something real to measure against.</p>' +
-        '<p>For each room, answer one question: <strong>“In this room, how much am I the man I say I am?”</strong> Answer for the last month, not your best day.</p>' +
+        '<p>This isn’t about judging. It’s about knowing.</p>' +
+        '<p>Each room shows two sides: what it looks like <strong>when it drifts</strong> and what it looks like <strong>at its best</strong>. Pick which side looks more like you. Answer for the last month, not your best day.</p>' +
         '<p class="pt-muted">About 3 minutes. Private: your answers stay in this browser. At the end you can ask your wife, your kids or a friend to answer for the rooms they see.</p>' +
         '<div class="pt-actions">' + btn('Start the check →', 'start', 'pt-btn--ember') + '</div>';
     } else if (st.stage === 'rooms') {
@@ -83,8 +83,9 @@
         '<div class="pt-tool-top"><span class="pt-count">Room ' + (st.step + 1) + ' of ' + N + '</span></div>' +
         '<div class="pt-track" aria-hidden="true"><div style="width:' + (st.step / (N + 1) * 100) + '%"></div></div>' +
         '<h2 class="pt-h2">' + esc(r.place) + '</h2>' +
+        '<p class="pt-legend" aria-hidden="true">Over the last month, which side looks more like you here?</p>' +
         lookFors(r) +
-        '<fieldset class="pt-fieldset"><legend class="pt-legend">How much am I the man I say I am here?</legend>' +
+        '<fieldset class="pt-fieldset"><legend class="pt-sr">Over the last month, which side looks more like you here?</legend>' +
         SCALE.map(function (c, i) {
           return '<label class="pt-option"><input type="radio" name="answer" value="' + (i + 1) + '"' + (st.answers[st.step] === i + 1 ? ' checked' : '') + '>' + esc(c) + '</label>';
         }).join('') + '</fieldset>' +
@@ -130,7 +131,7 @@
       else headline = '<p>There are <strong>' + res.spread + ' point' + (res.spread === 1 ? '' : 's') + '</strong> between your strongest room (' + esc(b.name.toLowerCase()) + ') and your hardest. That distance is the gap. It’s where a man drifts in private before anything falls apart in public.</p>';
     } else if (res.min === 5) {
       title = 'The same man in every room.';
-      headline = '<p>You answered “every time” in every room. Thank God for that. Read the next part slowly.</p>';
+      headline = '<p>You answered “mostly at its best” in every room. Thank God for that. Read the next part slowly.</p>';
     } else {
       title = 'Every room, the same answer.';
       if (res.max <= 2) headline = '<p>Every room is hard right now. That isn’t a verdict. It’s a starting point, and it’s exactly why you shouldn’t do this alone.</p>';
