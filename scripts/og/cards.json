@@ -42,6 +42,12 @@
     "tagline": "What are you still preserving?"
   },
   {
+    "out": "assets/og/every-room.png",
+    "eyebrow": "The Every Room Check",
+    "title": "Are you the same man in every room?",
+    "tagline": "Three minutes, nine rooms. Then ask the people who see you."
+  },
+  {
     "out": "assets/og/filter-lens.png",
     "eyebrow": "THE FILTER LENS · MOVEMENT ONE",
     "title": "What’s been shaping the way you see?",
@@ -82,6 +88,12 @@
     "eyebrow": "THE INVISIBLE LIFE",
     "title": "Built by the life no one sees.",
     "tagline": "Roots before fruit. Always."
+  },
+  {
+    "out": "assets/og/join.png",
+    "eyebrow": "Join TheWrkShop · Free",
+    "title": "Most men don’t fall apart in public. They drift in private.",
+    "tagline": "One Scripture, one hard question, one step. Free, every weekday morning."
   },
   {
     "out": "assets/og/kingdom-first.png",
@@ -193,9 +205,9 @@
   },
   {
     "out": "assets/og/site.png",
-    "eyebrow": "THEWRKSHOP",
-    "title": "Building Men of Purpose and Excellence",
-    "tagline": "Daily devotionals, leadership lessons, a podcast and resources rooted in Scripture."
+    "eyebrow": "TheWrkShop",
+    "title": "The work begins beneath the surface.",
+    "tagline": "The Daily: one Scripture, one hard question, one step. Free, every weekday morning."
   },
   {
     "out": "assets/og/speak-up-culture.png",
