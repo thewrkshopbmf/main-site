@@ -28,3 +28,7 @@ create index if not exists every_room_responses_check_idx on public.every_room_r
 comment on table public.every_room_responses is 'Answers from the people a man invited (wife, kids, friends). ratings: 1-5 per room or null for rooms they do not see. Shown only on his answers page.';
 alter table public.every_room_responses enable row level security;
 revoke all on public.every_room_responses from anon, authenticated;
+
+-- Applied 2026-12-08 (later): "tap what's true" version stores the tapped statements.
+alter table public.every_room_checks add column if not exists self_taps jsonb;
+alter table public.every_room_responses add column if not exists taps jsonb;
