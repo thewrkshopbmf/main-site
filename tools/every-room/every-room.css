@@ -41,3 +41,5 @@
   .er-cmp-row span:last-child { grid-column:2; margin-top:-.2rem; }
 }
 @media print { .er-men ol { display:block; } }
+.er-summit p { margin:0 0 .8rem; }
+.er-summit .pt-callout p { margin:0 0 .4rem; }
