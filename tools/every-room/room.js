@@ -31,20 +31,20 @@
   var NONE = -1; // "none of them" on the last question
 
   var N = ROOMS.length;
-  var KEY = 'tws.everyRoom.v2';
+  var KEY = 'tws.everyRoom.v3';
   var SHARE_URL = 'https://thewrkshop.com/tools/every-room/';
 
   var app = document.getElementById('erApp');
   var st = fresh();
 
-  function fresh() { return { stage: 'intro', step: 0, answers: {}, hidden: null, askName: '', invite: null }; }
+  function fresh() { return { stage: 'intro', step: 0, answers: {}, taps: {}, hidden: null, askName: '', invite: null }; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function load() {
     try {
       var s = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-      if (s && s.stage && typeof s.answers === 'object') st = s;
+      if (s && s.stage && typeof s.answers === 'object' && typeof s.taps === 'object') st = s;
     } catch (e) {}
   }
   function btn(label, act, cls) { return '<button class="pt-btn ' + (cls || '') + '" type="button" data-act="' + act + '">' + label + '</button>'; }
@@ -61,10 +61,20 @@
     return { max: max, min: min, spread: max - min, gap: gap, best: best };
   }
 
-  function lookFors(r) {
-    var li = function (x) { return '<li>' + esc(x) + '</li>'; };
-    return '<div class="er-look"><div class="er-look-drift"><b>When it drifts</b><ul>' + r.drift.map(li).join('') + '</ul></div>' +
-      '<div class="er-look-best"><b>At its best</b><ul>' + r.best.map(li).join('') + '</ul></div></div>';
+  var NONE_TAP = window.TWS_ROOM_NONE || 'none';
+  function tx(t) { return window.TWS_roomText(t, 'you'); }
+  function tapList(r, taps) {
+    taps = taps || [];
+    return '<fieldset class="pt-fieldset er-taps"><legend class="pt-sr">Tap everything that’s true of you here</legend>' +
+      r.items.map(function (it) {
+        return '<label class="pt-option"><input type="checkbox" name="tap" value="' + it.id + '"' + (taps.indexOf(it.id) !== -1 ? ' checked' : '') + '>' + esc(tx(it.t)) + '</label>';
+      }).join('') +
+      '<label class="pt-option er-none"><input type="checkbox" name="tap" value="' + NONE_TAP + '"' + (taps.indexOf(NONE_TAP) !== -1 ? ' checked' : '') + '>None of these fit this month</label>' +
+      '</fieldset>';
+  }
+  function tappedIn(i, side) {
+    var taps = st.taps[i] || [];
+    return ROOMS[i].items.filter(function (it) { return it.side === side && taps.indexOf(it.id) !== -1; });
   }
 
   function render() {
@@ -74,7 +84,7 @@
         '<h2 class="pt-h2">Nine rooms. One honest answer each.</h2>' +
         '<p>Every man lives in more than one room: home, work, church, with his friends, online, in private conversations, alone, in his own thoughts, under pressure. Most of us are a slightly different man in each.</p>' +
         '<p>This isn’t about judging. It’s about knowing.</p>' +
-        '<p>Each room shows two sides: what it looks like <strong>when it drifts</strong> and what it looks like <strong>at its best</strong>. Pick which side looks more like you. Answer for the last month, not your best day.</p>' +
+        '<p>Each room lists six short statements. <strong>Tap everything that’s true of you over the last month</strong>: a normal week, not your best or worst day. If none of them fit, say so.</p>' +
         '<p class="pt-muted">About 3 minutes. Private: your answers stay in this browser. At the end you can ask your wife, your kids or a friend to answer for the rooms they see.</p>' +
         '<div class="pt-actions">' + btn('Start the check →', 'start', 'pt-btn--ember') + '</div>';
     } else if (st.stage === 'rooms') {
@@ -83,12 +93,9 @@
         '<div class="pt-tool-top"><span class="pt-count">Room ' + (st.step + 1) + ' of ' + N + '</span></div>' +
         '<div class="pt-track" aria-hidden="true"><div style="width:' + (st.step / (N + 1) * 100) + '%"></div></div>' +
         '<h2 class="pt-h2">' + esc(r.place) + '</h2>' +
-        '<p class="pt-legend" aria-hidden="true">Over the last month, which side looks more like you here?</p>' +
-        lookFors(r) +
-        '<fieldset class="pt-fieldset"><legend class="pt-sr">Over the last month, which side looks more like you here?</legend>' +
-        SCALE.map(function (c, i) {
-          return '<label class="pt-option"><input type="radio" name="answer" value="' + (i + 1) + '"' + (st.answers[st.step] === i + 1 ? ' checked' : '') + '>' + esc(c) + '</label>';
-        }).join('') + '</fieldset>' +
+        '<p class="pt-legend">Tap everything that’s true of you here.</p>' +
+        '<p class="pt-muted" style="margin-top:-.4rem;">Think about the last month: a normal week, not your best or worst day.</p>' +
+        tapList(r, st.taps[st.step]) +
         '<div class="pt-actions">' + btn('Back', 'back', 'pt-btn--ghost') + btn('Next →', 'next') + '</div>';
     } else if (st.stage === 'hidden') {
       html =
@@ -117,6 +124,20 @@
     return (st.hidden != null && st.hidden >= 0) ? st.hidden : null;
   }
 
+  function barLabel(i) {
+    var taps = st.taps[i] || [];
+    if (taps.indexOf(NONE_TAP) !== -1) return 'None fit';
+    var d = tappedIn(i, 'drift').length, b = tappedIn(i, 'best').length;
+    return (d ? d + ' drift' : '') + (d && b ? ' · ' : '') + (b ? b + ' best' : '');
+  }
+
+  function tappedNote(i) {
+    var d = tappedIn(i, 'drift');
+    if (!d.length) return '';
+    return '<div class="er-tapped"><p><strong>' + esc(ROOMS[i].name) + ': what you tapped</strong></p><ul>' +
+      d.map(function (it) { return '<li>' + esc(tx(it.t)) + '</li>'; }).join('') + '</ul></div>';
+  }
+
   function renderResult() {
     var res = result();
     var same = res.spread === 0;
@@ -131,7 +152,7 @@
       else headline = '<p>There are <strong>' + res.spread + ' point' + (res.spread === 1 ? '' : 's') + '</strong> between your strongest room (' + esc(b.name.toLowerCase()) + ') and your hardest. That distance is the gap. It’s where a man drifts in private before anything falls apart in public.</p>';
     } else if (res.min === 5) {
       title = 'The same man in every room.';
-      headline = '<p>You answered “mostly at its best” in every room. Thank God for that. Read the next part slowly.</p>';
+      headline = '<p>In every room, you tapped only the best side. Thank God for that. Read the next part slowly.</p>';
     } else {
       title = 'Every room, the same answer.';
       if (res.max <= 2) headline = '<p>Every room is hard right now. That isn’t a verdict. It’s a starting point, and it’s exactly why you shouldn’t do this alone.</p>';
@@ -148,7 +169,8 @@
     var deeper = g ? g.res : (atTop ? SUMMIT.res : { href: '/tools/pattern-finder/', label: 'The Pattern Finder', why: 'find the pattern behind your reactions' });
 
     var focus = g
-      ? '<h3 class="pt-h3">' + (same ? esc(g.name) + ': what it often looks like' : 'What it often looks like') + '</h3><p>' + esc(g.look) + '</p>' +
+      ? tappedNote(fi) +
+        '<h3 class="pt-h3">' + (same ? esc(g.name) + ': what it often looks like' : 'What it often looks like') + '</h3><p>' + esc(g.look) + '</p>' +
         '<p class="pt-quote">' + esc(g.verse) + '<br><span class="pt-small">' + esc(g.ref) + '</span></p>' +
         '<div class="pt-callout"><p><strong>One step this week</strong></p><p>' + esc(g.step) + '</p></div>'
       : '';
@@ -158,7 +180,7 @@
       '<div class="pt-bars">' + ROOMS.map(function (r, i) {
         var v = st.answers[i];
         return '<div class="pt-bar-row' + (i === fi ? ' is-top' : '') + '"><div class="pt-bar-head">' + esc(r.name) +
-          '<span>' + esc(SCALE[v - 1]) + '</span></div><div class="pt-bar" role="img" aria-label="' + esc(r.name) + ': ' + v + ' out of 5"><div style="width:' + (v / 5 * 100) + '%"></div></div></div>';
+          '<span>' + esc(barLabel(i)) + '</span></div><div class="pt-bar" role="img" aria-label="' + esc(r.name) + ': ' + v + ' out of 5"><div style="width:' + (v / 5 * 100) + '%"></div></div></div>';
       }).join('') + '</div>' +
       (atTop && !g ? summit + focus : focus + hiddenNote + summit) +
       '<h3 class="pt-h3" style="margin-top:1.75rem;">Go deeper</h3>' +
@@ -170,8 +192,8 @@
       '<div class="pt-callout"><p><strong>The same man in every room doesn’t happen alone.</strong> It happens with other men who see all of you. <a href="/get-known.html">Find an online group →</a></p></div>' +
       '<div class="er-ask pt-no-print" id="erAsk">' +
         '<h3 class="pt-h3">Ask the people who see you</h3>' +
-        '<p>You see yourself from the inside. Your wife, your kids and your friends see you from the outside. Send them a link. They rate you only in the rooms they actually see (never your thoughts), and their answers come back to you, side by side with yours.</p>' +
-        '<p class="pt-muted">They never see your answers. Your hidden-room answer is never saved or shared. If you invite people, your room ratings are saved with your invite so you can compare.</p>' +
+        '<p>You see yourself from the inside. Your wife, your kids and your friends see you from the outside. Send them a link. They tap what’s true of you in the rooms they actually see (never your thoughts), and their answers come back to you, side by side with yours.</p>' +
+        '<p class="pt-muted">They never see your answers. Your hidden-room answer is never saved or shared. If you invite people, what you tapped in each room is saved with your invite so you can compare.</p>' +
         '<div class="pt-field"><label for="erName">Your first name <span class="pt-optional">(so they know who’s asking)</span></label><input id="erName" type="text" maxlength="40" autocomplete="given-name"></div>' +
         '<div class="pt-field"><label for="erEmail">Your email <span class="pt-optional">(optional: we’ll email you when someone answers)</span></label><input id="erEmail" type="email" maxlength="254" autocomplete="email"></div>' +
         '<div class="pt-hp" aria-hidden="true"><input id="erCompany" tabindex="-1" autocomplete="off"></div>' +
@@ -189,7 +211,7 @@
   function askDone(d) {
     var box = document.getElementById('erAsk');
     var who = st.askName ? st.askName : 'I';
-    var msg = (st.askName ? st.askName + ' here. ' : '') + 'I took the Every Room Check, about being the same man in every room. Would you rate me honestly in the rooms you see? It takes 2 minutes and your answers come only to me: ' + d.invite_url;
+    var msg = (st.askName ? st.askName + ' here. ' : '') + 'I took the Every Room Check, about being the same man in every room. Would you answer honestly for the rooms where you see me? It takes 2 minutes and your answers come only to me: ' + d.invite_url;
     box.innerHTML =
       '<h3 class="pt-h3">Your invite link is ready</h3>' +
       '<p>Send it to your wife, your kids, a friend or a coworker. Everyone can use the same link, and each answer comes back to you separately.</p>' +
@@ -213,11 +235,12 @@
     if (!name) { err.textContent = 'Add your first name so they know who’s asking.'; return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'That email doesn’t look right. Fix it or leave it blank.'; return; }
     var self = {};
-    ROOMS.forEach(function (r, i) { self[r.id] = st.answers[i]; });
+    var selfTaps = {};
+    ROOMS.forEach(function (r, i) { self[r.id] = st.answers[i]; selfTaps[r.id] = st.taps[i] || []; });
     var b = app.querySelector('[data-act="ask"]'); b.disabled = true; b.textContent = 'Creating…';
     try {
       var res = await fetch('/every-room/check', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ first_name: name, email: email, self: self, company: document.getElementById('erCompany').value }) });
+        body: JSON.stringify({ first_name: name, email: email, self: self, self_taps: selfTaps, company: document.getElementById('erCompany').value }) });
       var d = await res.json().catch(function () { return {}; });
       if (!res.ok || !d.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
       st.askName = name; st.invite = d; save();
@@ -254,7 +277,16 @@
   function note(t) { var n = document.getElementById('erNote'); if (n) n.textContent = t; }
 
   app.addEventListener('change', function (e) {
-    if (e.target.name === 'answer') { st.answers[st.step] = Number(e.target.value); save(); }
+    if (e.target.name === 'tap') {
+      var boxes = app.querySelectorAll('input[name="tap"]');
+      if (e.target.value === NONE_TAP && e.target.checked) boxes.forEach(function (x) { if (x.value !== NONE_TAP) x.checked = false; });
+      if (e.target.value !== NONE_TAP && e.target.checked) boxes.forEach(function (x) { if (x.value === NONE_TAP) x.checked = false; });
+      var taps = [];
+      boxes.forEach(function (x) { if (x.checked) taps.push(x.value); });
+      st.taps[st.step] = taps;
+      st.answers[st.step] = window.TWS_roomScore(taps, ROOMS[st.step]);
+      save();
+    }
     if (e.target.name === 'hidden') { st.hidden = Number(e.target.value); save(); }
   });
 
@@ -276,7 +308,7 @@
       else st.stage = 'intro';
     } else if (act === 'next') {
       if (st.stage === 'rooms') {
-        if (st.answers[st.step] == null) { alertPick('Pick the answer that’s most true for the last month.'); return; }
+        if (st.answers[st.step] == null) { alertPick('Tap what’s true, or “None of these fit this month.”'); return; }
         if (st.step < N - 1) st.step++; else st.stage = 'hidden';
       } else if (st.stage === 'hidden') {
         if (st.hidden == null) { alertPick('Pick one room. Only you will see it.'); return; }
