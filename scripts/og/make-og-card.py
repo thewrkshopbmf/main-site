@@ -49,10 +49,10 @@ def render(eyebrow, title, tagline, out):
         while True:
             gf = font(SERIF_IT, gsize, 'Italic')
             gl = wrap(d, tagline, gf, max_w)
-            if title_h + 42 + len(gl) * int(gsize * 1.38) <= bottom - top or gsize <= 22:
+            if title_h + 52 + len(gl) * int(gsize * 1.38) <= bottom - top or gsize <= 22:
                 break
             gsize -= 2
-    block_h = title_h + (42 + len(gl) * int(gsize * 1.38) if gl else 0)
+    block_h = title_h + (52 + len(gl) * int(gsize * 1.38) if gl else 0)
 
     # center the block in the space between the eyebrow and the band
     y = top + max(0, (bottom - top - block_h) // 2)
@@ -60,7 +60,7 @@ def render(eyebrow, title, tagline, out):
         d.text((PAD - 3, y), line, font=tf, fill=INK)
         y += int(tsize * 1.12)
     if gl:
-        y += 14
+        y += 24
         d.rectangle([PAD, y, PAD + 84, y + 3], fill=ACCENT)
         y += 28
         for line in gl:
