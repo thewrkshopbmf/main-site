@@ -15,7 +15,7 @@
 
   function lookFors(r) {
     var li = function (x) { return '<li>' + esc(x) + '</li>'; };
-    return '<div class="er-look"><div><b>At its best</b><ul>' + r.best.map(li).join('') + '</ul></div><div><b>When it drifts</b><ul>' + r.drift.map(li).join('') + '</ul></div></div>';
+    return '<div class="er-look"><div class="er-look-drift"><b>When it drifts</b><ul>' + r.drift.map(li).join('') + '</ul></div><div class="er-look-best"><b>At its best</b><ul>' + r.best.map(li).join('') + '</ul></div></div>';
   }
 
   function render(name) {
@@ -25,7 +25,7 @@
     document.title = name + ' asked you to be honest | TheWrkShop';
     app.innerHTML =
       '<form id="erForm" novalidate>' +
-      '<p>Answer only for the rooms where you actually see ' + esc(name) + '. If you don’t see him somewhere, choose “I don’t see him here.” It takes about 2 minutes.</p>' +
+      '<p>Each room shows two sides: what it looks like when it drifts and what it looks like at its best. For each room, pick which side looks more like ' + esc(name) + ' over the last month. If you don’t see him in a room, choose “I don’t see him here.” It takes about 2 minutes.</p>' +
       '<p>This isn’t about judging him. It’s about helping him see what he can’t see on his own. Be honest, and be kind. That’s a gift.</p>' +
       '<p class="pt-muted">Your answers go only to ' + esc(name) + '. He’ll see how you know him, and your name only if you add it.</p>' +
       '<h2 class="pt-h3" style="margin-top:1.5rem;">How do you know ' + esc(name) + '?</h2>' +
@@ -34,8 +34,9 @@
       }).join('') + '</div>' +
       '<div class="pt-field"><label for="erWho">Your first name <span class="pt-optional">(optional: leave blank and he’ll see only how you know him)</span></label><input id="erWho" maxlength="40" autocomplete="given-name"></div>' +
       ROOMS.map(function (r) {
-        return '<fieldset class="er-room"><legend class="pt-sr">' + esc(r.seen) + '</legend><h3 class="pt-h3">' + esc(r.seen) + '</h3>' + lookFors(r) +
-          '<p class="pt-legend">How much is he the man he says he is here?</p><div class="er-scale">' +
+        return '<fieldset class="er-room"><legend class="pt-sr">' + esc(r.seen) + ': over the last month, which side looks more like him?</legend><h3 class="pt-h3">' + esc(r.seen) + '</h3>' +
+          '<p class="pt-legend" aria-hidden="true">Over the last month, which side looks more like him here?</p>' + lookFors(r) +
+          '<div class="er-scale">' +
           SCALE.map(function (c, i) { return '<label class="pt-option"><input type="radio" name="r_' + r.id + '" value="' + (i + 1) + '">' + esc(c) + '</label>'; }).join('') +
           '<label class="pt-option er-skip"><input type="radio" name="r_' + r.id + '" value="">I don’t see him here</label></div></fieldset>';
       }).join('') +
