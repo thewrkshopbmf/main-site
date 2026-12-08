@@ -109,40 +109,61 @@
     if (st.stage === 'result' && st.invite) askDone(st.invite);
   }
 
+  // Which room the result should focus on. When every room got the same answer there is no
+  // "hardest room", so the focus is the room he'd least want walked in on, or none at all.
+  function focusRoom(res) {
+    if (res.spread > 0) return res.gap;
+    return (st.hidden != null && st.hidden >= 0) ? st.hidden : null;
+  }
+
   function renderResult() {
     var res = result();
-    var g = ROOMS[res.gap];
+    var same = res.spread === 0;
+    var fi = focusRoom(res);
+    var g = fi == null ? null : ROOMS[fi];
     var b = ROOMS[res.best];
-    var headline;
-    if (res.max <= 2) {
-      headline = '<p>Every room is hard right now. That isn’t a verdict. It’s a starting point, and it’s exactly why you shouldn’t do this alone.</p>';
-    } else if (res.spread <= 1 && res.min >= 4) {
-      headline = '<p>You’re close to the same man in every room. That’s rare, and it’s worth guarding. Even so, your hardest room is where drift would start.</p>';
+    var title, headline;
+    if (!same) {
+      title = 'Your widest gap: ' + esc(g.name.toLowerCase()) + '.';
+      if (res.max <= 2) headline = '<p>Every room is hard right now. That isn’t a verdict. It’s a starting point, and it’s exactly why you shouldn’t do this alone.</p>';
+      else if (res.spread <= 1 && res.min >= 4) headline = '<p>You’re close to the same man in every room. That’s rare, and it’s worth guarding. Even so, ' + esc(g.name.toLowerCase()) + ' is where drift would start.</p>';
+      else headline = '<p>There are <strong>' + res.spread + ' point' + (res.spread === 1 ? '' : 's') + '</strong> between your strongest room (' + esc(b.name.toLowerCase()) + ') and your hardest. That distance is the gap. It’s where a man drifts in private before anything falls apart in public.</p>';
+    } else if (res.min === 5) {
+      title = 'The same man in every room.';
+      headline = '<p>You answered “every time” in every room. Thank God for that. Read the next part slowly.</p>';
     } else {
-      headline = '<p>There are <strong>' + res.spread + ' point' + (res.spread === 1 ? '' : 's') + '</strong> between your strongest room (' + esc(b.name.toLowerCase()) + ') and your hardest. That distance is the gap. It’s where a man drifts in private before anything falls apart in public.</p>';
+      title = 'Every room, the same answer.';
+      if (res.max <= 2) headline = '<p>Every room is hard right now. That isn’t a verdict. It’s a starting point, and it’s exactly why you shouldn’t do this alone.</p>';
+      else headline = '<p>No single room stands out. That can mean real consistency, or it can mean you answered from the surface. Only you know which.</p>';
     }
-    var hiddenNote = (st.hidden != null && st.hidden >= 0 && st.hidden !== res.gap)
+    if (same && g) headline += '<p>You named the room you’d least want someone to walk in on: <strong>' + esc(g.name.toLowerCase()) + '</strong>. Start there.</p>';
+
+    var hiddenNote = (!same && st.hidden != null && st.hidden >= 0 && st.hidden !== res.gap)
       ? '<div class="pt-callout"><p><strong>Pay attention to this too.</strong> You rated ' + esc(g.name.toLowerCase()) + ' lowest, but the room you’d least want someone to walk in on is <strong>' + esc(ROOMS[st.hidden].name.toLowerCase()) + '</strong>. The room we hide is usually the room that’s shaping us. <a href="' + ROOMS[st.hidden].res.href + '">' + esc(ROOMS[st.hidden].res.label) + ' →</a></p></div>'
       : '';
 
     var atTop = st.hidden === NONE || (res.spread <= 1 && res.min >= 4);
     var summit = atTop ? renderSummit(st.hidden === NONE) : '';
+    var deeper = g ? g.res : (atTop ? SUMMIT.res : { href: '/tools/pattern-finder/', label: 'The Pattern Finder', why: 'find the pattern behind your reactions' });
+
+    var focus = g
+      ? '<h3 class="pt-h3">' + (same ? esc(g.name) + ': what it often looks like' : 'What it often looks like') + '</h3><p>' + esc(g.look) + '</p>' +
+        '<p class="pt-quote">' + esc(g.verse) + '<br><span class="pt-small">' + esc(g.ref) + '</span></p>' +
+        '<div class="pt-callout"><p><strong>One step this week</strong></p><p>' + esc(g.step) + '</p></div>'
+      : '';
 
     return '<span class="pt-eyebrow">Your Every Room Check</span>' +
-      '<h2 class="pt-h2">' + (res.spread === 0 ? 'Every room, the same answer.' : 'Your widest gap: ' + esc(g.name.toLowerCase()) + '.') + '</h2>' + headline +
+      '<h2 class="pt-h2">' + title + '</h2>' + headline +
       '<div class="pt-bars">' + ROOMS.map(function (r, i) {
         var v = st.answers[i];
-        return '<div class="pt-bar-row' + (i === res.gap ? ' is-top' : '') + '"><div class="pt-bar-head">' + esc(r.name) +
+        return '<div class="pt-bar-row' + (i === fi ? ' is-top' : '') + '"><div class="pt-bar-head">' + esc(r.name) +
           '<span>' + esc(SCALE[v - 1]) + '</span></div><div class="pt-bar" role="img" aria-label="' + esc(r.name) + ': ' + v + ' out of 5"><div style="width:' + (v / 5 * 100) + '%"></div></div></div>';
       }).join('') + '</div>' +
-      '<h3 class="pt-h3">What it often looks like</h3><p>' + esc(g.look) + '</p>' +
-      '<p class="pt-quote">' + esc(g.verse) + '<br><span class="pt-small">' + esc(g.ref) + '</span></p>' +
-      '<div class="pt-callout"><p><strong>One step this week</strong></p><p>' + esc(g.step) + '</p></div>' +
-      hiddenNote + summit +
+      (atTop && !g ? summit + focus : focus + hiddenNote + summit) +
       '<h3 class="pt-h3" style="margin-top:1.75rem;">Go deeper</h3>' +
-      '<p><a href="' + g.res.href + '"><strong>' + esc(g.res.label) + '</strong></a>: ' + esc(g.res.why) + '.</p>' +
+      '<p><a href="' + deeper.href + '"><strong>' + esc(deeper.label) + '</strong></a>: ' + esc(deeper.why) + '.</p>' +
       '<div class="pt-actions pt-no-print">' +
-        '<a class="pt-btn pt-btn--ember" href="' + g.res.href + '">Open ' + esc(g.res.label) + ' →</a>' +
+        '<a class="pt-btn pt-btn--ember" href="' + deeper.href + '">Open ' + esc(deeper.label) + ' →</a>' +
         '<a class="pt-btn pt-btn--ghost" href="/join/?from=every-room">Get The Daily, free</a>' +
       '</div>' +
       '<div class="pt-callout"><p><strong>The same man in every room doesn’t happen alone.</strong> It happens with other men who see all of you. <a href="/get-known.html">Find an online group →</a></p></div>' +
@@ -225,8 +246,8 @@
 
   function shareText() {
     var incl = document.getElementById('erIncl');
-    var g = ROOMS[result().gap];
-    var mine = incl && incl.checked ? 'My widest gap: ' + g.name.toLowerCase() + '. ' : '';
+    var r = result();
+    var mine = incl && incl.checked ? (r.spread === 0 ? 'My rooms all got the same answer. ' : 'My widest gap: ' + ROOMS[r.gap].name.toLowerCase() + '. ') : '';
     return 'Are you the same man in every room? I took TheWrkShop’s Every Room Check. ' + mine + 'Three minutes, nine rooms, completely private: ' + SHARE_URL;
   }
   function note(t) { var n = document.getElementById('erNote'); if (n) n.textContent = t; }
