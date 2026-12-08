@@ -1,0 +1,72 @@
+/* thewrkshop.com/join and /join/welcome/ (light editorial palette, matches Get Known) */
+.jn-hero { background:#edf0e7; color:#243d37; padding:3.5rem 1rem 3rem; text-align:center; }
+.jn-eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; font-weight:700; color:#3f6f5c; margin:0 0 .75rem; }
+.jn-hero h1 { font-size:clamp(1.9rem,3.6vw,2.8rem); line-height:1.2; margin:0 auto .9rem; max-width:760px; }
+.jn-hero p { max-width:660px; margin:0 auto; color:#3d524b; line-height:1.65; font-size:1.06rem; }
+.jn-hero .jn-tag { margin-top:.9rem; font-weight:700; color:#243d37; }
+.jn-wrap { max-width:760px; margin:0 auto; padding:2rem 1rem 1rem; }
+.jn-card { background:#f3f3ed; border-radius:6px; padding:1.75rem; }
+.jn-card h2 { color:#243d37; font-size:1.3rem; margin:0 0 .25rem; text-align:left; }
+.jn-hint { color:#59655f; font-size:.95rem; margin:0 0 1rem; }
+.jn-choices { display:grid; gap:.6rem; margin:0 0 1.25rem; padding:0; border:0; }
+.jn-choice { display:flex; gap:.75rem; align-items:flex-start; background:#fff; border:1px solid #dedfd6; border-radius:6px; padding:.85rem .95rem; cursor:pointer; line-height:1.4; }
+.jn-choice input { margin-top:.25rem; width:1.15rem; height:1.15rem; accent-color:#243d37; flex:none; }
+.jn-choice:has(input:checked) { border-color:#243d37; box-shadow:inset 0 0 0 1px #243d37; }
+.jn-choice b { display:block; color:#243d37; }
+.jn-choice span { color:#3d524b; font-size:.95rem; }
+.jn-extra { display:none; background:#fff; border:1px solid #dedfd6; border-top:0; border-radius:0 0 6px 6px; margin:-.7rem 0 0; padding:.9rem .95rem; }
+.jn-extra.is-open { display:block; }
+.jn-row { display:grid; grid-template-columns:1fr 1.4fr; gap:.75rem; }
+.jn-field { display:flex; flex-direction:column; gap:.3rem; margin-bottom:.75rem; }
+.jn-field label { font-weight:600; color:#243d37; font-size:.95rem; }
+.jn-field input { font:inherit; padding:.7rem .75rem; border-radius:5px; border:1px solid #c9cfc6; background:#fff; color:#243d37; width:100%; box-sizing:border-box; }
+.jn-field input:focus, .jn-choice input:focus-visible { outline:3px solid #b47737; outline-offset:1px; }
+.jn-optional { font-weight:400; color:#59655f; font-size:.85rem; }
+.jn-consent { display:flex; gap:.55rem; align-items:flex-start; font-size:.88rem; color:#3d524b; line-height:1.45; }
+.jn-consent input { margin-top:.2rem; accent-color:#243d37; flex:none; }
+.jn-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.jn-submit { background:#243d37; color:#fff; border:0; border-radius:5px; padding:.95rem 1.4rem; font:inherit; font-weight:700; font-size:1.05rem; cursor:pointer; width:100%; }
+.jn-submit:hover { background:#426b60; }
+.jn-submit[disabled] { opacity:.6; cursor:default; }
+.jn-privacy { color:#59655f; font-size:.9rem; margin:.85rem 0 0; text-align:center; }
+.jn-error { color:#a33b2b; font-weight:600; margin:.75rem 0 0; min-height:1.2em; }
+.jn-done { display:none; text-align:center; }
+.jn-done.is-visible { display:block; }
+.jn-done h2 { text-align:center; font-size:1.5rem; }
+.jn-done p { line-height:1.6; }
+.jn-btn { display:inline-block; background:#243d37; color:#fff; padding:.8rem 1.25rem; border-radius:5px; text-decoration:none; font-weight:700; border:0; font:inherit; cursor:pointer; }
+.jn-btn:hover { background:#426b60; color:#fff; }
+.jn-btn--ghost { background:#fff; color:#243d37; border:1px solid #243d37; }
+.jn-btn--ghost:hover { background:#e9eee5; color:#243d37; }
+
+.jn-section { max-width:960px; margin:0 auto; padding:2.25rem 1rem; }
+.jn-section > h2 { color:#243d37; text-align:center; font-size:clamp(1.45rem,2.6vw,1.9rem); margin:0 0 .4rem; }
+.jn-section > p.jn-sub { text-align:center; color:#59655f; margin:0 auto 1.5rem; max-width:620px; line-height:1.6; }
+.jn-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; }
+.jn-tile { display:block; background:#e9eee5; border-radius:6px; padding:1.2rem; text-decoration:none; color:#3d524b; line-height:1.45; }
+.jn-tile:nth-child(3n+2) { background:#e5ecec; } .jn-tile:nth-child(3n+3) { background:#f0e8da; }
+.jn-tile b { display:block; color:#243d37; font-size:1.05rem; margin-bottom:.3rem; }
+.jn-tile em { display:block; font-style:normal; color:#243d37; font-weight:700; margin-top:.5rem; font-size:.92rem; }
+.jn-tile:hover { box-shadow:inset 0 0 0 2px #243d37; }
+
+.jn-share { background:#243d37; color:#f4f1ee; border-radius:8px; padding:2rem 1.5rem; max-width:760px; margin:0 auto; }
+.jn-share h2 { color:#f4f1ee; text-align:center; margin:0 0 .4rem; font-size:1.5rem; }
+.jn-share > p { text-align:center; color:#d6e2da; margin:0 0 1.1rem; line-height:1.55; }
+.jn-share blockquote { background:#fffefa; color:#2b2b2b; border-radius:6px; padding:1rem 1.15rem; margin:0 0 1.1rem; line-height:1.6; font-size:1rem; border:0; }
+.jn-share-btns { display:flex; flex-wrap:wrap; gap:.55rem; justify-content:center; }
+.jn-share-btns button, .jn-share-btns a { background:#f4f1ee; color:#243d37; border:0; border-radius:5px; padding:.7rem 1.05rem; font:inherit; font-weight:700; cursor:pointer; text-decoration:none; }
+.jn-share-btns button:hover, .jn-share-btns a:hover { background:#fff; }
+.jn-share-note { text-align:center; color:#b9cfc2; font-size:.9rem; min-height:1.3em; margin:.75rem 0 0; }
+
+.jn-steps { list-style:none; counter-reset:s; padding:0; margin:0; display:grid; gap:.75rem; }
+.jn-steps li { counter-increment:s; background:#f3f3ed; border-radius:6px; padding:1.1rem 1.2rem 1.1rem 3.4rem; position:relative; line-height:1.5; color:#3d524b; }
+.jn-steps li::before { content:counter(s); position:absolute; left:1.1rem; top:1.05rem; width:1.6rem; height:1.6rem; border-radius:50%; background:#243d37; color:#fff; font-weight:700; display:grid; place-items:center; font-size:.9rem; }
+.jn-steps b { color:#243d37; display:block; }
+.jn-steps a { color:#243d37; font-weight:700; }
+.jn-getting { background:#fff; border:1px solid #dedfd6; border-radius:6px; padding:1rem 1.2rem; margin:0 0 1.25rem; }
+.jn-getting ul { margin:.35rem 0 0; padding-left:1.2rem; line-height:1.6; }
+
+@media (max-width:720px) {
+  .jn-grid { grid-template-columns:1fr; }
+  .jn-row { grid-template-columns:1fr; }
+}
