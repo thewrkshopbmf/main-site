@@ -55,7 +55,30 @@
       res: { href: '/tools/interruption-lab/', label: 'The Pattern Interruption Lab', why: 'practice the pause before you need it' }
     }
   ];
-  var SCALE = ['Not even close', 'Some days', 'About half the time', 'Most of the time', 'That’s me'];
+  var SCALE = ['Not even close', 'Some days', 'About half the time', 'Most of the time', 'Every time'];
+  // For the man who'd be fine if someone walked in on any room, or whose rooms are all strong:
+  // the danger at the top. Success is one of the greatest gateways for the evil one.
+  var SUMMIT = {
+    verse: '“So, if you think you are standing firm, be careful that you don’t fall!”', ref: '1 Corinthians 10:12 (NIV)',
+    men: [
+      ['Adam and Eve', 'They had everything in the garden. The lie that got in: “you will be like God.”', 'Genesis 3:5'],
+      ['Saul', 'Chosen when he was “small in your own eyes.” Success made him big in his own eyes.', '1 Samuel 15:17'],
+      ['Samson', 'So sure of his strength that “he did not know that the LORD had left him.”', 'Judges 16:20'],
+      ['Gideon', 'After the great victory, the gold he collected “became a snare to Gideon and his family.”', 'Judges 8:27'],
+      ['David', 'At the height of his reign, when kings go off to war, he stayed home.', '2 Samuel 11:1'],
+      ['Solomon', 'The wisest, richest man alive. Over time his heart was turned after other gods.', '1 Kings 11:4'],
+      ['Uzziah', '“After Uzziah became powerful, his pride led to his downfall.”', '2 Chronicles 26:16'],
+      ['Hezekiah', 'After God healed him and blessed him, “Hezekiah’s heart was proud.”', '2 Chronicles 32:25'],
+      ['Nebuchadnezzar', '“Is not this the great Babylon I have built … by my mighty power?”', 'Daniel 4:30'],
+      ['The rich young ruler', 'He had kept the commandments. He walked away sad, “because he had great wealth.”', 'Mark 10:22'],
+      ['Peter', '“Even if all fall away, I will not.” Before morning he denied Jesus three times.', 'Mark 14:29'],
+      ['The church in Laodicea', '“I am rich; I have acquired wealth and do not need a thing.”', 'Revelation 3:17']
+    ],
+    step: 'Tomorrow morning, before you do anything else, say it out loud: “Everything I have was given. I can’t do today without You.” Then ask one man to tell you the moment he sees you running on your own strength.',
+    res: { href: '/tools/steward-or-owner/', label: 'Steward or Owner?', why: 'a private reflection on control and trust' }
+  };
+  var NONE = -1; // "none of them" on the last question
+
   var N = ROOMS.length;
   var KEY = 'tws.everyRoom.v1';
   var SHARE_URL = 'https://thewrkshop.com/tools/every-room/';
@@ -116,7 +139,9 @@
         '<fieldset class="pt-fieldset"><legend class="pt-sr">Room you’d least want seen</legend>' +
         ROOMS.map(function (r, i) {
           return '<label class="pt-option"><input type="radio" name="hidden" value="' + i + '"' + (st.hidden === i ? ' checked' : '') + '>' + esc(r.name) + '</label>';
-        }).join('') + '</fieldset>' +
+        }).join('') +
+        '<label class="pt-option"><input type="radio" name="hidden" value="' + NONE + '"' + (st.hidden === NONE ? ' checked' : '') + '>None. I’d be fine if someone walked in on any room.</label>' +
+        '</fieldset>' +
         '<div class="pt-actions">' + btn('Back', 'back', 'pt-btn--ghost') + btn('See my rooms →', 'next', 'pt-btn--ember') + '</div>';
     } else {
       html = renderResult();
@@ -136,9 +161,12 @@
     } else {
       headline = '<p>There are <strong>' + res.spread + ' point' + (res.spread === 1 ? '' : 's') + '</strong> between your strongest room (' + esc(b.name.toLowerCase()) + ') and your hardest. That distance is the gap. It’s where a man drifts in private before anything falls apart in public.</p>';
     }
-    var hiddenNote = (st.hidden != null && st.hidden !== res.gap)
+    var hiddenNote = (st.hidden != null && st.hidden >= 0 && st.hidden !== res.gap)
       ? '<div class="pt-callout"><p><strong>Pay attention to this too.</strong> You rated ' + esc(g.name.toLowerCase()) + ' lowest, but the room you’d least want someone to walk in on is <strong>' + esc(ROOMS[st.hidden].name.toLowerCase()) + '</strong>. The room we hide is usually the room that’s shaping us. <a href="' + ROOMS[st.hidden].res.href + '">' + esc(ROOMS[st.hidden].res.label) + ' →</a></p></div>'
       : '';
+
+    var atTop = st.hidden === NONE || (res.spread <= 1 && res.min >= 4);
+    var summit = atTop ? renderSummit(st.hidden === NONE) : '';
 
     return '<span class="pt-eyebrow">Your Every Room Check</span>' +
       '<h2 class="pt-h2">Your widest gap: ' + esc(g.name.toLowerCase()) + '.</h2>' + headline +
@@ -150,7 +178,7 @@
       '<h3 class="pt-h3">What it often looks like</h3><p>' + esc(g.look) + '</p>' +
       '<p class="pt-quote">' + esc(g.verse) + '<br><span class="pt-small">' + esc(g.ref) + '</span></p>' +
       '<div class="pt-callout"><p><strong>One step this week</strong></p><p>' + esc(g.step) + '</p></div>' +
-      hiddenNote +
+      hiddenNote + summit +
       '<h3 class="pt-h3" style="margin-top:1.75rem;">Go deeper</h3>' +
       '<p><a href="' + g.res.href + '"><strong>' + esc(g.res.label) + '</strong></a>: ' + esc(g.res.why) + '.</p>' +
       '<div class="pt-actions pt-no-print">' +
@@ -164,6 +192,23 @@
       '<div class="pt-actions pt-no-print">' +
         btn('Share…', 'share', 'pt-btn--ghost') + btn('Copy message', 'copy', 'pt-btn--ghost') + btn('Print / save PDF', 'print', 'pt-btn--ghost') + btn('Start over', 'reset', 'pt-btn--ghost') +
       '</div><p class="pt-muted" id="erNote" role="status" aria-live="polite"></p>';
+  }
+
+  function renderSummit(saidNone) {
+    var open = saidNone
+      ? 'You said you’d be fine if someone walked in on any room. Good. Thank God for that. Now guard it.'
+      : 'Your rooms are close together. Good. Thank God for that. Now guard it.';
+    return '<div class="er-summit">' +
+      '<h3 class="pt-h3">The danger at the top</h3>' +
+      '<p>' + open + '</p>' +
+      '<p>When you feel like you’re on top of your game and fully transparent, the enemy likes that spot even more. From the top, a man can slowly drift into self-reliance, until he’s doing more of this than God is. Success can be one of the greatest gateways for the evil one to get in.</p>' +
+      '<p class="pt-quote">' + esc(SUMMIT.verse) + '<br><span class="pt-small">' + esc(SUMMIT.ref) + '</span></p>' +
+      '<details class="er-men"><summary>12 people who fell from the top</summary><ol>' +
+        SUMMIT.men.map(function (m) { return '<li><strong>' + esc(m[0]) + '.</strong> ' + esc(m[1]) + ' <span class="pt-small">' + esc(m[2]) + '</span></li>'; }).join('') +
+      '</ol></details>' +
+      '<div class="pt-callout"><p><strong>One step to stay surrendered</strong></p><p>' + esc(SUMMIT.step) + '</p></div>' +
+      '<p style="margin-top:1rem;"><a href="' + SUMMIT.res.href + '"><strong>' + esc(SUMMIT.res.label) + '</strong></a>: ' + esc(SUMMIT.res.why) + '.</p>' +
+    '</div>';
   }
 
   function shareText() {
