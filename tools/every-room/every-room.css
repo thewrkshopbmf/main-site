@@ -45,3 +45,11 @@
 @media print { .er-men ol { display:block; } }
 .er-summit p { margin:0 0 .8rem; }
 .er-summit .pt-callout p { margin:0 0 .4rem; }
+.er-taps .pt-option { align-items:flex-start; }
+.er-none { color:var(--steel); font-style:italic; }
+.er-tapped { background:var(--tint-sand); border-radius:6px; padding:.9rem 1.1rem; margin:0 0 1.1rem; }
+.er-tapped p { margin:0 0 .35rem; }
+.er-tapped ul { margin:0; padding-left:1.2rem; line-height:1.5; }
+.er-theytapped { margin:.6rem 0 0; font-size:.9rem; }
+.er-theytapped b { color:#8a5524; }
+.er-theytapped .is-best b { color:var(--gold); }

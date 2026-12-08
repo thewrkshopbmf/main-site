@@ -7,14 +7,14 @@ export default async (req) => {
   try {
     const supabase = db();
     const { data: check, error } = await supabase.from(CHECKS)
-      .select('id, first_name, self_ratings, invite_code, created_at').eq('owner_key', key).maybeSingle();
+      .select('id, first_name, self_ratings, self_taps, invite_code, created_at').eq('owner_key', key).maybeSingle();
     if (error) throw error;
     if (!check) return json({ ok: false, error: 'We couldn’t find these answers.' }, 404);
     const { data: responses, error: rErr } = await supabase.from(RESPONSES)
-      .select('relationship, name, ratings, note, created_at').eq('check_id', check.id).order('created_at');
+      .select('relationship, name, ratings, taps, note, created_at').eq('check_id', check.id).order('created_at');
     if (rErr) throw rErr;
     return json({
-      ok: true, first_name: check.first_name, self: check.self_ratings, created_at: check.created_at,
+      ok: true, first_name: check.first_name, self: check.self_ratings, self_taps: check.self_taps || null, created_at: check.created_at,
       invite_url: inviteUrl(check.invite_code, siteBase(req.url)), responses: responses || []
     });
   } catch (err) {

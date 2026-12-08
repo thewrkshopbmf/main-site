@@ -15,6 +15,39 @@ export const SELF_ONLY = ['mind']; // only he can see his thought life
 export const RELATIONSHIPS = { wife: 'His wife', son: 'His son', daughter: 'His daughter', family: 'Other family', friend: 'A friend', coworker: 'A coworker', other: 'Someone else' };
 export const MAX_RESPONSES = 40;
 
+// Statement ids per room (must match tools/every-room/rooms-data.js). Score = 3 + (best - drift) x 2/3.
+export const ROOM_ITEMS = {"home": {"drift": ["home.d1", "home.d2", "home.d3"], "best": ["home.b1", "home.b2", "home.b3"]}, "work": {"drift": ["work.d1", "work.d2", "work.d3"], "best": ["work.b1", "work.b2", "work.b3"]}, "church": {"drift": ["church.d1", "church.d2", "church.d3"], "best": ["church.b1", "church.b2", "church.b3"]}, "friends": {"drift": ["friends.d1", "friends.d2", "friends.d3"], "best": ["friends.b1", "friends.b2", "friends.b3"]}, "online": {"drift": ["online.d1", "online.d2", "online.d3"], "best": ["online.b1", "online.b2", "online.b3"]}, "talk": {"drift": ["talk.d1", "talk.d2", "talk.d3"], "best": ["talk.b1", "talk.b2", "talk.b3"]}, "alone": {"drift": ["alone.d1", "alone.d2", "alone.d3"], "best": ["alone.b1", "alone.b2", "alone.b3"]}, "mind": {"drift": ["mind.d1", "mind.d2", "mind.d3"], "best": ["mind.b1", "mind.b2", "mind.b3"]}, "pressure": {"drift": ["pressure.d1", "pressure.d2", "pressure.d3"], "best": ["pressure.b1", "pressure.b2", "pressure.b3"]}};
+export const NONE_TAP = 'none';
+
+// One room's taps -> clean list (or null when skipped / "I don't see him here").
+function cleanTaps(id, raw) {
+  if (!Array.isArray(raw) || !raw.length) return null;
+  if (raw.includes(NONE_TAP)) return [NONE_TAP];
+  const allowed = [...ROOM_ITEMS[id].drift, ...ROOM_ITEMS[id].best];
+  const taps = [...new Set(raw.filter(t => allowed.includes(t)))];
+  return taps.length ? taps : null;
+}
+export function scoreTaps(id, taps) {
+  if (!taps) return null;
+  if (taps.includes(NONE_TAP)) return 3;
+  const b = taps.filter(t => ROOM_ITEMS[id].best.includes(t)).length;
+  const d = taps.filter(t => ROOM_ITEMS[id].drift.includes(t)).length;
+  return Math.max(1, Math.min(5, Math.round(3 + (b - d) * 2 / 3)));
+}
+// { room: [ids] } -> { taps, ratings }. allowNull: invited people may skip rooms they don't see.
+export function cleanAllTaps(raw, { allowNull = false, skip = [] } = {}) {
+  const taps = {}, ratings = {};
+  let answered = 0;
+  for (const id of ROOM_IDS) {
+    if (skip.includes(id)) { taps[id] = null; ratings[id] = null; continue; }
+    const t = cleanTaps(id, raw && raw[id]);
+    if (!t && !allowNull) return null;
+    taps[id] = t; ratings[id] = scoreTaps(id, t);
+    if (t) answered++;
+  }
+  return answered ? { taps, ratings } : null;
+}
+
 export const ownerKey = () => randomBytes(24).toString('hex');
 export const inviteCode = () => randomBytes(9).toString('base64url');
 export const isOwnerKey = (k) => /^[a-f0-9]{48}$/.test(String(k || ''));
@@ -49,19 +82,17 @@ export function cleanCheck(body = {}) {
   if (!first_name) return { ok: false, error: 'Add your first name so they know who’s asking.' };
   const email = clean(body.email, 254).toLowerCase();
   if (email && !isEmail(email)) return { ok: false, error: 'That email doesn’t look right. Fix it or leave it blank.' };
-  const self_ratings = cleanRatings(body.self);
-  if (!self_ratings) return { ok: false, error: 'Please finish the check first.' };
-  return { ok: true, row: { first_name, email: email || null, self_ratings } };
+  const all = cleanAllTaps(body.self_taps);
+  if (!all) return { ok: false, error: 'Please finish the check first.' };
+  return { ok: true, row: { first_name, email: email || null, self_ratings: all.ratings, self_taps: all.taps } };
 }
 
 export function cleanResponse(body = {}) {
   const relationship = RELATIONSHIPS[body.relationship] ? body.relationship : null;
   if (!relationship) return { ok: false, error: 'Please choose how you know him.' };
-  const raw = { ...(body.ratings || {}) };
-  for (const id of SELF_ONLY) delete raw[id];
-  const ratings = cleanRatings(raw, { allowNull: true });
-  if (!ratings) return { ok: false, error: 'Please rate at least one room you see.' };
-  return { ok: true, row: { relationship, name: clean(body.name, 40) || null, ratings, note: String(body.note ?? '').trim().slice(0, 600) || null } };
+  const all = cleanAllTaps(body.taps, { allowNull: true, skip: SELF_ONLY });
+  if (!all) return { ok: false, error: 'Please answer at least one room where you see him.' };
+  return { ok: true, row: { relationship, name: clean(body.name, 40) || null, ratings: all.ratings, taps: all.taps, note: String(body.note ?? '').trim().slice(0, 600) || null } };
 }
 
 const button = (href, label) =>
