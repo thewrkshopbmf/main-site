@@ -156,8 +156,8 @@
         '<div class="pt-actions">' + btn('Create my invite link →', 'ask', 'pt-btn--ember') + '</div>' +
         '<p class="pt-error" id="erAskErr" role="alert"></p>' +
       '</div>' +
-      '<h3 class="pt-h3" style="margin-top:1.75rem;">Send the check to a brother</h3>' +
-      '<p class="pt-muted">So he can take it for himself. Your answers aren’t included. Only the link, and your widest room if you choose.</p>' +
+      '<h3 class="pt-h3" style="margin-top:1.75rem;">Know a man who should take this?</h3>' +
+      '<p class="pt-muted">A friend, your son, your dad, your brother. Send him the check so he can take it for himself. Your answers aren’t included. Only the link, and your widest room if you choose.</p>' +
       '<label class="pt-check" style="display:flex;gap:.5rem;align-items:center;margin:.25rem 0 0;"><input type="checkbox" id="erIncl"> Include my widest room</label>' +
       '<div class="pt-actions pt-no-print">' +
         btn('Share…', 'share', 'pt-btn--ghost') + btn('Copy message', 'copy', 'pt-btn--ghost') + btn('Print / save PDF', 'print', 'pt-btn--ghost') + btn('Start over', 'reset', 'pt-btn--ghost') +

@@ -68,8 +68,8 @@
       if (!res.ok || !d.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
       track('every_room_response_sent');
       app.innerHTML = '<h2 class="pt-h2">Thank you.</h2><p>Your answers went to ' + esc(him) + '. Asking for this took courage on his part, and answering honestly took love on yours.</p>' +
-        '<p>Know a man who should take it for himself? Or want to see what TheWrkShop is about?</p>' +
-        '<div class="pt-actions"><a class="pt-btn pt-btn--ember" href="/tools/every-room/">Take the Every Room Check</a><a class="pt-btn pt-btn--ghost" href="/join/?from=every-room-invite">Learn about TheWrkShop</a></div>';
+        '<p>Is there another man in your life who should take it: a son, a dad, a friend? Send it to him. And if you want to see what TheWrkShop is about, start here.</p>' +
+        '<div class="pt-actions"><a class="pt-btn pt-btn--ember" href="sms:?&body=' + encodeURIComponent('Are you the same man in every room? This made me think of you. It takes 3 minutes and it’s private: https://thewrkshop.com/tools/every-room/') + '">Send it to a man you love</a><a class="pt-btn pt-btn--ghost" href="/join/?from=every-room-invite">Learn about TheWrkShop</a></div>';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e2) {
       err.textContent = e2.message; btn.disabled = false; btn.textContent = 'Send my answers to ' + him + ' →';
