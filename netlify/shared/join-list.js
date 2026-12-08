@@ -77,13 +77,14 @@ export function confirmEmail(sub, base = SITE_URL) {
 <p style="margin:0 0 14px;line-height:1.6;">${hi} quick step: confirm your email and we’ll start sending you:</p>
 <ul style="margin:0 0 14px;padding-left:20px;line-height:1.5;">${items}</ul>
 <p style="margin:22px 0;">${button(confirmUrl(sub.confirm_token, base), 'Yes, sign me up')}</p>
+<p style="margin:0 0 14px;line-height:1.6;">Your welcome gift is waiting on the next page: <b>The Pattern Finder</b>, a 3–5 minute reflection that shows what’s driving your reactions, with a 7-day practice to start changing it.</p>
 <p style="margin:0 0 14px;line-height:1.6;color:${C.muted};font-size:15px;">Most men don’t fall apart in public. They drift in private. We’re glad you’re here.</p>`;
   const footerHtml = `If you didn't sign up at thewrkshop.com, you can ignore this email and you won't hear from us.<br>— TheWrkShop`;
   const textItems = lists.map(k => `- ${CHOICES[k].label}, ${CHOICES[k].when}`).join('\n');
   return {
     subject: 'Confirm your email for TheWrkShop',
     html: emailLayout({ title: 'Confirm your email', preheader: 'One click and you’re in.', bodyHtml, footerHtml }),
-    text: `${sub.first_name ? sub.first_name + ', one' : 'One'} quick step: confirm your email and we'll start sending you:\n${textItems}\n\nConfirm: ${confirmUrl(sub.confirm_token, base)}\n\nIf you didn't sign up at thewrkshop.com, ignore this email.\n— TheWrkShop\n`
+    text: `${sub.first_name ? sub.first_name + ', one' : 'One'} quick step: confirm your email and we'll start sending you:\n${textItems}\n\nConfirm: ${confirmUrl(sub.confirm_token, base)}\n\nYour welcome gift is waiting on the next page: The Pattern Finder, a 3-5 minute reflection that shows what's driving your reactions, with a 7-day practice.\n\nIf you didn't sign up at thewrkshop.com, ignore this email.\n— TheWrkShop\n`
   };
 }
 
