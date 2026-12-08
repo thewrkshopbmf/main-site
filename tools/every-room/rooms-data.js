@@ -83,7 +83,8 @@ window.TWS_ROOMS = [
     res: { href: '/tools/interruption-lab/', label: 'The Pattern Interruption Lab', why: 'practice the pause before you need it' }
   }
 ];
-window.TWS_ROOM_SCALE = ['Not even close', 'Some days', 'About half the time', 'Most of the time', 'Every time'];
+// 1 = the drift side, 5 = the best side (the two example lists on each room).
+window.TWS_ROOM_SCALE = ['Mostly drifting', 'Drifting more than not', 'About half and half', 'At its best more than not', 'Mostly at its best'];
 window.TWS_ROOM_RELATIONSHIPS = [
   ['wife', 'His wife'], ['son', 'His son'], ['daughter', 'His daughter'], ['family', 'Other family'],
   ['friend', 'A friend'], ['coworker', 'A coworker'], ['other', 'Someone else']
