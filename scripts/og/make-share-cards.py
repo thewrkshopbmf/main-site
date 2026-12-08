@@ -21,43 +21,12 @@ import glob
 import json
 import os
 import re
-from PIL import Image, ImageDraw, ImageFont
 
-W, H = 1200, 630
-BROWN = (62, 44, 35)
-CREAM = (244, 241, 238)
-TAN = (201, 170, 140)
-SOFT = (226, 216, 206)
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
-SERIF = '/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf'
-SERIF_IT = '/usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf'
-SANS = '/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf'
+from og_style import (W, H, PAD, BAND, ROOT, INK, WASH, BODY, ACCENT, SAGE, SAGE_LIGHT,
+                      PAPER, EYEBROW, SANS, SANS_MED, SERIF_IT, base, font, wrap)
+
 LEADERSHIP = 'Leadership & Culture'
-
-
-def font(path, size, variation=None):
-    f = ImageFont.truetype(path, size)
-    if variation:
-        try:
-            f.set_variation_by_name(variation)
-        except Exception:
-            pass
-    return f
-
-
-def wrap(draw, text, fnt, max_w):
-    words, lines, cur = text.split(), [], ''
-    for w in words:
-        test = (cur + ' ' + w).strip()
-        if draw.textlength(test, font=fnt) <= max_w or not cur:
-            cur = test
-        else:
-            lines.append(cur)
-            cur = w
-    if cur:
-        lines.append(cur)
-    return lines
 
 
 def clean(s):
@@ -120,118 +89,96 @@ def headline(e):
     return clean(e.get('headline')) or clean(e.get('subtitle')) or clean(e.get('title'))
 
 
-def footer(img, d):
-    pad = 80
-    d.text((pad, H - 92), 'thewrkshop.com', font=font(SANS, 26), fill=TAN)
-    logo_path = os.path.join(ROOT, 'assets/images/thewrkshop-logo-share.png')
-    if os.path.exists(logo_path):
-        logo = Image.open(logo_path).convert('RGBA')
-        lh = 92
-        logo = logo.resize((int(logo.width * lh / logo.height), lh), Image.LANCZOS)
-        img.paste(logo, (W - pad - logo.width, H - 60 - lh), logo)
-
-
-def base(eyebrow):
-    img = Image.new('RGB', (W, H), BROWN)
-    d = ImageDraw.Draw(img)
-    d.rectangle([28, 28, W - 29, H - 29], outline=(95, 72, 60), width=2)
-    ef = font(SANS, 24)
-    text = eyebrow.upper()
-    while d.textlength(text, font=ef) > W - 160 and len(text) > 10:
-        text = text[:-2].rstrip() + '…'
-    d.text((80, 78), text, font=ef, fill=TAN)
-    return img, d
-
-
 def gem_card(e, text, out):
     img, d = base('Hidden Gem · ' + headline(e))
     q = text if re.search('[“”"]', text) else '“' + text + '”'
-    pad, max_w = 80, W - 160
-    top, bottom = 130, H - 140
-    size = 64
+    max_w = W - PAD * 2
+    top, bottom = 120, H - BAND - 30
+    size = 62
     while True:
-        f = font(SERIF, size, 'Bold')
+        f = font(SANS, size)
         lines = wrap(d, q, f, max_w)
-        if len(lines) * size * 1.25 <= bottom - top or size <= 30:
+        if len(lines) * size * 1.22 <= bottom - top or size <= 30:
             break
         size -= 2
-    block_h = len(lines) * size * 1.25
+    block_h = len(lines) * size * 1.22
     y = top + (bottom - top - block_h) / 2
     for line in lines:
-        d.text((pad, y), line, font=f, fill=CREAM)
-        y += size * 1.25
-    footer(img, d)
-    img.save(out, 'JPEG', quality=86, optimize=True)
+        d.text((PAD - 2, y), line, font=f, fill=INK)
+        y += size * 1.22
+    img.save(out, 'JPEG', quality=88, optimize=True)
 
 
 def chart_card(e, chart, out):
     img, d = base(headline(e))
-    pad = 80
-    tf = font(SERIF, 46, 'Bold')
-    d.text((pad, 116), chart['heading'], font=tf, fill=CREAM)
+    d.text((PAD - 2, 108), chart['heading'], font=font(SANS, 44), fill=INK)
     steps = chart['steps']
     n = len(steps)
     cols = 1 if n <= 4 else 2
     rows = -(-n // cols)
-    area_top, area_bottom = 196, H - 166  # keep clear of the logo
+    area_top, area_bottom = 182, H - BAND - 26
     gap = 12
-    col_w = (W - pad * 2 - (cols - 1) * 28) / cols
+    col_w = (W - PAD * 2 - (cols - 1) * 28) / cols
     row_h = min(64, (area_bottom - area_top - (rows - 1) * gap) / rows)
     base_size = 24 if row_h >= 52 else 21
     nf = font(SANS, 18)
     text_w = col_w - 64
     for i, label in enumerate(steps):
         c, r = (i // rows, i % rows)
-        x = pad + c * (col_w + 28)
+        x = PAD + c * (col_w + 28)
         y = area_top + r * (row_h + gap)
         last = i == n - 1
         t = 0 if n <= 2 else i / (n - 2)
-        box_bg = TAN if last else tuple(int(255 + (v - 255) * t) for v in (234, 217, 200))
-        d.rounded_rectangle([x, y, x + col_w, y + row_h], radius=10, fill=box_bg)
-        d.text((x + 16, y + row_h / 2), f'{i + 1}', font=nf, fill=(138, 106, 82), anchor='lm')
+        if last:
+            box_bg, txt, num = INK, PAPER, SAGE
+        else:
+            box_bg = tuple(int(PAPER[k] + (SAGE_LIGHT[k] - PAPER[k]) * t) for k in range(3))
+            txt, num = INK, ACCENT
+        d.rounded_rectangle([x, y, x + col_w, y + row_h], radius=10, fill=box_bg,
+                            outline=None if last else (222, 223, 214), width=1)
+        d.text((x + 16, y + row_h / 2), f'{i + 1}', font=nf, fill=num, anchor='lm')
         # fit the step: shrink, then use two lines, never cut words off
         size = base_size
-        while size > 20 and d.textlength(label, font=font(SANS, size)) > text_w:
+        while size > 20 and d.textlength(label, font=font(SANS_MED, size)) > text_w:
             size -= 1
-        sf = font(SANS, size)
+        sf = font(SANS_MED, size)
         lines = [label] if d.textlength(label, font=sf) <= text_w else wrap(d, label, sf, text_w)
         while len(lines) * size * 1.15 > row_h - 6 and size > 13:
             size -= 1
-            sf = font(SANS, size)
+            sf = font(SANS_MED, size)
             lines = wrap(d, label, sf, text_w)
         ly = y + row_h / 2 - (len(lines) - 1) * size * 1.15 / 2
         for line in lines:
-            d.text((x + 48, ly), line, font=sf, fill=BROWN, anchor='lm')
+            d.text((x + 48, ly), line, font=sf, fill=txt, anchor='lm')
             ly += size * 1.15
-    footer(img, d)
-    img.save(out, 'JPEG', quality=86, optimize=True)
+    img.save(out, 'JPEG', quality=88, optimize=True)
 
 
 def audit_card(e, audit, out):
     img, d = base(headline(e))
-    pad, max_w = 80, W - 160
-    d.text((pad, 116), audit['heading'], font=font(SERIF, 46, 'Bold'), fill=CREAM)
+    max_w = W - PAD * 2
+    d.text((PAD - 2, 108), audit['heading'], font=font(SANS, 44), fill=INK)
     qs = [t for k, t in audit['parts'] if k == 'q']
     keys = [t for k, t in audit['parts'] if k == 'key']
-    d.text((pad, 186), f'{len(qs)} questions to ask yourself', font=font(SERIF_IT, 30, 'Italic'), fill=SOFT)
+    d.text((PAD, 172), f'{len(qs)} questions to ask yourself', font=font(SERIF_IT, 28, 'Italic'), fill=BODY)
     feature = keys[-1] if keys else qs[-1]
-    top, bottom = 250, H - 150
-    size = 44
+    top, bottom = 226, H - BAND - 26
+    size = 40
     while True:
-        f = font(SANS, size)
-        lines = wrap(d, feature, f, max_w - 40)
-        if len(lines) * size * 1.25 + 40 <= bottom - top or size <= 24:
+        f = font(SANS_MED, size)
+        lines = wrap(d, feature, f, max_w - 48)
+        if len(lines) * size * 1.25 + 40 <= bottom - top or size <= 22:
             break
         size -= 2
     box_h = len(lines) * size * 1.25 + 40
     top = top + (bottom - top - box_h) / 2
-    d.rounded_rectangle([pad, top, W - pad, top + box_h], radius=14, fill=TAN)
+    d.rounded_rectangle([PAD, top, W - PAD, top + box_h], radius=12, fill=PAPER, outline=(222, 223, 214), width=1)
+    d.rectangle([PAD, top + 12, PAD + 4, top + box_h - 12], fill=ACCENT)
     y = top + 20
     for line in lines:
-        d.text((pad + 20, y), line, font=f, fill=BROWN)
+        d.text((PAD + 26, y), line, font=f, fill=INK)
         y += size * 1.25
-    footer(img, d)
-    img.save(out, 'JPEG', quality=86, optimize=True)
+    img.save(out, 'JPEG', quality=88, optimize=True)
 
 
 def main():
