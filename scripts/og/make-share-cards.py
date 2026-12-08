@@ -21,6 +21,8 @@ import glob
 import json
 import os
 import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 
 from og_style import (W, H, PAD, BAND, ROOT, INK, WASH, BODY, ACCENT, SAGE, SAGE_LIGHT,
@@ -186,9 +188,12 @@ def main():
     ap.add_argument('--force', action='store_true')
     a = ap.parse_args()
     made = skipped = 0
+    today = datetime.now(ZoneInfo('America/Chicago')).date().isoformat()
     for path in sorted(glob.glob(os.path.join(ROOT, 'content/daily/*.json'))):
         e = json.load(open(path, encoding='utf-8'))
         if not e.get('date'):
+            continue
+        if e['date'] > today:  # don't publish an upcoming daily's gems before it goes live
             continue
         gems, charts, audits = share_items(e)
         if not gems and not charts and not audits:
