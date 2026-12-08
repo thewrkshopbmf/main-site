@@ -1,9 +1,11 @@
 /* The Every Room Check: the check, the invite page and his answers page. Uses /patterns/patterns.css. */
 .er-look { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin:0 0 1.1rem; }
-.er-look > div { background:var(--parchment); border-radius:6px; padding:.75rem .9rem; font-size:.93rem; }
-.er-look > div + div { background:var(--tint-sand); }
-.er-look b { display:block; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin:0 0 .3rem; }
-.er-look > div + div b { color:#8a5524; }
+.er-look > div { border-radius:6px; padding:.75rem .9rem; font-size:.93rem; }
+.er-look-drift { background:var(--tint-sand); }
+.er-look-best { background:var(--parchment); }
+.er-look b { display:block; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; margin:0 0 .3rem; }
+.er-look-drift b { color:#8a5524; }
+.er-look-best b { color:var(--gold); }
 .er-look ul { margin:0; padding-left:1.1rem; line-height:1.45; }
 .er-summit { margin:1.75rem 0 0; padding:1.25rem 1.35rem; background:#fbf3e4; border:1px solid #e8d6b6; border-left:5px solid #b47737; border-radius:6px; }
 .er-summit .pt-h3 { color:#8a5524; }
