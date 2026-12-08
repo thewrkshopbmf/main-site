@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>You’re in | TheWrkShop</title>
+  <meta name="robots" content="noindex"/>
+  <link rel="stylesheet" href="/style.css"/>
+  <link rel="stylesheet" href="/join/join.css?v=1"/>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico?v=2">
+  <!-- Google Analytics (same GA4 property as the homepage's Firebase analytics) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N48478JV2Z"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N48478JV2Z');</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="jn-hero">
+    <p class="jn-eyebrow">Welcome to TheWrkShop</p>
+    <h1>You’re in. Welcome, brother.</h1>
+    <p>Thanks for confirming. Here’s what’s coming and three good places to start.</p>
+  </section>
+
+  <main class="jn-wrap">
+    <div class="jn-getting" id="jnGetting" hidden>
+      <b>What’s coming to you</b>
+      <ul id="jnGettingList"></ul>
+    </div>
+
+    <ol class="jn-steps">
+      <li><b>Read today’s Daily</b>Five minutes. One Scripture, one hard question, one step. <a href="/daily.html">Read it now →</a></li>
+      <li><b>Find your pattern</b>Twelve honest questions that show what you fall into under pressure, with a 7-day practice to start changing it. <a href="/tools/pattern-finder/">Take the Pattern Finder →</a></li>
+      <li id="jnGroupStep"><b>Don’t do it alone</b>The work goes deeper with other men. Tell us a little about where you are and we’ll find your next step. <a href="/get-known.html">Get known →</a></li>
+    </ol>
+  </main>
+
+  <section class="jn-section" id="share">
+    <div class="jn-share" data-share-box>
+      <h2>Know a man who needs this?</h2>
+      <p>Most men won’t go looking for it. They come because someone they trust sends it. Send him this:</p>
+      <blockquote data-share-message>I’ve been reading TheWrkShop’s Daily and it’s been good for me. It’s short: one Scripture, one honest question, one step. Free every weekday morning. Thought of you → https://thewrkshop.com/join/</blockquote>
+      <div class="jn-share-btns">
+        <button type="button" data-share="native" hidden>Share…</button>
+        <a href="#share" data-share="sms">Text it</a>
+        <a href="#share" data-share="email">Email it</a>
+        <button type="button" data-share="copy">Copy message</button>
+      </div>
+      <p class="jn-share-note" data-share-note role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <nav class="footer-links" aria-label="Browse">
+        <a href="/upstream/">Start Here</a>
+        <a href="/daily.html">The Daily</a>
+        <a href="/leadership/">Leadership</a>
+        <a href="/get-known.html">Groups</a>
+        <a href="/library/">Library</a>
+        <a href="/blog-archive.html">Blog</a>
+        <a href="/podcasts.html">Podcast</a>
+        <a href="/resources.html">Resources</a>
+        <a href="/#contact">Contact</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <div class="footer-logo"><img src="/assets/images/thewrkshop-logo-transparent-trimmed.png" alt="TheWrkShop" width="233" height="180" loading="lazy"></div>
+      <p>&copy; 2026 <span class="sitename"></span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/join/join.js?v=1" defer></script>
+  <script>
+    (function () {
+      var codes = (new URLSearchParams(location.search).get('l') || '').replace(/[^dwutg]/g, '');
+      var items = {
+        d: '<b>The Daily</b>, every weekday morning by email',
+        w: '<b>The Weekend 4-3-2-1</b>, every Friday afternoon',
+        u: '<b>What’s New</b>, when new tools, studies and resources are ready',
+        t: '<b>The Daily by text</b>, once Steven adds your number',
+        g: '<b>A conversation about a group</b>. Steven will reach out'
+      };
+      var list = document.getElementById('jnGettingList');
+      codes.split('').forEach(function (c) { if (items[c]) { var li = document.createElement('li'); li.innerHTML = items[c]; list.appendChild(li); } });
+      if (list.children.length) document.getElementById('jnGetting').hidden = false;
+      if (window.gtag) gtag('event', 'join_confirmed', { lists: codes });
+    })();
+  </script>
+</body>
+</html>

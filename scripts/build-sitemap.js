@@ -23,7 +23,8 @@ const EXCLUDED_ROOT_HTML = new Set([
 ]);
 
 const EXCLUDED_RELATIVE_HTML = new Set([
-  'pages/details/header.html'
+  'pages/details/header.html',
+  'join/welcome/index.html' // shown only after a man confirms his /join sign-up (noindex)
 ]);
 
 // Folders that should never be crawled for sitemap URLs
@@ -66,7 +67,8 @@ const RECURSIVE_PUBLIC_DIRS = [
   'privacy',
   'beliefs',
   'questions',
-  'topics'
+  'topics',
+  'join'
 ];
 
 function toPosix(p) {

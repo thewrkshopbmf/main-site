@@ -89,7 +89,7 @@ export async function fetchLiveBlog() {
 }
 
 // When a man confirms with "also send me The Daily", put him on The Daily list as active.
-export async function addToDaily(supabase, { email, first_name }) {
+export async function addToDaily(supabase, { email, first_name, source = 'weekend-signup' }) {
   const now = new Date().toISOString();
   const { data: existing, error } = await supabase.from(DAILY_TABLE).select('id, status').eq('email', email).maybeSingle();
   if (error) throw error;
@@ -102,7 +102,7 @@ export async function addToDaily(supabase, { email, first_name }) {
   }
   const { error: insErr } = await supabase.from(DAILY_TABLE).insert({
     email, first_name: first_name || null, status: 'active', confirm_token: newToken(), unsub_token: newToken(),
-    source: 'weekend-signup', confirm_sent_at: now, confirmed_at: now
+    source, confirm_sent_at: now, confirmed_at: now
   });
   if (insErr) throw insErr;
   return 'added';
