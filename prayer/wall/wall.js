@@ -352,6 +352,7 @@
         ($('#pw-reach').checked ? '<p>Someone from TheWrkShop will email you to find a time to pray together.</p>' : '') +
         versesHTML(vs, 'Scripture for you' + (name ? ', ' + name : '')) +
         '<div class="pw-verses"><p class="pw-verses-label">We’re praying this with you</p><p class="pw-verse" style="font-style:italic">' + esc(st.starter) + '</p></div>' +
+        (cats.some(function (c) { return ['anxiety', 'grief', 'lonely', 'faith'].indexOf(c) > -1; }) ? '<p class="pt-small pt-muted">Carrying a lot right now? You don\u2019t have to be in crisis to talk to someone. Text HOME to <a href="sms:741741&body=HOME">741741</a> any time, or call the NAMI HelpLine at <a href="tel:18009506264">1-800-950-6264</a>. Both are free. <a href="#pw-help">More free support</a></p>' : '') +
         (cats.indexOf('temptation') > -1 ? '<p class="pt-small pt-muted">If you or someone you love wants help with addiction, SAMHSA’s free, confidential helpline is open any time: <a href="tel:18006624357">1-800-662-4357</a>.</p>' : '') +
         '<p class="pt-small pt-muted">After 30 days, we’ll email you to renew your request, update it or tell us how God answered.</p>' + nextButtons() + '</div>';
     }
