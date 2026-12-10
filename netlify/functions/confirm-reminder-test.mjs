@@ -13,8 +13,10 @@ export default async (req) => {
   const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
   try {
     if (url.searchParams.get('send') !== '1') {
-      const report = await sendConfirmReminders({ dryRun: true });
-      return Response.json({ note: 'Nothing sent. Add ?send=1 to email sample reminders to ' + TO + '.', due_today: report.due }, { headers });
+      let due_today;
+      try { due_today = (await sendConfirmReminders({ dryRun: true })).due; }
+      catch { due_today = 'Staging can’t see the subscriber list (that key lives only on the live site), so the live job decides who is due.'; }
+      return Response.json({ note: 'Nothing sent. Add ?send=1 to email sample reminders 1 and 2 to ' + TO + '.', due_today }, { headers });
     }
     const sample = { first_name: 'Steven', email: TO, confirm_token: 'sample-preview-link', wants_daily: true, wants_weekend: true };
     const join = LISTS.find(l => l.key === 'join');
