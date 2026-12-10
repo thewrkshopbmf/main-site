@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { passedTwoStep, TWO_STEP_MESSAGE } from '../shared/admin-aal.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -108,6 +109,10 @@ async function requireAdmin(request) {
 
   if (!profile || profile.role !== 'admin') {
     return { error: json({ ok: false, error: 'Admin access required' }, 403) };
+  }
+
+  if (!passedTwoStep(token)) {
+    return { error: json({ ok: false, error: TWO_STEP_MESSAGE }, 403) };
   }
 
   return { user, profile };
