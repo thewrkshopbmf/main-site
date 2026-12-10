@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <!-- Google Analytics (same GA4 property as the homepage's Firebase analytics) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N48478JV2Z"></script>
+  <script src="/scripts/site-safety.js" defer></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N48478JV2Z');</script>
 </head>
 <body>
@@ -49,9 +49,9 @@
         <label class="jn-choice"><input type="checkbox" name="daily" checked><span><b>The Daily</b>One Scripture, one hard question, one step. Weekday mornings in your inbox, with a Listen button so you can hear it instead.</span></label>
         <label class="jn-choice"><input type="checkbox" name="updates" checked><span><b>What’s New at TheWrkShop</b>New tools, studies and resources when they’re ready. Only when there’s something worth your time.</span></label>
         <label class="jn-choice"><input type="checkbox" name="weekend"><span><b>The Weekend 4-3-2-1</b>A short Friday recap: four Scriptures, three insights, two questions, one step. Good if a daily email is too much.</span></label>
-        <label class="jn-choice"><input type="checkbox" name="text" id="jnText"><span><b>The Daily by text</b>A short text every weekday morning, sent personally by Steven.</span></label>
+        <label class="jn-choice"><input type="checkbox" name="text" id="jnText"><span><b>The Daily by text <small>(US numbers only)</small></b>A short text every weekday morning, sent personally by Steven. Outside the US? Choose The Daily by email above.</span></label>
         <div class="jn-extra" id="jnTextExtra">
-          <div class="jn-field"><label for="jnPhone">Mobile number</label><input id="jnPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(555) 555-5555"></div>
+          <div class="jn-field"><label for="jnPhone">US mobile number</label><input id="jnPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(555) 555-5555"></div>
           <label class="jn-consent"><input type="checkbox" name="text_consent" id="jnConsent">I agree to receive TheWrkShop’s daily text at this number. Message and data rates may apply. Reply STOP anytime and you’ll be taken off.</label>
         </div>
         <label class="jn-choice"><input type="checkbox" name="group"><span><b>I’d like to be in a group</b>Talk with Steven about joining an online men’s group. No pressure, no pitch.</span></label>
@@ -130,6 +130,8 @@
   <script src="/join/join.js?v=1" defer></script>
   <script>
     (function () {
+      // US (+1) mobile numbers only: 10 digits, or 11 starting with 1; area codes never start with 0 or 1.
+      function isUsPhone(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return /^[2-9]\d{2}[2-9]\d{6}$/.test(d); }
       var form = document.getElementById('jnForm');
       var btn = document.getElementById('jnSubmit');
       var err = document.getElementById('jnError');
@@ -156,7 +158,7 @@
         };
         if (!(body.daily || body.updates || body.weekend || body.text || body.group)) { err.textContent = 'Pick at least one thing you’d like to receive.'; return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { err.textContent = 'Please enter a valid email address.'; return; }
-        if (body.text && String(body.phone || '').replace(/\D/g, '').length < 10) { err.textContent = 'Please add your mobile number for The Daily by text.'; return; }
+        if (body.text && !isUsPhone(body.phone)) { err.textContent = 'The Daily by text is for US mobile numbers only. Please enter a 10-digit US number, or choose The Daily by email.'; return; }
         if (body.text && !body.text_consent) { err.textContent = 'Please check the box agreeing to receive the daily text.'; return; }
 
         btn.disabled = true; btn.textContent = 'Joining…';

@@ -61,7 +61,7 @@ function head({ title, description, url, ogTitle, jsonLd }) {
 ${json(jsonLd)}
   </script>
   <!-- Google Analytics: page views and start/finish counts only, never answers. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N48478JV2Z"></script>
+  <script src="/scripts/site-safety.js" defer></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N48478JV2Z');</script>
 </head>`;
 }

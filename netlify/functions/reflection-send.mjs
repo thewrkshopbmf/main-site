@@ -4,6 +4,7 @@
 import { json, isEmail, FROM, sendEmail } from '../shared/daily-list.js';
 import { cleanScores, resultsEmail } from '../shared/reflection-plan.js';
 import { startPlan, planUnsubscribeUrl, unsubHeaders } from '../shared/reflection-list.js';
+import { humanCheck } from '../shared/human-check.js';
 
 const RESEND_WAIT_MINUTES = 5; // don't email the same address again within this window
 
@@ -12,6 +13,8 @@ export default async (req) => {
 
   let body = {};
   try { body = await req.json(); } catch { return json({ ok: false, error: 'Invalid request' }, 400); }
+  const notHuman = await humanCheck(req, body);
+  if (notHuman) return notHuman;
 
   // Bots fill every field; people never see this one.
   if (String(body.company || '').trim()) return json({ ok: true });

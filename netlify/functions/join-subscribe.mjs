@@ -2,6 +2,7 @@
 // The one sign-up form at thewrkshop.com/join. Saves his choices, emails one confirmation link
 // for the email lists he picked, and tells Steven about any text or group request right away.
 import { db, TABLE, json, newToken, cleanJoin, emailListsOf, sendConfirmation, notifyEmail, sendEmail, siteBase } from '../shared/join-list.js';
+import { humanCheck } from '../shared/human-check.js';
 
 const RESEND_WAIT_MINUTES = 10; // don't re-send the same confirmation more often than this
 const FLAGS = ['wants_daily', 'wants_weekend', 'wants_updates', 'wants_text', 'wants_group'];
@@ -12,6 +13,8 @@ export default async (req) => {
   let body = {};
   try { body = await req.json(); } catch { return json({ ok: false, error: 'Invalid request' }, 400); }
   if (String(body.company || '').trim()) return json({ ok: true, status: 'pending', lists: ['daily'] }); // bots
+  const notHuman = await humanCheck(req, body);
+  if (notHuman) return notHuman;
 
   const cleaned = cleanJoin(body);
   if (!cleaned.ok) return json({ ok: false, error: cleaned.error }, 400);
