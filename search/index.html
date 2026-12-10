@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search | TheWrkShop</title>
+  <meta name="description" content="Search every Daily, study, tool and question at TheWrkShop. Can't find it? Steven hears about it and gets to work."/>
+  <meta name="robots" content="noindex, follow"/>
+  <link rel="canonical" href="https://thewrkshop.com/search/"/>
+  <link rel="stylesheet" href="/style.css"/>
+  <link rel="stylesheet" href="/patterns/patterns.css"/>
+  <link rel="stylesheet" href="/search/search.css"/>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico?v=2">
+  <script src="/scripts/site-safety.js" defer></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N48478JV2Z',{page_location:location.origin+location.pathname});</script>
+</head>
+<body class="pt-page search-page">
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="pt-hero">
+      <div class="pt-narrow">
+        <span class="pt-eyebrow">Search</span>
+        <h1 class="pt-h1">What are you looking for?</h1>
+        <form class="sr-form" id="srForm" role="search" action="/search/" method="get">
+          <label class="sr-visually-hidden" for="srInput">Search TheWrkShop</label>
+          <input class="sr-input" id="srInput" name="q" type="search" autocomplete="off" enterkeyhint="search"
+                 placeholder="Try: anger, porn, my marriage, prayer, leadership" maxlength="120">
+          <button class="sr-btn" type="submit">Search</button>
+        </form>
+        <p class="sr-hint" id="srHint">Every Daily, study, tool and question on the site.</p>
+      </div>
+    </section>
+    <section class="pt-section">
+      <div class="pt-narrow">
+        <div id="srStatus" class="sr-status" role="status" aria-live="polite"></div>
+        <div id="srTopics" class="sr-topics"></div>
+        <ol id="srResults" class="sr-results"></ol>
+
+        <div id="srMiss" class="sr-miss" hidden>
+          <h2 class="sr-miss-title">We don’t have that yet.</h2>
+          <p>Steven has been told someone is looking for <b id="srMissQ"></b>, so he can pull it from the vault or build it.</p>
+        </div>
+
+        <div id="srAsk" class="sr-ask" hidden>
+          <p class="sr-ask-lead" id="srAskLead">Want a note when it’s ready? Add your email (optional).</p>
+          <form id="srAskForm" class="sr-ask-form">
+            <label class="sr-visually-hidden" for="srAskWhat">What are you looking for?</label>
+            <textarea id="srAskWhat" maxlength="600" rows="2" placeholder="Anything else Steven should know? (optional)"></textarea>
+            <div class="sr-ask-row">
+              <label class="sr-visually-hidden" for="srAskEmail">Your email (optional)</label>
+              <input id="srAskEmail" type="email" autocomplete="email" maxlength="254" placeholder="Your email (optional)">
+              <label class="sr-visually-hidden" for="srAskName">First name (optional)</label>
+              <input id="srAskName" type="text" autocomplete="given-name" maxlength="60" placeholder="First name (optional)">
+            </div>
+            <input type="text" id="srCompany" class="sr-visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="sr-btn" type="submit" id="srAskBtn">Send to Steven</button>
+            <p class="sr-ask-note" id="srAskNote" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <p class="sr-more" id="srMore" hidden>Not what you needed? <button type="button" class="sr-link" id="srMoreBtn">Tell Steven what you’re looking for</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <nav class="footer-links" aria-label="Browse">
+        <a href="/upstream/">Start Here</a>
+        <a href="/daily.html">The Daily</a>
+        <a href="/leadership/">Leadership</a>
+        <a href="/get-known.html">Groups</a>
+        <a href="/library/">Library</a>
+        <a href="/blog-archive.html">Blog</a>
+        <a href="/podcasts.html">Podcast</a>
+        <a href="/resources.html">Resources</a>
+        <a href="/#contact">Contact</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <div class="footer-logo"><img src="/assets/images/thewrkshop-logo-transparent-trimmed.png" alt="TheWrkShop" width="233" height="180" loading="lazy"></div>
+      <p>&copy; 2026 <span class="sitename"></span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/search/search.js" defer></script>
+</body>
+</html>

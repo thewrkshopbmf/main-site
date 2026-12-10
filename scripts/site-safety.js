@@ -104,7 +104,7 @@
   var SITE_KEY = '';                          // TheWrkShop's Cloudflare Turnstile site key (public) goes here
   var TEST_KEY = '1x00000000000000000000BB';  // Cloudflare's invisible always-pass test key (staging only)
   var PROTECTED = ['/email/join', '/email/subscribe', '/email/weekend/subscribe', '/contact/send', '/groups/apply',
-    '/every-room/check', '/reflection/send', '/reflection/pattern-send', '/reflection/belief-send'];
+    '/every-room/check', '/reflection/send', '/reflection/pattern-send', '/reflection/belief-send', '/search/miss'];
 
   var key = SITE_KEY || (location.hostname.indexOf('staging--') === 0 ? TEST_KEY : '');
   if (!key || !window.fetch || !window.Promise) return;
