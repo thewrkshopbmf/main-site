@@ -1,9 +1,9 @@
 /* TheWrkShop site safety: one small script on every page. It does two things.
  *
- * 1. Analytics consent. Visitors whose device is set to a European time zone (EU, UK, Ukraine and
- *    the rest of Europe) are asked before Google Analytics loads, as European law requires.
- *    Everyone else gets Analytics as before. Anyone can change their choice from the Privacy
- *    page (it calls window.wrkCookieSettings()).
+ * 1. Analytics consent. Visitors whose device is set to a time zone outside the United States are
+ *    asked before Google Analytics loads (Europe, the UK, Brazil, Quebec, South Korea and others
+ *    require it, and more countries keep adding similar laws). US visitors get Analytics as before.
+ *    Anyone can change their choice from the Privacy page (it calls window.wrkCookieSettings()).
  *
  * 2. Bot check on forms that send email. Before a sign-up or form is sent, Cloudflare Turnstile
  *    (free, almost always invisible) confirms a person is there, and its one-time token rides
@@ -19,14 +19,14 @@
   /* ---------- 1. Analytics consent ---------- */
   var GA_ID = 'G-N48478JV2Z';
   var CONSENT_KEY = 'wrk-analytics-consent'; // 'yes' | 'no'
-  var EUROPE_EXTRA = ['Atlantic/Azores', 'Atlantic/Madeira', 'Atlantic/Canary', 'Atlantic/Reykjavik',
-    'Atlantic/Faroe', 'Asia/Nicosia', 'Asia/Famagusta', 'Arctic/Longyearbyen'];
+  // US time zones (all 50 states, plus Puerto Rico and the other US territories).
+  var US_ZONE = /^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Boise|Detroit|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+|Puerto_Rico|St_Thomas)|Pacific\/(Honolulu|Guam|Saipan|Pago_Pago)|US\/.+)$/;
 
-  function inEurope() {
+  function askFirst() {
     var tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return true; }
     if (!tz) return true; // can't tell: ask, to be safe
-    return tz.indexOf('Europe/') === 0 || EUROPE_EXTRA.indexOf(tz) > -1;
+    return !US_ZONE.test(tz);
   }
   function getChoice() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
   function setChoice(v) { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {} }
@@ -97,7 +97,7 @@
 
   var choice = getChoice();
   if (choice === 'no') { /* respect it */ }
-  else if (choice === 'yes' || !inEurope()) loadAnalytics();
+  else if (choice === 'yes' || !askFirst()) loadAnalytics();
   else whenReady(showBanner);
 
   /* ---------- 2. Bot check on forms that send email ---------- */
