@@ -206,7 +206,7 @@ def head(title, desc, path, ld):
   <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N48478JV2Z"></script>
+  <script src="/scripts/site-safety.js" defer></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-N48478JV2Z',{{page_location:location.origin+location.pathname}});</script>
 </head>
 '''

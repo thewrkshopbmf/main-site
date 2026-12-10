@@ -1113,7 +1113,7 @@ async function buildSharePages(visible) {
     .share-audit-note { color: #59655f; font-style: italic; margin: .2rem 0 .6rem; }
 ${FLOW_CSS}
   </style>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N48478JV2Z"></script>
+  <script src="/scripts/site-safety.js" defer></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N48478JV2Z');</script>
 </head>
 <body>

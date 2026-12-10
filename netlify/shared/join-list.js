@@ -55,8 +55,12 @@ export function cleanJoin(body = {}) {
     return { ok: false, error: 'Pick at least one thing you’d like to receive.' };
   }
   if (row.wants_text) {
-    const digits = String(body.phone || '').replace(/\D/g, '');
-    if (digits.length < 10 || digits.length > 15) return { ok: false, error: 'Please add a mobile number for The Daily by text.' };
+    // The Daily by text is for US (+1) mobile numbers only: 10 digits, or 11 starting with 1.
+    let digits = String(body.phone || '').replace(/\D/g, '');
+    if (digits.length === 11 && digits[0] === '1') digits = digits.slice(1);
+    if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(digits)) {
+      return { ok: false, error: 'The Daily by text is for US mobile numbers only. Please enter a 10-digit US number, or choose The Daily by email.' };
+    }
     if (!yes(body.text_consent)) return { ok: false, error: 'Please check the box agreeing to receive the daily text.' };
     row.phone = clean(body.phone, 30);
     row.text_consent_at = new Date().toISOString();
