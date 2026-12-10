@@ -147,7 +147,7 @@ HEAD = """<!DOCTYPE html>
   </script>
   <!-- Google Analytics: page views only. The address is sent without anything after ? or #,
        so tool choices (e.g. #path=silence) never reach analytics. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
+  <script src="/scripts/site-safety.js" defer></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{ga}',{{page_location:location.origin+location.pathname}});</script>
 </head>
 <body class="pt-page pr-page {body_class}">

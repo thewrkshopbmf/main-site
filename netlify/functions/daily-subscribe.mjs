@@ -1,6 +1,7 @@
 // POST /email/subscribe  { email, first_name, company (honeypot) }
 // Adds a man to The Daily list as "pending" and emails him a confirmation link.
 import { db, TABLE, json, isEmail, newToken, sendConfirmation } from '../shared/daily-list.js';
+import { humanCheck } from '../shared/human-check.js';
 
 const RESEND_WAIT_MINUTES = 10; // don't re-send a confirmation to the same address more often than this
 
@@ -9,6 +10,8 @@ export default async (req) => {
 
   let body = {};
   try { body = await req.json(); } catch { return json({ ok: false, error: 'Invalid request' }, 400); }
+  const notHuman = await humanCheck(req, body);
+  if (notHuman) return notHuman;
 
   // Bots fill every field; people never see this one.
   if (String(body.company || '').trim()) return json({ ok: true, status: 'pending' });

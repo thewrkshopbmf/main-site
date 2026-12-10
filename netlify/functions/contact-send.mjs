@@ -3,6 +3,7 @@
 // and sends the sender a short "we got it" note.
 import { db, json, sendEmail, FROM } from '../shared/daily-list.js';
 import { emailLayout, escapeHtml, EMAIL_COLORS as C } from '../shared/daily-email.js';
+import { humanCheck } from '../shared/human-check.js';
 
 const NOTIFY_TO = process.env.CONTACT_NOTIFY_EMAIL || 'steven@thewrkshop.com';
 const TABLE = 'contact_messages';
@@ -32,6 +33,8 @@ export default async (req) => {
 
   // Bots fill every field; people never see this one.
   if (str(body.company, 200)) return reply(true);
+  const notHuman = await humanCheck(req, body);
+  if (notHuman) return isForm ? reply(false) : notHuman;
 
   const name = str(body.name, 100);
   const email = str(body.email, 254).toLowerCase();

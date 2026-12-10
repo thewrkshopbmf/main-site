@@ -1,12 +1,15 @@
 // POST /every-room/check  { first_name, email?, self: { room: 1-5 }, company (honeypot) }
 // Creates his "Ask the people who see you" invite. Returns his invite link and his private answers link.
 import { db, json, siteBase, CHECKS, cleanCheck, ownerKey, inviteCode, inviteUrl, resultsUrl, linksEmail, sendEmail } from '../shared/every-room.js';
+import { humanCheck } from '../shared/human-check.js';
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
   let body = {};
   try { body = await req.json(); } catch { return json({ ok: false, error: 'Invalid request' }, 400); }
   if (String(body.company || '').trim()) return json({ ok: false, error: 'Please try again.' }, 400); // bots
+  const notHuman = await humanCheck(req, body);
+  if (notHuman) return notHuman;
 
   const cleaned = cleanCheck(body);
   if (!cleaned.ok) return json({ ok: false, error: cleaned.error }, 400);

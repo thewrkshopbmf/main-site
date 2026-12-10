@@ -2,6 +2,7 @@
 // Saves the answers, emails TheWrkShop, and sends the man a "what happens next" email.
 import { db, json, sendEmail, FROM } from '../shared/daily-list.js';
 import { TABLE, cleanIntake, applicantEmail, notifyEmail } from '../shared/group-intake.js';
+import { humanCheck } from '../shared/human-check.js';
 
 const NOTIFY_TO = process.env.GROUP_INTAKE_NOTIFY_EMAIL || 'steven@thewrkshop.com';
 const REPEAT_MINUTES = 10; // ignore a second submit from the same email this soon
@@ -11,6 +12,8 @@ export default async (req) => {
 
   let body = {};
   try { body = await req.json(); } catch { return json({ ok: false, error: 'Invalid request' }, 400); }
+  const notHuman = await humanCheck(req, body);
+  if (notHuman) return notHuman;
 
   // Bots fill every field; people never see this one.
   if (String(body.company || '').trim()) return json({ ok: true });

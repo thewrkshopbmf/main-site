@@ -175,7 +175,7 @@ ${list.map(e => `        <li><a href="${esc(e.href)}">${esc(dailyName(e))}</a><s
     @media print { .lib-jump { display:none; } .lib-section { break-inside:auto; } }
   </style>
   <!-- Google Analytics (same GA4 property as the homepage's Firebase analytics) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N48478JV2Z"></script>
+  <script src="/scripts/site-safety.js" defer></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N48478JV2Z');</script>
 </head>
 <body>

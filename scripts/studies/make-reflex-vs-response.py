@@ -26,7 +26,7 @@ SLUG = 'reflex-vs-response'
 TITLE = 'The Reflex vs. the Response'
 SUB = 'What Comes Out of You First?'
 
-GA = """  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N48478JV2Z"></script>
+GA = """  <script src="/scripts/site-safety.js" defer></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N48478JV2Z');</script>"""
 
 FOOTER = """  <footer>

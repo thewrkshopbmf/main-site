@@ -1,6 +1,7 @@
 // POST /email/weekend/subscribe  { email, first_name, also_daily, company (honeypot), source }
 // Adds a man to the Weekend 4-3-2-1 list as "pending" and emails him a confirmation link.
 import { db, TABLE, json, isEmail, newToken, sendConfirmation } from '../shared/weekend-list.js';
+import { humanCheck } from '../shared/human-check.js';
 
 const RESEND_WAIT_MINUTES = 10;
 
@@ -10,6 +11,8 @@ export default async (req) => {
   let body = {};
   try { body = await req.json(); } catch { return json({ ok: false, error: 'Invalid request' }, 400); }
   if (String(body.company || '').trim()) return json({ ok: true, status: 'pending' }); // bots
+  const notHuman = await humanCheck(req, body);
+  if (notHuman) return notHuman;
 
   const email = String(body.email || '').trim().toLowerCase();
   const firstName = String(body.first_name || '').trim().slice(0, 60) || null;
