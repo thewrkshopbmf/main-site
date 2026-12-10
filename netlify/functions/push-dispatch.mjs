@@ -1,3 +1,5 @@
+import { passedTwoStep, TWO_STEP_MESSAGE } from '../shared/admin-aal.js';
+
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -413,6 +415,10 @@ async function verifyAdminFromBearer(authHeader) {
   const profile = profiles[0];
   if (!profile || profile.role !== 'admin') {
     throw new Error('Admin access required.');
+  }
+
+  if (!passedTwoStep(jwt)) {
+    throw new Error(TWO_STEP_MESSAGE);
   }
 
   return { user, profile };

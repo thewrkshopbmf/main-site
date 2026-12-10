@@ -285,6 +285,12 @@
         padding: 2rem 1.25rem;
       }
     }
+    .mfa-step h3 { margin: 0 0 6px; font-size: 1.25rem; }
+    .mfa-steps { margin: 10px 0 14px; padding-left: 20px; line-height: 1.5; }
+    .mfa-qr { display: block; margin: 8px 0 12px; background: #fff; border: 1px solid #dedfd6; border-radius: 8px; padding: 8px; }
+    .mfa-secret code { font-size: .95rem; word-break: break-all; letter-spacing: .04em; }
+    .mfa-tip { font-size: .9rem; opacity: .8; }
+    .mfa-code { font-size: 1.4rem; letter-spacing: .3em; max-width: 220px; }
   </style>
 </head>
 <body>
@@ -332,6 +338,31 @@
             </div>
           </form>
 
+          <div class="mfa-step" id="mfaStep" hidden>
+            <h3 id="mfaTitle">Enter your 6-digit code</h3>
+            <p class="subtext" id="mfaIntro">Open your authenticator app and enter the code for TheWrkShop.</p>
+            <div class="mfa-setup" id="mfaSetup" hidden>
+              <ol class="mfa-steps">
+                <li>On your phone, open an authenticator app (Google Authenticator, Microsoft Authenticator, or your iPhone's Passwords app).</li>
+                <li>Add a new account and scan this code.</li>
+                <li>Type the 6-digit code it shows below.</li>
+              </ol>
+              <img class="mfa-qr" id="mfaQr" alt="QR code to add TheWrkShop to your authenticator app" width="200" height="200">
+              <p class="mfa-secret">Can't scan? Enter this setup key in the app instead:<br><code id="mfaSecret"></code></p>
+              <p class="mfa-tip">Save this setup key somewhere safe (like your password manager). If you ever lose your phone, it lets you add TheWrkShop to a new one.</p>
+            </div>
+            <form id="mfaForm" autocomplete="off">
+              <div class="form-group">
+                <label class="form-label" for="mfaCode">6-digit code</label>
+                <input class="form-input mfa-code" id="mfaCode" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" placeholder="123456" required>
+              </div>
+              <div class="login-actions">
+                <button type="submit" class="login-btn" id="mfaBtn">Verify</button>
+                <button type="button" class="textish-btn" id="mfaSignOut">Use a different account</button>
+              </div>
+            </form>
+          </div>
+
           <div class="login-note" id="loginMessage">
             Sign in to continue.
           </div>
@@ -376,14 +407,87 @@
       return data?.role || 'member';
     }
 
+    // Admins must pass 2-step verification (a 6-digit code from an authenticator app).
+    const mfaStep = document.getElementById('mfaStep');
+    const mfaForm = document.getElementById('mfaForm');
+    const mfaCode = document.getElementById('mfaCode');
+    const mfaBtn = document.getElementById('mfaBtn');
+    let factorId = null;
+
+    function adminNext() {
+      const next = new URLSearchParams(location.search).get('next') || '';
+      return /^\/admin\/[\w\-./?=&%]*$/.test(next) ? next : 'admin/admin.html';
+    }
+
     async function redirectForUser(user) {
       const role = await getRole(user.id);
-      if (role === 'admin') {
-        window.location.href = 'admin/admin.html';
-      } else {
+      if (role !== 'admin') {
         window.location.href = 'resources.html';
+        return;
       }
+      const { data: aal, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (error) throw error;
+      if (aal.currentLevel === 'aal2') {
+        window.location.href = adminNext();
+        return;
+      }
+      await startTwoStep();
     }
+
+    async function startTwoStep() {
+      form.hidden = true;
+      mfaStep.hidden = false;
+      const { data, error } = await supabase.auth.mfa.listFactors();
+      if (error) throw error;
+      const verified = (data.totp || []).find(f => f.status === 'verified');
+      if (verified) {
+        factorId = verified.id;
+        setMessage('Enter the code from your authenticator app.');
+      } else {
+        // First time: clear any half-finished setup, then show a new QR code.
+        for (const f of (data.all || [])) {
+          if (f.status === 'unverified') await supabase.auth.mfa.unenroll({ factorId: f.id });
+        }
+        const { data: en, error: enErr } = await supabase.auth.mfa.enroll({
+          factorType: 'totp',
+          issuer: 'TheWrkShop',
+          friendlyName: 'TheWrkShop admin ' + new Date().toISOString().slice(0, 10)
+        });
+        if (enErr) throw enErr;
+        factorId = en.id;
+        const qr = en.totp.qr_code || '';
+        document.getElementById('mfaQr').src = qr.startsWith('data:') ? qr : 'data:image/svg+xml;utf-8,' + encodeURIComponent(qr);
+        document.getElementById('mfaSecret').textContent = en.totp.secret;
+        document.getElementById('mfaTitle').textContent = 'Set up 2-step verification';
+        document.getElementById('mfaIntro').textContent = 'Admin access now needs a code from your phone as well as your password. This takes about a minute, one time.';
+        document.getElementById('mfaSetup').hidden = false;
+        setMessage('Scan the code, then enter the 6 digits your app shows.');
+      }
+      mfaCode.focus();
+    }
+
+    mfaForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = mfaCode.value.replace(/\D/g, '');
+      if (code.length !== 6) { setMessage('Enter the 6 digits from your authenticator app.'); return; }
+      mfaBtn.disabled = true;
+      setMessage('Checking your code...', true);
+      try {
+        const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
+        if (error) throw error;
+        setMessage('Verified. Redirecting...', true);
+        window.location.href = adminNext();
+      } catch (err) {
+        setMessage('That code didn’t work. Codes change every 30 seconds, so enter the newest one and try again.');
+        mfaCode.select();
+        mfaBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('mfaSignOut').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      window.location.href = 'login.html';
+    });
 
     (async function autoRedirectIfAlreadySignedIn() {
       try {
@@ -426,8 +530,15 @@
         const user = data?.user;
         if (!user) throw new Error('No user returned from sign-in.');
 
-        setMessage('Login successful. Redirecting...', true);
-        await redirectForUser(user);
+        setMessage('Password accepted.', true);
+        try {
+          await redirectForUser(user);
+        } catch (stepErr) {
+          setMessage('Signed in, but 2-step verification could not start: ' + (stepErr.message || 'unknown error') + '. Please refresh and try again.');
+          btn.disabled = false;
+          resendBtn.disabled = false;
+        }
+        return;
       } catch (err) {
         setMessage(
           'Login failed. Check your email and password. If you recently created your account, you may still need to verify your email before signing in.'
