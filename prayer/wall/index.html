@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/style.css"/>
   <link rel="stylesheet" href="/patterns/patterns.css"/>
   <link rel="stylesheet" href="/prayer/prayer.css?v=4"/>
-  <link rel="stylesheet" href="/prayer/wall/wall.css?v=1"/>
+  <link rel="stylesheet" href="/prayer/wall/wall.css?v=2"/>
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico?v=2">
   <meta name="description" content="Share what you're carrying, stand with someone in theirs, and see how God has moved. Every request is read by a real person and comes with Scripture chosen for it."/>
   <link rel="canonical" href="https://thewrkshop.com/prayer/wall/"/>
@@ -29,13 +29,13 @@
       <div class="pt-narrow">
         <nav class="pt-crumbs" aria-label="Breadcrumb"><a href="/resources.html">Resources</a> / <a href="/prayer/">Prayer Formation</a> / Prayer Wall</nav>
         <span class="pt-eyebrow">Prayer Wall</span>
-        <h1 class="pt-h1">Nobody should carry it <em>alone.</em></h1>
+        <h1 class="pt-h1 pw-title">Nobody should carry it alone.</h1>
         <p class="pt-lead">Share what you're carrying. Stand with someone in theirs. Every request is read by a real person before it goes up, and each one comes with Scripture chosen for it.</p>
         <div class="pt-actions">
           <a class="pt-btn pt-btn--ember" href="#share" data-tab-link="share">Share a request</a>
           <a class="pt-btn pt-btn--ghost" href="#pray" data-tab-link="pray">Pray for someone now</a>
         </div>
-        <p class="pr-promise">Email required · First name optional · Read before it's posted · Your email is never shown</p>
+        <blockquote class="pw-hero-verse"><p>Carry one another’s burdens, and in this way you will fulfill the law of Christ.</p><cite>Galatians 6:2</cite></blockquote>
       </div>
     </section>
 
@@ -55,8 +55,8 @@
         <!-- PRAY NOW: one request at a time -->
         <div class="pw-panel" role="tabpanel" id="panel-pray" aria-labelledby="tab-pray" tabindex="-1">
           <div class="pw-panel-head">
-            <h2 class="pt-h2">Pray for one person. <em>Then the next.</em></h2>
-            <p class="pt-muted">Read it slowly. Pray the Scripture over them. When you're done, let them know they're not alone.</p>
+            <h2 class="pt-h2">Pray for one person, then the next.</h2>
+            <p class="pt-muted">Read it slowly. Pray the Scripture over them. Then let them know they’re not alone. Requests with the least prayer come first, so no one is overlooked.</p>
           </div>
           <div id="pw-one" aria-live="polite"></div>
         </div>
@@ -75,8 +75,8 @@
         <div class="pw-panel" role="tabpanel" id="panel-moved" aria-labelledby="tab-moved" tabindex="-1" hidden>
           <div class="pw-panel-head">
             <h2 class="pt-h2">God moved.</h2>
-            <p class="pt-muted">Answered prayers, big and small. Read them on the days you're still waiting. <em>“I will recount all Your wonders.”</em> (Psalm 9:1)</p>
-            <button class="pt-btn pt-btn--ghost pw-small" type="button" data-share-mode="praise">Share what God did →</button>
+            <p class="pt-muted">Answered prayers, big and small. Read them on the days you’re still waiting.</p>
+            <button class="pt-btn pt-btn--ghost pw-small" type="button" data-share-mode="praise">Share what God did</button>
           </div>
           <div class="pw-grid" id="pw-moved"></div>
         </div>
@@ -85,7 +85,7 @@
         <div class="pw-panel" role="tabpanel" id="panel-share" aria-labelledby="tab-share" tabindex="-1" hidden>
           <div class="pw-panel-head">
             <h2 class="pt-h2">Share with us.</h2>
-            <p class="pt-muted">A real person reads every request before it goes up. You'll get Scripture chosen for what you share.</p>
+            <p class="pt-muted">Your email is required and never shown. Your first name is optional. A real person reads every request before it goes up, and you’ll get Scripture chosen for what you share.</p>
           </div>
 
           <div class="pw-mode" role="radiogroup" aria-label="What are you sharing?">
@@ -237,6 +237,6 @@
   </footer>
   <script src="/script.js"></script>
   <script src="/prayer/wall/scripture.js?v=1"></script>
-  <script src="/prayer/wall/wall.js?v=3"></script>
+  <script src="/prayer/wall/wall.js?v=4"></script>
 </body>
 </html>

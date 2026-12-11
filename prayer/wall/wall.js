@@ -23,7 +23,7 @@
   ];
   var PRAISE = [
     { id: 'p1', name: 'Ray', cats: ['work'], weeks: 7, stood: 41, thanks: 12, was: 'Pray for a job. Out of work since spring.',
-      moved: 'Started a new role Monday, and it fits better than the one I lost. 41 of you stood with me. I felt it.' },
+      moved: 'Started a new role Monday, and it fits better than the one I lost. So many of you stood with me. I felt it.' },
     { id: 'p2', name: '', cats: ['family'], weeks: 11, stood: 26, thanks: 19, was: "My daughter has been far from us and far from God.",
       moved: 'She came to church with us on Sunday and asked if we could get lunch next week. It is a start. Keep praying.' },
     { id: 'p3', name: 'Kevin', cats: ['lonely'], weeks: 4, stood: 15, thanks: 9, was: 'Pray I find a group of guys to do life with.',
@@ -65,12 +65,12 @@
     var s = S[r.cats[0]] || S.other;
     return '<details class="pw-starter"' + (open ? ' open' : '') + '><summary>Not sure what to pray? Start here.</summary><p>' + esc(s.starter) + '</p></details>';
   }
-  function tagsHTML(cats) { return cats.map(function (c, i) { return '<span class="pw-tag' + (i ? ' pw-tag--sky' : '') + '">' + esc(label(c)) + '</span>'; }).join(''); }
+  function tagsHTML(cats) { return '<span class="pw-about">' + cats.map(function (c) { return esc(label(c)); }).join(', ') + '</span>'; }
+  var FLAME = '<svg class="pw-flame" viewBox="0 0 20 26" aria-hidden="true" focusable="false"><path d="M10 1.5c1.2 4.3 6.5 7.6 6.5 13.4A6.5 6.5 0 0 1 3.5 15c0-3.4 2-5.6 3.6-7.5.3 2.2 1.2 3.6 2.6 4.3C9.4 8.7 9 5 10 1.5z"/></svg>';
 
   // ---------- request card (wall + pray now) ----------
   function standLabel(r) {
-    return r.stood ? 'You stood with ' + esc(forWhom(r)) + ' <span class="pw-n">· ' + r.stands + '</span>'
-                   : 'I’m standing with you <span class="pw-n">· ' + r.stands + '</span>';
+    return FLAME + '<span>' + (r.stood ? 'You’re standing with ' + esc(r.name || 'them') : 'I’m standing with you') + '</span>';
   }
   function cardHTML(r, big) {
     var vs = pickVerses(r.cats, r.id);
@@ -78,14 +78,14 @@
       ? '<details class="pw-words"><summary>' + r.words.length + (r.words.length === 1 ? ' word' : ' words') + ' of encouragement</summary><ul>' +
         r.words.map(function (w) { return '<li>' + esc(w.text) + '<span>— ' + esc(w.from) + '</span></li>'; }).join('') + '</ul></details>' : '';
     var scripture = versesHTML(vs, 'Scripture for ' + (r.name || 'this request'));
-    return '<article class="pw-card' + (big ? ' pw-card--big' : '') + '" data-id="' + r.id + '">' +
-      '<div class="pw-meta"><span class="pw-who">' + esc(who(r)) + '</span>' + tagsHTML(r.cats) + '<span>' + ago(r.hours) + '</span></div>' +
+    return '<article class="pw-note' + (big ? ' pw-note--focus' : '') + (r.stood ? ' is-lit' : '') + '" data-id="' + r.id + '">' +
+      '<header class="pw-note-head"><span class="pw-who">' + esc(who(r)) + '</span><span class="pw-when">' + ago(r.hours) + '</span>' + tagsHTML(r.cats) + '</header>' +
       '<p class="pw-text">' + esc(r.text) + '</p>' +
-      (big ? scripture + starterHTML(r, false) : '<details class="pw-more"><summary>Scripture and a prayer for ' + esc(r.name || 'this request') + '</summary>' + scripture + starterHTML(r, true) + '</details>') +
+      (big ? scripture + starterHTML(r, false) : '<details class="pw-more"><summary>Scripture for ' + esc(r.name || 'this request') + '</summary>' + scripture + starterHTML(r, true) + '</details>') +
       '<div class="pw-actions"><button type="button" class="pw-stand" data-stand="' + r.id + '" aria-pressed="' + (r.stood ? 'true' : 'false') + '">' + standLabel(r) + '</button>' +
       '<button type="button" class="pw-link" data-word="' + r.id + '">Send a word</button></div>' +
       '<div class="pw-word-slot"></div>' + words +
-      (big ? '' : '<p class="pt-small pt-muted" style="margin:0">' + daysLeft(r.hours) + '</p>') +
+      (big ? '' : '<p class="pw-left">' + daysLeft(r.hours) + '</p>') +
       '</article>';
   }
 
@@ -98,15 +98,16 @@
       var r = find(st.getAttribute('data-stand'));
       if (!r || r.stood) return;
       r.stood = true; r.stands++; sessionCount++;
+      $$('.pw-note[data-id="' + r.id + '"]').forEach(function (n) { n.classList.add('is-lit'); });
       $$('[data-stand="' + r.id + '"]').forEach(function (b) { b.setAttribute('aria-pressed', 'true'); b.innerHTML = standLabel(r); });
-      var card = st.closest('.pw-card');
+      var card = st.closest('.pw-note');
       var slot = $('.pw-word-slot', card);
-      if (slot && !slot.innerHTML) slot.innerHTML = '<p class="pw-thanks">Thank you. ' + esc(r.name || 'They') + ' will get an email that ' + r.stands + ' people are standing with them.</p>';
+      if (slot && !slot.innerHTML) slot.innerHTML = '<p class="pw-thanks">Thank you. ' + esc(r.name || 'They') + ' will get an email letting them know someone is standing with them.</p>';
       if (card.closest('#pw-one')) renderProgress();
       return;
     }
     var wd = e.target.closest('[data-word]');
-    if (wd) { openWord(find(wd.getAttribute('data-word')), wd.closest('.pw-card')); return; }
+    if (wd) { openWord(find(wd.getAttribute('data-word')), wd.closest('.pw-note')); return; }
   });
 
   function openWord(r, card) {
@@ -143,12 +144,12 @@
   }
   function renderProgress() {
     var p = $('#pw-one .pw-progress span:last-child');
-    if (p) p.textContent = sessionCount ? 'You’ve stood with ' + sessionCount + (sessionCount === 1 ? ' person' : ' people') + ' today' : 'Fewest prayers first';
+    if (p) p.textContent = sessionCount ? 'You’ve stood with ' + sessionCount + (sessionCount === 1 ? ' person' : ' people') + ' today' : 'Requests with the least prayer come first';
   }
   function renderOne() {
     var box = $('#pw-one');
     if (qi >= queue.length) {
-      box.innerHTML = '<div class="pw-card pw-end"><h3 class="pt-h3">You prayed through the whole wall.</h3><p class="pt-muted">Thank you. ' +
+      box.innerHTML = '<div class="pw-note pw-end"><h3 class="pt-h3">You prayed through the whole wall.</h3><p class="pt-muted">Thank you. ' +
         (sessionCount ? 'You stood with ' + sessionCount + (sessionCount === 1 ? ' person' : ' people') + ' today. ' : '') +
         'Every one of them will know they weren’t alone.</p><div class="pt-actions" style="justify-content:center"><button type="button" class="pt-btn pt-btn--ember" data-go="moved">See how God has moved</button><button type="button" class="pt-btn pt-btn--ghost" data-restart>Start again</button></div></div>';
       return;
@@ -157,7 +158,7 @@
     box.innerHTML = '<div class="pw-progress"><span>' + (qi + 1) + ' of ' + queue.length + '</span><span></span></div>' + cardHTML(r, true);
     var actions = $('.pw-actions', box);
     var next = document.createElement('button');
-    next.type = 'button'; next.className = 'pt-btn pt-btn--ghost pw-small pw-next'; next.textContent = qi + 1 < queue.length ? 'Next person →' : 'Finish';
+    next.type = 'button'; next.className = 'pt-btn pt-btn--ghost pw-small pw-next'; next.textContent = qi + 1 < queue.length ? 'Next person' : 'Finish';
     next.addEventListener('click', function () { qi++; renderOne(); $('#panel-pray').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     actions.appendChild(next);
     renderProgress();
@@ -191,20 +192,19 @@
   function renderMoved() {
     $('#pw-moved').innerHTML = PRAISE.map(function (p) {
       var v = S.praise.verses[hash(p.id) % S.praise.verses.length];
-      return '<article class="pw-card pw-card--praise">' +
-        '<div class="pw-meta"><span class="pw-who">' + esc(who(p)) + '</span>' + tagsHTML(p.cats) + '<span class="pw-badge">Answered after ' + p.weeks + ' weeks</span></div>' +
-        '<p class="pw-was"><strong>What we prayed for:</strong> ' + esc(p.was) + '</p>' +
-        '<p class="pw-moved-label">How God moved</p><p class="pw-text">' + esc(p.moved) + '</p>' +
+      return '<article class="pw-note pw-note--answered' + (p.thanked ? ' is-lit' : '') + '">' +
+        '<header class="pw-note-head"><span class="pw-who">' + esc(who(p)) + '</span><span class="pw-when">Answered after ' + p.weeks + ' weeks</span>' + tagsHTML(p.cats) + '</header>' +
+        '<p class="pw-was">They prayed for: ' + esc(p.was) + '</p>' +
+        '<p class="pw-text">' + esc(p.moved) + '</p>' +
         versesHTML([v], 'Give thanks', true) +
-        '<div class="pw-actions"><button type="button" class="pw-stand" data-thank="' + p.id + '" aria-pressed="' + (p.thanked ? 'true' : 'false') + '">' +
-        (p.thanked ? 'Praise God' : 'Give thanks with ' + esc(p.name || 'them')) + ' <span class="pw-n">· ' + p.thanks + '</span></button>' +
-        '<span class="pt-small pt-muted">' + p.stood + ' people stood with ' + esc(p.name || 'them') + '</span></div></article>';
+        '<div class="pw-actions"><button type="button" class="pw-stand" data-thank="' + p.id + '" aria-pressed="' + (p.thanked ? 'true' : 'false') + '">' + FLAME +
+        '<span>' + (p.thanked ? 'You gave thanks with ' + esc(p.name || 'them') : 'Give thanks with ' + esc(p.name || 'them')) + '</span></button></div></article>';
     }).join('');
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-thank]'); if (!t) return;
     var p = PRAISE.filter(function (x) { return x.id === t.getAttribute('data-thank'); })[0];
-    if (!p || p.thanked) return; p.thanked = true; p.thanks++; renderMoved();
+    if (!p || p.thanked) return; p.thanked = true; renderMoved();
   });
 
   // ---------- crisis safeguard ----------
