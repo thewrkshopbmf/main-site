@@ -48,6 +48,11 @@ export const TOPICS = {
     text: 'Discover how God built you to serve and where you might fit.',
     words: ['gift', 'gifts', 'gifted', 'calling', 'purpose', 'serve', 'serving', 'in your hand', 'entrusted', 'talents', 'sent', 'poured out', 'built to']
   },
+  surviving: {
+    href: '/surviving/', icon: '🌅', title: 'Surviving, Not Living',
+    text: 'Feel far from God? A private 10-minute walk through 1 Kings 19 with Elijah, ending in a letter written to you.',
+    words: ['surviving', 'far from god', 'distant from god', 'distance from god', 'god feels far', 'god feels distant', 'feel far', 'feels far', 'dry season', 'dryness', 'weary', 'worn out', 'exhausted', 'exhaustion', 'burnout', 'burned out', 'running on empty', 'numb', 'broom tree', 'had enough', 'drifted from god', 'drifting from god', 'forsaken', 'downcast']
+  },
   groups: {
     href: '/get-known.html', icon: '🤝', title: 'Don’t do this alone',
     text: 'Join an online group of men who will tell you the truth. Start with a short form and a 20-minute call.',
@@ -100,7 +105,7 @@ export function pickNextSteps(entry, kind = 'daily') {
   const scored = Object.entries(TOPICS)
     .filter(([k, t]) => t.words.length && k !== 'groups')
     // Leadership posts reach a mainstream audience: point them to the reflection tools, not prayer studies.
-    .filter(([k]) => kind !== 'leadership' || !['prayer', 'afterAmen', 'gifts'].includes(k))
+    .filter(([k]) => kind !== 'leadership' || !['prayer', 'afterAmen', 'gifts', 'surviving'].includes(k))
     .map(([k, t]) => [k, t.words.reduce((s, w) => s + countHits(text, w) + 3 * countHits(title, w), 0)])
     .filter(([, s]) => s >= 3)
     .sort((a, b) => b[1] - a[1]);
