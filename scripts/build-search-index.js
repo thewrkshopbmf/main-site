@@ -28,7 +28,7 @@ function kindOf(u) {
   if (u.startsWith('/topics/')) return 'Topic';
   if (u.startsWith('/studies/')) return 'Study';
   if (u.startsWith('/tools/') || u.startsWith('/patterns/') || u.startsWith('/one-verse-man/') ||
-      u.startsWith('/belief/') || u.startsWith('/prayer/') || u.startsWith('/after-the-amen/')) return 'Tool';
+      u.startsWith('/belief/') || u.startsWith('/surviving/') || u.startsWith('/prayer/') || u.startsWith('/after-the-amen/')) return 'Tool';
   if (u.startsWith('/sub-pages/') || u.startsWith('/library/') || u.startsWith('/infographics/') || u.startsWith('/downloads/')) return 'Resource';
   return 'Page';
 }

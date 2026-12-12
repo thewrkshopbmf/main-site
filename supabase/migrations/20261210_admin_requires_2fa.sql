@@ -33,6 +33,7 @@ alter policy "admins can read group intakes"       on public.group_intakes     u
 alter policy "admins can update group intakes"     on public.group_intakes     using (public.is_admin_2fa()) with check (public.is_admin_2fa());
 alter policy "admins can read pattern plans"       on public.pattern_plans     using (public.is_admin_2fa());
 alter policy "admins can read reflection plans"    on public.reflection_plans  using (public.is_admin_2fa());
+alter policy "admins can read surviving plans"     on public.surviving_plans   using (public.is_admin_2fa());
 
 -- rollback (back to "admin role only", no 2-step requirement):
 -- do $$ declare r record; begin

@@ -61,6 +61,7 @@ const RECURSIVE_PUBLIC_DIRS = [
   'infographics',
   'one-verse-man',
   'belief',
+  'surviving',
   'prayer',
   'after-the-amen',
   'advent',

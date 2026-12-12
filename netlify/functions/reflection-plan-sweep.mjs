@@ -1,4 +1,4 @@
-// Sends the next day of each 7-day email plan (One Verse Man reflection, Pattern Finder, Belief Project), once each morning.
+// Sends the next day of each 7-day email plan (One Verse Man reflection, Pattern Finder, Belief Project, Surviving, Not Living), once each morning.
 import { sendPlanDays } from '../shared/reflection-list.js';
 
 export default async () => {
@@ -16,6 +16,11 @@ export default async () => {
     console.log(JSON.stringify(await sendPlanDays({ tool: 'belief' })));
   } catch (err) {
     console.error('Belief Project plan sweep failed:', err);
+  }
+  try {
+    console.log(JSON.stringify(await sendPlanDays({ tool: 'surviving' })));
+  } catch (err) {
+    console.error('Surviving, Not Living plan sweep failed:', err);
   }
   return new Response('ok');
 };
