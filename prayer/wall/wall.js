@@ -1,7 +1,7 @@
 /* Prayer Wall (/prayer/wall/).
    Loads approved requests and answered prayers from /prayer/wall/list, and sends requests,
    stands, words and thanks to the Netlify functions in netlify/functions/prayer-wall-*.mjs.
-   Nothing is posted until Steven reads it. Counts are never shown. */
+   Nothing is posted until it has been read (Steven's review link). Counts are never shown. */
 (function () {
   'use strict';
   var S = window.PW_SCRIPTURE || {};
@@ -139,7 +139,7 @@
       var btn = $('[data-send]', slot), err = $('.pw-error', slot);
       btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
       post('/prayer/wall/word', { id: r.id, text: ta.value.trim(), from: $('.pw-word-from', slot).value.trim() }).then(function (res) {
-        if (res.ok) { slot.innerHTML = '<p class="pw-thanks">Sent for review. ' + esc(r.name || 'They') + ' will get it once it’s been read.</p>'; return; }
+        if (res.ok) { slot.innerHTML = '<p class="pw-thanks">Sent. ' + esc(r.name || 'They') + ' will get it soon.</p>'; return; }
         if (res.crisis && res.crisis.length) { slot.innerHTML = '<div class="pw-crisis">' + crisisHTML(res.crisis, false) + '</div>'; return; }
         btn.disabled = false; btn.textContent = 'Send'; err.textContent = res.error || 'Something went wrong. Please try again.'; err.hidden = false;
       });
@@ -266,7 +266,7 @@
       '<p>What you wrote sounds like it could be an emergency. A prayer wall can’t reach you fast enough, but these people can, any time of day or night.</p>' +
       '<div class="pw-callrow">' + main + '</div><ul>' + lines.join('') + '</ul>' +
       '<p class="pt-small">Outside the U.S., call your local emergency number or find a free helpline at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>' +
-      (forForm ? '<p class="pt-small"><strong>Because of what you shared, this won’t be posted on the wall.</strong> If you send it, it goes privately to Steven, who will read it personally. Please don’t wait on a reply here.</p>' : '');
+      (forForm ? '<p class="pt-small"><strong>Because of what you shared, this won’t be posted on the wall.</strong> If you send it, it goes privately to TheWrkShop and will be read personally. Please don’t wait on a reply here.</p>' : '');
   }
 
   // ---------- SHARE form ----------
@@ -382,15 +382,15 @@
     var vs = res.verses && res.verses.length ? res.verses : (m === 'praise' ? [S.praise.verses[0]] : pickVerses(cats, name + cats.join()));
     if (m === 'praise') {
       html = '<div class="pt-tool-card pw-done"><h3 class="pt-h3">Praise God' + (name ? ', ' + esc(name) : '') + '.</h3>' +
-        '<p>Thank you for coming back to tell us. ' + (flags.length ? 'Steven will read this personally.' : priv ? 'This one is just for Steven. It won’t be posted.' :
-        'Once Steven has read it, it goes on <strong>God moved</strong>, where people still waiting can read it.') + '</p>' +
+        '<p>Thank you for coming back to tell us. ' + (flags.length ? 'It will be read personally.' : priv ? 'This one stays private. It won’t be posted.' :
+        'It will go up on <strong>God moved</strong> soon, where people still waiting can read it.') + '</p>' +
         versesHTML(vs, 'Giving thanks with you', true) + nextButtons() + '</div>';
     } else {
       var st = S[cats[0]] || S.other;
       html = '<div class="pt-tool-card pw-done"><h3 class="pt-h3">Thank you' + (name ? ', ' + esc(name) : '') + '. We’re with you.</h3>' +
-        '<p>' + (flags.length ? 'Your request is going privately to Steven, who will read it personally. <strong>Please reach out to the help above now.</strong> Don’t wait on a reply here.'
-          : priv ? 'Your request is going to Steven only. It won’t be posted, and he’ll pray over it personally.'
-          : 'Your request is with Steven. Once he’s read it, it goes up on the wall, and we’ll email you when people are standing with you.') + '</p>' +
+        '<p>' + (flags.length ? 'Your request was sent privately and will be read personally. <strong>Please reach out to the help above now.</strong> Don’t wait on a reply here.'
+          : priv ? 'Your request is private. It won’t be posted, and it will be prayed over personally.'
+          : 'Your request is in, and you’re already being prayed for. We’ll email you when it’s up on the wall and when people stand with you.') + '</p>' +
         ($('#pw-reach').checked ? '<p>Someone from TheWrkShop will email you to find a time to pray together.</p>' : '') +
         versesHTML(vs, 'Scripture for you' + (name ? ', ' + name : '')) +
         '<div class="pw-verses"><p class="pw-verses-label">We’re praying this with you</p><p class="pw-verse" style="font-style:italic">' + esc(st.starter) + '</p></div>' +
