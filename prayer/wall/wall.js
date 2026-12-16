@@ -442,6 +442,17 @@
   $$('[data-share-mode]').forEach(function (b) { b.addEventListener('click', function () { resetForm(); setMode(b.getAttribute('data-share-mode')); showTab('share', true); }); });
   $$('[data-open-guidelines]').forEach(function (a) { a.addEventListener('click', function () { $('#pw-guidelines').open = true; }); });
 
+  // ---------- share the wall (thewrkshop.com/pray) ----------
+  var shareBtn = $('#pw-share');
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    var url = 'https://thewrkshop.com/pray';
+    var text = 'Nobody should carry it alone. Share what you\u2019re carrying, or stand with someone in theirs.';
+    if (navigator.share) { navigator.share({ title: 'Prayer Wall | TheWrkShop', text: text, url: url }).catch(function () {}); return; }
+    var done = function () { $('#pw-share-done').hidden = false; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + ' ' + url).then(done, function () { window.prompt('Copy this link:', url); });
+    else window.prompt('Copy this link:', url);
+  });
+
   // ---------- wire up ----------
   renderChips();
   $$('input[name="pw-mode"]').forEach(function (i) { i.addEventListener('change', function () { setMode(i.value); }); });

@@ -174,3 +174,8 @@
   .pw-actions .pw-stand { width: 100%; justify-content: center; }
   .pw-next { margin-left: 0; }
 }
+
+/* share the wall */
+.pw-sharebox { margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--pw-rule); border-radius: 3px; background: var(--pw-paper); }
+.pw-sharebox .pt-h3 { margin: 0 0 0.4rem; }
+.pw-sharebox p { margin: 0 0 0.75rem; }
