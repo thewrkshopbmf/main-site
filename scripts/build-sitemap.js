@@ -26,7 +26,9 @@ const EXCLUDED_RELATIVE_HTML = new Set([
   'pages/details/header.html',
   'join/welcome/index.html', // shown only after a man confirms his /join sign-up (noindex)
   'tools/every-room/ask/index.html', // private invite page (noindex)
-  'tools/every-room/results/index.html' // his private answers page (noindex)
+  'tools/every-room/results/index.html', // his private answers page (noindex)
+  'prayer/wall/review/index.html', // Steven's private review page (noindex)
+  'prayer/wall/update/index.html' // a requester's private update page (noindex)
 ]);
 
 // Folders that should never be crawled for sitemap URLs

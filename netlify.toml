@@ -33,6 +33,21 @@
   Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
   Strict-Transport-Security = "max-age=31536000"
 
+# Prayer Wall private pages (review link in Steven's email, update link in the requester's email)
+[[headers]]
+  for = "/prayer/wall/review/*"
+  [headers.values]
+  X-Robots-Tag = "noindex, nofollow"
+  Cache-Control = "no-store"
+  Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/prayer/wall/update/*"
+  [headers.values]
+  X-Robots-Tag = "noindex, nofollow"
+  Cache-Control = "no-store"
+  Referrer-Policy = "no-referrer"
+
 # Keep admin and login pages out of search results
 [[headers]]
   for = "/admin/*"
