@@ -164,7 +164,7 @@ window.PW_SCRIPTURE = {
    "interview",
    "income"
   ],
-  "starter": "Lord, You know what is needed before it's asked. Open the right door. Settle the panic about money, and remind them their worth was never their paycheck.",
+  "starter": "Lord, You know what is needed before it's asked. Open the right door, provide for every need, and remind them their worth was never their paycheck.",
   "verses": [
    {
     "ref": "Philippians 4:19",

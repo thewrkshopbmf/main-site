@@ -8,11 +8,11 @@
   function daysLeft(iso) { var d = Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000); return d <= 1 ? 'its last day' : d + ' more days'; }
   function statusLine(d) {
     if (d.status === 'approved') return 'It’s on the Prayer Wall for ' + daysLeft(d.expires_at) + '.';
-    if (d.status === 'pending') return 'Steven hasn’t read it yet. Once he does, it goes up on the wall.';
+    if (d.status === 'pending') return 'It will be up on the wall soon.';
     if (d.status === 'expired') return 'It came down after 30 days.';
     if (d.status === 'answered') return 'God answered, and it’s on God moved now.';
     if (d.status === 'removed') return 'You took it down.';
-    if (d.status === 'private') return 'It’s just for Steven, and it isn’t posted.';
+    if (d.status === 'private') return 'It’s private, and it isn’t posted.';
     return 'It isn’t on the wall.';
   }
   function render(d, note) {
@@ -25,9 +25,9 @@
       '<div class="pw-actions">' + (canRenew ? '<button class="pt-btn pt-btn--ghost" data-act="renew">' + (d.status === 'expired' ? 'Put it back up for 30 days' : 'Keep it up another 30 days') + '</button>' : '') +
       (d.status === 'approved' || d.status === 'pending' ? '<button class="pw-link" data-act="remove">Take it down</button>' : '') + '</div></article>' +
       (canAnswer ? '<div class="pt-tool-card pw-form" style="margin-top:1.25rem"><div class="pw-field"><label for="ow-text">Has God answered? Tell us what He did.</label>' +
-        '<textarea class="pr-input" id="ow-text" rows="4" maxlength="600" placeholder="It goes to Steven, then on God moved for people still waiting."></textarea></div>' +
+        '<textarea class="pr-input" id="ow-text" rows="4" maxlength="600" placeholder="It goes on God moved, where people still waiting can read it."></textarea></div>' +
         '<p class="pt-error pw-error" id="ow-err" role="alert" hidden></p><button class="pt-btn pt-btn--ember pw-submit" data-act="answered">Share what God did</button></div>'
-        : (d.answer_sent ? '<p class="pw-thanks" style="margin-top:1rem">Thank you for telling us what God did. Steven will read it, and then it goes on God moved.</p>' : '')) +
+        : (d.answer_sent ? '<p class="pw-thanks" style="margin-top:1rem">Thank you for telling us what God did. It will go up on God moved soon.</p>' : '')) +
       '<p class="pt-small pt-muted" style="margin-top:1.25rem"><a href="/prayer/wall/">Back to the Prayer Wall</a></p>';
   }
   function call(action, text) {
