@@ -107,7 +107,7 @@ const fmtWhen = (d = new Date()) => d.toLocaleString('en-US', { timeZone: 'Ameri
 export async function notifySteven(row, { base, to }) {
   const urgent = row.crisis_flags && row.crisis_flags.length;
   const praise = row.kind === 'praise';
-  const vis = row.status === 'private' ? (urgent ? 'Kept private automatically (sounds like an emergency)' : 'Just for Steven (never posted)') : 'Wants it on the wall, waiting for you';
+  const vis = row.status === 'private' ? (urgent ? 'Kept private automatically (sounds like an emergency)' : 'Kept private by their choice (never posted)') : 'Wants it on the wall, waiting for you';
   const rows = [
     ['From', (row.first_name || 'Anonymous') + ` (${row.email})`],
     praise ? null : ['About', row.cats.length ? row.cats.map(label).join(', ') : 'Not chosen'],
@@ -139,14 +139,14 @@ export async function confirmToRequester(row, { base }) {
   if (row.kind === 'praise') {
     const v = praiseVerse(row.id);
     const bodyHtml = `<p style="${P}">Praise God${escapeHtml(name)}. Thank you for coming back to tell us what He did.</p>` +
-      `<p style="${P}">${row.status === 'private' ? 'This one is just for Steven, and it won’t be posted.' : 'Steven will read it, and then it goes on God moved, where people still waiting can read it.'}</p>` +
+      `<p style="${P}">${row.status === 'private' ? 'This one stays private, and it won’t be posted.' : 'It will go up on God moved soon, where people still waiting can read it.'}</p>` +
       versesHtml([v], 'Giving thanks with you');
     return mail({ to: row.email, subject: tag(row.site) + 'Thank you for telling us what God did', title: 'Giving thanks with you', preheader: 'We got your answered prayer.', bodyHtml,
       text: `Praise God${name}. Thank you for coming back to tell us what He did.\n\n${versesText([v])}` });
   }
-  const status = urgent ? 'Your request went privately to Steven, who will read it personally. Please don’t wait on a reply: if you or someone else is in danger, reach out to the help below now.'
-    : row.status === 'private' ? 'Your request is going to Steven only. It won’t be posted, and he’ll pray over it personally.'
-    : 'Your request is with Steven. Once he’s read it, it goes up on the wall, and we’ll let you know when people are standing with you.';
+  const status = urgent ? 'Your request was sent privately and will be read personally. Please don’t wait on a reply: if you or someone else is in danger, reach out to the help below now.'
+    : row.status === 'private' ? 'Your request is private. It won’t be posted, and it will be prayed over personally.'
+    : 'Your request is in, and you’re already being prayed for. We’ll let you know when it’s up on the wall and when people stand with you.';
   const bodyHtml = (urgent ? helpHtml() : '') +
     `<p style="${P}">Thank you${escapeHtml(name)}. We’re with you.</p><p style="${P}">${escapeHtml(status)}</p>` +
     (row.wants_reach ? `<p style="${P}">You asked for someone to pray with you. Someone from TheWrkShop will email you to find a time.</p>` : '') +
@@ -169,9 +169,9 @@ export async function approvedToRequester(row, { base }) {
 
 export async function keptPrivateToRequester(row) {
   const name = row.first_name ? `, ${row.first_name}` : '';
-  const bodyHtml = `<p style="${P}">Thank you${escapeHtml(name)}. Steven read your request and is keeping it private, to pray over it personally rather than posting it on the wall.</p><p style="${P}">You are not carrying this alone.</p>`;
-  return mail({ to: row.email, subject: tag(row.site) + 'Steven is praying over your request', title: 'Prayed over personally', preheader: 'Your request is being prayed over.', bodyHtml,
-    text: `Thank you${name}. Steven read your request and is keeping it private, to pray over it personally rather than posting it on the wall.` });
+  const bodyHtml = `<p style="${P}">Thank you${escapeHtml(name)}. Your request is being kept private and prayed over personally, rather than posted on the wall.</p><p style="${P}">You are not carrying this alone.</p>`;
+  return mail({ to: row.email, subject: tag(row.site) + 'Your request is being prayed over', title: 'Prayed over personally', preheader: 'Your request is being prayed over.', bodyHtml,
+    text: `Thank you${name}. Your request is being kept private and prayed over personally, rather than posted on the wall.` });
 }
 
 export async function standToRequester(row, { base }) {
