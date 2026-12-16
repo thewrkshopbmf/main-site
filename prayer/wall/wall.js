@@ -1,34 +1,37 @@
-/* Prayer Wall preview (/prayer/wall/).
-   Sample data only: nothing typed here is saved or sent. The live version swaps SAMPLE_* for
-   the approved requests from the database and posts the form to a Netlify function. */
+/* Prayer Wall (/prayer/wall/).
+   Loads approved requests and answered prayers from /prayer/wall/list, and sends requests,
+   stands, words and thanks to the Netlify functions in netlify/functions/prayer-wall-*.mjs.
+   Nothing is posted until Steven reads it. Counts are never shown. */
 (function () {
   'use strict';
   var S = window.PW_SCRIPTURE || {};
   var CAT_KEYS = Object.keys(S).filter(function (k) { return k !== 'praise'; });
 
-  // ---------- sample data (preview) ----------
-  var REQUESTS = [
-    { id: 'r1', name: 'Mike', cats: ['health'], hours: 50, stands: 14, text: 'Biopsy results come back Friday. Trying to stay steady for my wife and kids. Pray for peace in the waiting.',
-      words: [{ text: 'Isaiah 41:10 over you today, brother.', from: 'Ray' }, { text: 'Praying for you and your family this week.', from: 'Anonymous' }] },
-    { id: 'r2', name: '', cats: ['temptation'], hours: 26, stands: 22, text: 'Six months free from porn and I slipped this week. Tired of hiding it. Pray I have the courage to tell my group on Thursday.',
-      words: [{ text: 'Romans 8:1. You are not your worst week. Tell them.', from: 'Kevin' }] },
-    { id: 'r3', name: 'Dan', cats: ['work'], hours: 75, stands: 31, text: "Laid off after 19 years. Two kids in college. Pray for the right door, and that I don't tie my worth to this.", words: [] },
-    { id: 'r4', name: 'Sarah', cats: ['family'], hours: 120, stands: 18, text: "Our son hasn't spoken to us in a year. Pray his heart softens, and that we're ready when he comes home.", words: [] },
-    { id: 'r5', name: 'J.', cats: ['anxiety'], hours: 6, stands: 4, text: "Can't shut my mind off at night. Everything feels heavy lately. Pray for rest.", words: [] },
-    { id: 'r6', name: 'Marcus', cats: ['marriage'], hours: 98, stands: 27, text: 'My wife and I start counseling next week. We are both tired. Pray we walk in humble, not defensive.', words: [] },
-    { id: 'r7', name: 'Tony', cats: ['grief'], hours: 30, stands: 40, text: "Lost my dad on Sunday. The funeral is Saturday and I'm giving the eulogy.",
-      words: [{ text: 'Psalm 34:18. Standing with you Saturday.', from: 'Dan' }] },
-    { id: 'r8', name: 'Chris', cats: ['lonely', 'faith'], hours: 190, stands: 9, text: "Moved here for work in August. Haven't found my people yet, and God feels far. Pray for real friends, not just acquaintances.", words: [] },
-    { id: 'r9', name: '', cats: ['salvation'], hours: 330, stands: 19, text: 'Pray for my brother. He walked away from God after his divorce.', words: [] }
-  ];
-  var PRAISE = [
-    { id: 'p1', name: 'Ray', cats: ['work'], weeks: 7, stood: 41, thanks: 12, was: 'Pray for a job. Out of work since spring.',
-      moved: 'Started a new role Monday, and it fits better than the one I lost. So many of you stood with me. I felt it.' },
-    { id: 'p2', name: '', cats: ['family'], weeks: 11, stood: 26, thanks: 19, was: "My daughter has been far from us and far from God.",
-      moved: 'She came to church with us on Sunday and asked if we could get lunch next week. It is a start. Keep praying.' },
-    { id: 'p3', name: 'Kevin', cats: ['lonely'], weeks: 4, stood: 15, thanks: 9, was: 'Pray I find a group of guys to do life with.',
-      moved: 'Joined a TheWrkShop group online. Three men I talk to every single week now. I am not doing this alone anymore.' }
-  ];
+  var REQUESTS = [], PRAISE = [], PRAY_ORDER = [], loaded = false, loadError = '';
+  var STORE = 'tws-prayer-wall';
+  function mine() { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) { return {}; } }
+  function remember(kind, id) { try { var m = mine(); m[kind] = m[kind] || {}; m[kind][id] = 1; localStorage.setItem(STORE, JSON.stringify(m)); } catch (e) {} }
+  function post(path, data) {
+    return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (res) { return res.json().catch(function () { return { ok: false }; }).then(function (b) { b.httpStatus = res.status; return b; }); })
+      .catch(function () { return { ok: false, error: 'Couldn\u2019t reach the wall. Check your connection and try again.' }; });
+  }
+  function hoursSince(iso) { return Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 3600000)); }
+  function load() {
+    return fetch('/prayer/wall/list', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok) throw new Error(d && d.error);
+      var m = mine();
+      REQUESTS = d.requests.map(function (r) {
+        return { id: r.id, name: r.name, cats: r.cats, text: r.text, verses: r.verses, hours: hoursSince(r.created_at), expires_at: r.expires_at,
+          words: r.words || [], stood: !!(m.stood && m.stood[r.id]), stands: 0 };
+      });
+      PRAISE = d.answered.map(function (p) {
+        return { id: p.id, name: p.name, cats: p.cats, was: p.was, moved: p.text, verse: p.verse, days: p.days, thanked: !!(m.thanked && m.thanked[p.id]) };
+      });
+      PRAY_ORDER = d.pray_order || [];
+      loaded = true; loadError = '';
+    }).catch(function (e) { loaded = true; loadError = (e && e.message) || 'The wall couldn\u2019t load. Please refresh in a minute.'; });
+  }
 
   // ---------- helpers ----------
   function $(s, r) { return (r || document).querySelector(s); }
@@ -43,7 +46,7 @@
     var d = Math.floor(h / 24); if (d < 14) return d + (d === 1 ? ' day ago' : ' days ago');
     return Math.floor(d / 7) + ' weeks ago';
   }
-  function daysLeft(h) { var d = 30 - Math.floor(h / 24); return d <= 1 ? 'Last day on the wall' : d + ' days left on the wall'; }
+  function daysLeft(iso) { var d = Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000); return d <= 1 ? 'Last day on the wall' : d + ' days left on the wall'; }
   function label(k) { return (S[k] && S[k].label) || k; }
 
   // Two verses for a request: one from each need when there are two, otherwise two different
@@ -73,7 +76,7 @@
     return FLAME + '<span>' + (r.stood ? 'You’re standing with ' + esc(r.name || 'them') : 'I’m standing with you') + '</span>';
   }
   function cardHTML(r, big) {
-    var vs = pickVerses(r.cats, r.id);
+    var vs = r.verses && r.verses.length ? r.verses : pickVerses(r.cats, r.id);
     var words = r.words && r.words.length
       ? '<details class="pw-words"><summary>' + r.words.length + (r.words.length === 1 ? ' word' : ' words') + ' of encouragement</summary><ul>' +
         r.words.map(function (w) { return '<li>' + esc(w.text) + '<span>— ' + esc(w.from) + '</span></li>'; }).join('') + '</ul></details>' : '';
@@ -85,7 +88,7 @@
       '<div class="pw-actions"><button type="button" class="pw-stand" data-stand="' + r.id + '" aria-pressed="' + (r.stood ? 'true' : 'false') + '">' + standLabel(r) + '</button>' +
       '<button type="button" class="pw-link" data-word="' + r.id + '">Send a word</button></div>' +
       '<div class="pw-word-slot"></div>' + words +
-      (big ? '' : '<p class="pw-left">' + daysLeft(r.hours) + '</p>') +
+      (big ? '' : '<p class="pw-left">' + daysLeft(r.expires_at) + '</p>') +
       '</article>';
   }
 
@@ -97,7 +100,7 @@
     if (st) {
       var r = find(st.getAttribute('data-stand'));
       if (!r || r.stood) return;
-      r.stood = true; r.stands++; sessionCount++;
+      r.stood = true; sessionCount++; remember('stood', r.id); post('/prayer/wall/stand', { id: r.id });
       $$('.pw-note[data-id="' + r.id + '"]').forEach(function (n) { n.classList.add('is-lit'); });
       $$('[data-stand="' + r.id + '"]').forEach(function (b) { b.setAttribute('aria-pressed', 'true'); b.innerHTML = standLabel(r); });
       var card = st.closest('.pw-note');
@@ -112,12 +115,14 @@
 
   function openWord(r, card) {
     var slot = $('.pw-word-slot', card);
-    var vs = pickVerses(r.cats, r.id);
+    var vs = r.verses && r.verses.length ? r.verses : pickVerses(r.cats, r.id);
     var opts = vs.map(function (v) { return { t: v.ref + ' over you today.', l: v.ref } })
       .concat([{ t: 'Praying for you today.', l: 'Praying for you today' }, { t: '', l: 'Write my own' }]);
     slot.innerHTML = '<div class="pw-word"><p>Send ' + esc(forWhom(r)) + ' a short word. It’s read before it’s delivered.</p>' +
       '<div class="pw-word-opts">' + opts.map(function (o, i) { return '<button type="button" data-opt="' + i + '" aria-pressed="false">' + esc(o.l) + '</button>'; }).join('') + '</div>' +
       '<label class="pt-sr" for="w-' + r.id + '">Your word</label><textarea class="pr-input" id="w-' + r.id + '" rows="2" maxlength="200" placeholder="A sentence or a verse. 200 characters max."></textarea>' +
+      '<label class="pt-sr" for="wf-' + r.id + '">Your first name (optional)</label><input class="pr-input pw-word-from" id="wf-' + r.id + '" maxlength="30" autocomplete="given-name" placeholder="Your first name (optional)">' +
+      '<p class="pt-error pw-error" role="alert" hidden></p>' +
       '<div class="pw-actions"><button type="button" class="pt-btn pt-btn--ember pw-small" data-send>Send</button><button type="button" class="pw-link" data-cancel>Cancel</button></div></div>';
     var ta = $('textarea', slot);
     $$('[data-opt]', slot).forEach(function (b) {
@@ -131,7 +136,13 @@
     $('[data-send]', slot).addEventListener('click', function () {
       if (!ta.value.trim()) { ta.focus(); return; }
       if (crisisFlags(ta.value).length) { slot.innerHTML = '<div class="pw-crisis">' + crisisHTML(crisisFlags(ta.value), false) + '</div>'; return; }
-      slot.innerHTML = '<p class="pw-thanks">Sent for review. ' + esc(r.name || 'They') + ' will get it once it’s been read.</p>';
+      var btn = $('[data-send]', slot), err = $('.pw-error', slot);
+      btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
+      post('/prayer/wall/word', { id: r.id, text: ta.value.trim(), from: $('.pw-word-from', slot).value.trim() }).then(function (res) {
+        if (res.ok) { slot.innerHTML = '<p class="pw-thanks">Sent for review. ' + esc(r.name || 'They') + ' will get it once it’s been read.</p>'; return; }
+        if (res.crisis && res.crisis.length) { slot.innerHTML = '<div class="pw-crisis">' + crisisHTML(res.crisis, false) + '</div>'; return; }
+        btn.disabled = false; btn.textContent = 'Send'; err.textContent = res.error || 'Something went wrong. Please try again.'; err.hidden = false;
+      });
     });
     ta.focus();
   }
@@ -139,15 +150,23 @@
   // ---------- PRAY NOW ----------
   var queue = [], qi = 0, sessionCount = 0;
   function buildQueue() {
-    // Fewest prayers first, so no request gets overlooked.
-    queue = REQUESTS.slice().sort(function (a, b) { return a.stands - b.stands; }); qi = 0;
+    // Least prayed-for first (order from the server; counts are never sent), so no one is overlooked.
+    var pos = {}; PRAY_ORDER.forEach(function (id, i) { pos[id] = i; });
+    queue = REQUESTS.slice().sort(function (a, b) { return (a.id in pos ? pos[a.id] : 1e6) - (b.id in pos ? pos[b.id] : 1e6); }); qi = 0;
   }
   function renderProgress() {
     var p = $('#pw-one .pw-progress span:last-child');
     if (p) p.textContent = sessionCount ? 'You’ve stood with ' + sessionCount + (sessionCount === 1 ? ' person' : ' people') + ' today' : 'Requests with the least prayer come first';
   }
+  function stateHTML(empty) {
+    if (!loaded) return '<div class="pw-note pw-end"><p class="pt-muted">Loading the wall…</p></div>';
+    if (loadError) return '<div class="pw-note pw-end"><p class="pt-muted">' + esc(loadError) + '</p></div>';
+    return empty;
+  }
+  var EMPTY_WALL = '<div class="pw-note pw-end"><h3 class="pt-h3">The wall is quiet right now.</h3><p class="pt-muted">Be the first to share what you\u2019re carrying.</p><div class="pt-actions" style="justify-content:center"><button type="button" class="pt-btn pt-btn--ember" data-go="share">Share a request</button></div></div>';
   function renderOne() {
     var box = $('#pw-one');
+    if (!loaded || loadError || !REQUESTS.length) { box.innerHTML = stateHTML(EMPTY_WALL); return; }
     if (qi >= queue.length) {
       box.innerHTML = '<div class="pw-note pw-end"><h3 class="pt-h3">You prayed through the whole wall.</h3><p class="pt-muted">Thank you. ' +
         (sessionCount ? 'You stood with ' + sessionCount + (sessionCount === 1 ? ' person' : ' people') + ' today. ' : '') +
@@ -181,7 +200,8 @@
     renderFilters();
     var list = REQUESTS.filter(function (r) { return filter === 'all' || r.cats.indexOf(filter) > -1; })
       .sort(function (a, b) { return a.hours - b.hours; });
-    $('#pw-wall').innerHTML = list.map(function (r) { return cardHTML(r, false); }).join('');
+    $('#pw-filters').hidden = !REQUESTS.length;
+    $('#pw-wall').innerHTML = (!loaded || loadError || !REQUESTS.length) ? stateHTML(EMPTY_WALL) : list.map(function (r) { return cardHTML(r, false); }).join('');
   }
   document.addEventListener('click', function (e) {
     var f = e.target.closest('[data-filter]'); if (!f) return;
@@ -189,12 +209,21 @@
   });
 
   // ---------- GOD MOVED ----------
+  function answeredAfter(d) {
+    if (!d) return '';
+    if (d < 14) return 'Answered after ' + d + (d === 1 ? ' day' : ' days');
+    var w = Math.round(d / 7); return 'Answered after ' + w + ' weeks';
+  }
   function renderMoved() {
+    if (!loaded || loadError || !PRAISE.length) {
+      $('#pw-moved').innerHTML = stateHTML('<div class="pw-note pw-end"><h3 class="pt-h3">Answered prayers will show up here.</h3><p class="pt-muted">When God answers a prayer from the wall, the person who shared it can tell us, and it goes here for everyone still waiting.</p></div>');
+      return;
+    }
     $('#pw-moved').innerHTML = PRAISE.map(function (p) {
-      var v = S.praise.verses[hash(p.id) % S.praise.verses.length];
+      var v = p.verse || S.praise.verses[hash(p.id) % S.praise.verses.length];
       return '<article class="pw-note pw-note--answered' + (p.thanked ? ' is-lit' : '') + '">' +
-        '<header class="pw-note-head"><span class="pw-who">' + esc(who(p)) + '</span><span class="pw-when">Answered after ' + p.weeks + ' weeks</span>' + tagsHTML(p.cats) + '</header>' +
-        '<p class="pw-was">They prayed for: ' + esc(p.was) + '</p>' +
+        '<header class="pw-note-head"><span class="pw-who">' + esc(who(p)) + '</span>' + (p.days ? '<span class="pw-when">' + answeredAfter(p.days) + '</span>' : '') + (p.cats && p.cats.length ? tagsHTML(p.cats) : '') + '</header>' +
+        (p.was ? '<p class="pw-was">They prayed for: ' + esc(p.was) + '</p>' : '') +
         '<p class="pw-text">' + esc(p.moved) + '</p>' +
         versesHTML([v], 'Give thanks', true) +
         '<div class="pw-actions"><button type="button" class="pw-stand" data-thank="' + p.id + '" aria-pressed="' + (p.thanked ? 'true' : 'false') + '">' + FLAME +
@@ -204,7 +233,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-thank]'); if (!t) return;
     var p = PRAISE.filter(function (x) { return x.id === t.getAttribute('data-thank'); })[0];
-    if (!p || p.thanked) return; p.thanked = true; renderMoved();
+    if (!p || p.thanked) return; p.thanked = true; remember('thanked', p.id); post('/prayer/wall/stand', { id: p.id, thanks: true }); renderMoved();
   });
 
   // ---------- crisis safeguard ----------
@@ -335,29 +364,42 @@
     checkCrisis();
     var name = $('#pw-name').value.trim().split(/\s+/)[0] || '';
     var priv = $('input[name="pw-vis"]:checked').value === 'private';
-    var done = $('#pw-done'), html;
+    var cats = m === 'praise' ? [] : currentCats();
+    var btn = $('#pw-submit'), label0 = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    post('/prayer/wall/submit', {
+      mode: m, email: email.value.trim(), name: name, cats: cats, text: body.value.trim(), vis: priv ? 'private' : 'wall',
+      reach: $('#pw-reach').checked, posted: ($('input[name="pw-posted"]:checked') || {}).value, was: $('#pw-was').value.trim(), company: f.company.value
+    }).then(function (res) {
+      btn.disabled = false; btn.textContent = label0;
+      if (!res.ok) return showError(res.error || 'Something went wrong. Please try again in a minute.');
+      showDone(m, res, name, cats, priv);
+    });
+  }
+  function showDone(m, res, name, cats, priv) {
+    var f = $('#pw-form'), done = $('#pw-done'), html;
+    var flags = res.crisis && res.crisis.length ? res.crisis : crisisNow;
+    var vs = res.verses && res.verses.length ? res.verses : (m === 'praise' ? [S.praise.verses[0]] : pickVerses(cats, name + cats.join()));
     if (m === 'praise') {
-      var pv = S.praise.verses[hash(name + 'praise') % S.praise.verses.length];
       html = '<div class="pt-tool-card pw-done"><h3 class="pt-h3">Praise God' + (name ? ', ' + esc(name) : '') + '.</h3>' +
-        '<p>Thank you for coming back to tell us. ' + (crisisNow.length ? 'Steven will read this personally.' : priv ? 'This one is just for Steven. It won’t be posted.' :
-        'Once it’s been read, it goes on <strong>God moved</strong>' + ($('input[name="pw-posted"]:checked').value === 'yes' ? ', and everyone who stood with you will get an email with the news.' : '.')) + '</p>' +
-        versesHTML([pv], 'Giving thanks with you', true) + nextButtons() + '</div>';
+        '<p>Thank you for coming back to tell us. ' + (flags.length ? 'Steven will read this personally.' : priv ? 'This one is just for Steven. It won’t be posted.' :
+        'Once Steven has read it, it goes on <strong>God moved</strong>, where people still waiting can read it.') + '</p>' +
+        versesHTML(vs, 'Giving thanks with you', true) + nextButtons() + '</div>';
     } else {
-      var cats = currentCats(), vs = pickVerses(cats, (name || 'anon') + cats.join());
       var st = S[cats[0]] || S.other;
       html = '<div class="pt-tool-card pw-done"><h3 class="pt-h3">Thank you' + (name ? ', ' + esc(name) : '') + '. We’re with you.</h3>' +
-        '<p>' + (crisisNow.length ? 'Your request is going privately to Steven, who will read it personally. <strong>Please reach out to the help above now.</strong> Don’t wait on a reply here.'
+        '<p>' + (flags.length ? 'Your request is going privately to Steven, who will read it personally. <strong>Please reach out to the help above now.</strong> Don’t wait on a reply here.'
           : priv ? 'Your request is going to Steven only. It won’t be posted, and he’ll pray over it personally.'
-          : 'Your request is with Steven. Once it’s been read, it goes up on the wall, and we’ll email you each time someone stands with you.') + '</p>' +
+          : 'Your request is with Steven. Once he’s read it, it goes up on the wall, and we’ll email you when people are standing with you.') + '</p>' +
         ($('#pw-reach').checked ? '<p>Someone from TheWrkShop will email you to find a time to pray together.</p>' : '') +
         versesHTML(vs, 'Scripture for you' + (name ? ', ' + name : '')) +
         '<div class="pw-verses"><p class="pw-verses-label">We’re praying this with you</p><p class="pw-verse" style="font-style:italic">' + esc(st.starter) + '</p></div>' +
-        (cats.some(function (c) { return ['anxiety', 'grief', 'lonely', 'faith'].indexOf(c) > -1; }) ? '<p class="pt-small pt-muted">Carrying a lot right now? You don\u2019t have to be in crisis to talk to someone. Text HOME to <a href="sms:741741&body=HOME">741741</a> any time, or call the NAMI HelpLine at <a href="tel:18009506264">1-800-950-6264</a>. Both are free. <a href="#pw-help">More free support</a></p>' : '') +
+        (cats.some(function (c) { return ['anxiety', 'grief', 'lonely', 'faith'].indexOf(c) > -1; }) ? '<p class="pt-small pt-muted">Carrying a lot right now? You don’t have to be in crisis to talk to someone. Text HOME to <a href="sms:741741&body=HOME">741741</a> any time, or call the NAMI HelpLine at <a href="tel:18009506264">1-800-950-6264</a>. Both are free. <a href="#pw-help">More free support</a></p>' : '') +
         (cats.indexOf('grief') > -1 ? '<p class="pt-small pt-muted">Grief is heavy to carry alone. <a href="https://www.griefshare.org" target="_blank" rel="noopener">GriefShare</a> is a Christ-centered grief support group that meets at churches near you and online, and many groups are free.</p>' : '') +
         (cats.indexOf('temptation') > -1 ? '<p class="pt-small pt-muted">You don’t have to fight this alone. <a href="https://www.celebraterecovery.com" target="_blank" rel="noopener">Celebrate Recovery</a> is a free, Christ-centered recovery group that meets at churches near you and online. For treatment options, SAMHSA’s free, confidential helpline is open any time: <a href="tel:18006624357">1-800-662-4357</a>.</p>' : '') +
-        '<p class="pt-small pt-muted">After 30 days, we’ll email you to renew your request, update it or tell us how God answered.</p>' + nextButtons() + '</div>';
+        (priv || flags.length ? '' : '<p class="pt-small pt-muted">We sent you an email with a link to update your request. After 30 days we’ll email you to renew it or tell us how God answered.</p>') + nextButtons() + '</div>';
     }
-    if (crisisNow.length) html = '<div class="pw-crisis">' + crisisHTML(crisisNow, false) + '</div>' + html;
+    if (flags.length) html = '<div class="pw-crisis">' + crisisHTML(flags, false) + '</div>' + html;
     f.hidden = true; $('.pw-mode').hidden = true; $('.pw-help-strip').hidden = true;
     done.innerHTML = '<div class="pw-done">' + html + '</div>';
     done.focus(); done.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -380,7 +422,7 @@
       $('#tab-' + t).setAttribute('aria-selected', on); $('#tab-' + t).tabIndex = on ? 0 : -1;
       $('#panel-' + t).hidden = !on;
     });
-    if (name === 'pray') { if (!queue.length) buildQueue(); renderOne(); }
+    if (name === 'pray') { if (!queue.length && loaded) buildQueue(); renderOne(); }
     if (name === 'wall') renderWall();
     if (name === 'moved') renderMoved();
     if (history.replaceState) history.replaceState(null, '', '#' + HASH[name]);
@@ -407,7 +449,7 @@
     i.addEventListener('change', function () {
       var yes = i.value === 'yes' && i.checked;
       $('#pw-was-wrap').hidden = yes;
-      $('#pw-posted-hint').textContent = yes ? 'We’ll find it using your email and move it to God moved, so everyone who stood with you gets to see the answer.' : 'That’s fine. Tell us what you were praying for, and what happened.';
+      $('#pw-posted-hint').textContent = yes ? 'We’ll find it using your email and move it to God moved, where people still waiting can read it.' : 'That’s fine. Tell us what you were praying for, and what happened.';
     });
   });
   $('#pw-text').addEventListener('input', onType);
@@ -417,5 +459,12 @@
 
   var start = (location.hash || '').replace('#', '');
   var map = { pray: 'pray', wall: 'wall', 'god-moved': 'moved', moved: 'moved', share: 'share' };
-  showTab(map[start] || 'pray');
+  var first = map[start] || 'pray';
+  showTab(first);
+  load().then(function () {
+    var cur = TABS.filter(function (t) { return !$('#panel-' + t).hidden; })[0] || first;
+    if (cur === 'pray') { buildQueue(); renderOne(); }
+    if (cur === 'wall') renderWall();
+    if (cur === 'moved') renderMoved();
+  });
 })();
