@@ -26,7 +26,7 @@ window.PW_SCRIPTURE = {
    "test results",
    "body"
   ],
-  "starter": "Father, You see this body and every result we're waiting on. Be near in the waiting rooms. Give the doctors wisdom, give strength for today, and let peace guard this heart whatever the report says.",
+  "starter": "Father, You see this body and everything this one is facing. Bring healing, give strength for today, wisdom to those who care for them, and a peace that holds whatever comes.",
   "verses": [
    {
     "ref": "Psalm 73:26",
@@ -70,7 +70,7 @@ window.PW_SCRIPTURE = {
    "affair",
    "trust"
   ],
-  "starter": "Lord, You were there when these two made their promises. Soften what has gone hard. Give each of them the humility to go first, the courage to tell the truth, and a love that keeps choosing.",
+  "starter": "Lord, You were there when these two made their promises. Strengthen what You joined together. Give them patience, humility and a love that keeps choosing each other.",
   "verses": [
    {
     "ref": "Ecclesiastes 4:12",
@@ -116,7 +116,7 @@ window.PW_SCRIPTURE = {
    "grandson",
    "granddaughter"
   ],
-  "starter": "Father, You love this child more than any of us can. Go where we can't follow. Draw them home to You, and keep this parent steady, patient and full of hope while they wait.",
+  "starter": "Father, You love this family more than any of us can. Go where we can't follow. Hold each one close to You, and give wisdom, patience and hope for whatever is ahead.",
   "verses": [
    {
     "ref": "Luke 15:20",
@@ -164,7 +164,7 @@ window.PW_SCRIPTURE = {
    "interview",
    "income"
   ],
-  "starter": "Lord, You know what is needed before it's asked. Open the right door, provide for every need, and remind them their worth was never their paycheck.",
+  "starter": "Lord, You know what is needed before it's asked. Provide for every need, guide each step, and remind them their worth is found in You.",
   "verses": [
    {
     "ref": "Philippians 4:19",
@@ -206,7 +206,7 @@ window.PW_SCRIPTURE = {
    "peace",
    "nervous"
   ],
-  "starter": "Father, this mind won't rest. Take what is spinning and hold it. Quiet the what-ifs, and give a peace that doesn't depend on the outcome.",
+  "starter": "Father, You see what is weighing on this heart. Hold what feels too heavy, quiet every fear, and give a peace that doesn't depend on the outcome.",
   "verses": [
    {
     "ref": "Philippians 4:6-7",
@@ -251,7 +251,7 @@ window.PW_SCRIPTURE = {
    "mourning",
    "memorial"
   ],
-  "starter": "Lord Jesus, You wept at a graveside. Sit with this family in the empty chair. Let them grieve with hope, and send people who will simply show up.",
+  "starter": "Lord Jesus, You wept at a graveside. Draw near in this loss. Let them grieve with hope, and send people who will simply show up.",
   "verses": [
    {
     "ref": "Psalm 34:18",
@@ -301,7 +301,7 @@ window.PW_SCRIPTURE = {
    "recovery"
   ],
   "private": true,
-  "starter": "Father, this fight is real, and they're tired of losing it alone. Break the shame that keeps it hidden. Give one honest friend, one way of escape, and grace for the next hour.",
+  "starter": "Father, this fight is real. Give strength for this moment, a way out when temptation comes, honest people to walk alongside, and grace for every step.",
   "verses": [
    {
     "ref": "1 Corinthians 10:13",
@@ -346,7 +346,7 @@ window.PW_SCRIPTURE = {
    "crossroads",
    "unsure"
   ],
-  "starter": "Lord, this is a crossroads, and they want Your way more than their own. Give wisdom, close the wrong doors, and give courage to walk through the right one.",
+  "starter": "Lord, give wisdom for this decision. Make the path clear, close the wrong doors, and give courage to walk through the right one.",
   "verses": [
    {
     "ref": "Proverbs 3:5-6",
@@ -387,7 +387,7 @@ window.PW_SCRIPTURE = {
    "dark night",
    "backslid"
   ],
-  "starter": "Jesus, I believe. Help my unbelief. Meet this one in the dry place. Don't let distance become the story. Draw near, even when it doesn't feel like You're there.",
+  "starter": "Lord, meet this one right where they are. Strengthen their faith, meet them in their questions, and draw near, even when You feel far away.",
   "verses": [
    {
     "ref": "Mark 9:24",
@@ -431,7 +431,7 @@ window.PW_SCRIPTURE = {
    "left out",
    "men's group"
   ],
-  "starter": "Father, You never meant for anyone to fight alone. Bring brothers and sisters who will tell the truth and stay. Until then, be the friend who sticks closer than a brother.",
+  "starter": "Father, You never meant for anyone to walk alone. Bring friends who will stay, and be the friend who sticks closer than a brother.",
   "verses": [
    {
     "ref": "Ecclesiastes 4:9-10",
@@ -474,7 +474,7 @@ window.PW_SCRIPTURE = {
    "lost",
    "come back to god"
   ],
-  "starter": "Lord, You came to seek and save the lost, and You haven't stopped. Pursue this one. Soften the heart, put the right people in the path, and give us patience to keep loving.",
+  "starter": "Lord, You came to seek and save the lost, and You haven't stopped. Draw this one to Yourself, put the right people in their path, and give us patience to keep loving.",
   "verses": [
    {
     "ref": "Luke 19:10",
@@ -515,7 +515,7 @@ window.PW_SCRIPTURE = {
    "burned out",
    "calling"
   ],
-  "starter": "Father, the weight on these shoulders is real. Lead the leader. Keep them close to You before they stand in front of anyone, and let their strength come from Your hand, not their own.",
+  "starter": "Father, lead the leader. Keep them close to You before they stand in front of anyone, give wisdom for each decision, and let their strength come from Your hand, not their own.",
   "verses": [
    {
     "ref": "Joshua 1:9",
@@ -542,7 +542,7 @@ window.PW_SCRIPTURE = {
  "other": {
   "label": "Something else",
   "keywords": [],
-  "starter": "Father, You know exactly what this is, even what wasn't written. Meet this need. Carry what is too heavy, and let this one know they are not alone.",
+  "starter": "Father, You know exactly what this is, even what wasn't written. Meet this need, and let this one know they are not alone.",
   "verses": [
    {
     "ref": "Matthew 11:28",
