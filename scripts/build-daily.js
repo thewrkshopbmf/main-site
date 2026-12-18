@@ -1156,11 +1156,24 @@ function guardAndMoveLines(visible, older, future) {
 }
 
 // ---------- /today/ : the page the morning text links to ----------
-// Always shows the newest released Daily: Listen first, then the picture doors, then the full Daily.
-async function buildTodayPage(released) {
-  const e = released[released.length - 1];
-  if (!e) return;
+// /today/ always shows the newest released Daily: Listen first, then the picture doors, then the full Daily.
+// /today/12-19/ is the same page kept for that one day. The morning text links there, so the link's
+// picture card is new every morning and a man who taps late still gets the Daily he was sent.
+const DAY_LINK_MAX_DAYS = 330; // month-day links stay unique; older ones fall back to /today/ (netlify.toml)
+async function buildTodayPages(released) {
+  if (!released.length) return;
   const tpl = await fs.readFile(path.join(ROOT, 'templates', 'today.html'), 'utf-8');
+  await fs.rm(path.join(ROOT, 'today'), { recursive: true, force: true });
+  await writeTodayPage(tpl, released, '');
+  const newest = Date.parse(released[released.length - 1].date);
+  for (let i = 0; i < released.length; i++) {
+    if (newest - Date.parse(released[i].date) > DAY_LINK_MAX_DAYS * 864e5) continue;
+    await writeTodayPage(tpl, released.slice(Math.max(0, i - 20), i + 1), `${released[i].date.slice(5)}/`);
+  }
+}
+
+async function writeTodayPage(tpl, released, day) {
+  const e = released[released.length - 1];
   const big = bigDoorFor(released);
   // On staging, the picture in a link preview has to come from staging too.
   const onStaging = process.env.CONTEXT === 'branch-deploy' && process.env.BRANCH === 'staging';
@@ -1170,10 +1183,11 @@ async function buildTodayPage(released) {
   const html = fill(tpl, {
     TITLE: escapeHtml(lead),
     DESCRIPTION: escapeHtml(cleanString(e.tagline) || 'Listen to today’s Daily, or find what you need today.'),
-    PAGE_URL: `${base}/today/`,
+    PAGE_URL: `${base}/today/${day}`,
     DAY_URL: escapeHtml(`${SITE_URL}${pagePathFor(e)}`),
     DAY_PATH: escapeHtml(pagePathFor(e)),
     OG_IMAGE: `${base}/assets/today/${big.image}-card.jpg`,
+    LISTEN_LABEL: day ? '▶ Listen to this Daily' : '▶ Listen to today’s Daily',
     HUMAN_DATE: escapeHtml(toHuman(e.date)),
     TAGLINE_HTML: e.tagline ? `<p class="td-tagline">${escapeHtml(e.tagline)}</p>` : '',
     SERIES_HTML: series ? `<p class="td-kicker">${escapeHtml(series)}</p>` : '',
@@ -1182,8 +1196,8 @@ async function buildTodayPage(released) {
     VERSE_TEXT: buildPrimaryVerseTextHTML(e),
     SECTIONS_HTML: buildInsightHTML(e)
   });
-  await fs.mkdir(path.join(ROOT, 'today'), { recursive: true });
-  await fs.writeFile(path.join(ROOT, 'today', 'index.html'), html, 'utf-8');
+  await fs.mkdir(path.join(ROOT, 'today', day), { recursive: true });
+  await fs.writeFile(path.join(ROOT, 'today', day, 'index.html'), html, 'utf-8');
 }
 
 async function main() {
@@ -1209,7 +1223,7 @@ async function main() {
   await writeArchiveJson(visible);
   const released = visible.filter(e => e.date <= today);
   await writeLatestDailyJson(released);
-  await buildTodayPage(released);
+  await buildTodayPages(released);
   const features = await readFeatureEntries(buildUntil);
   await buildDailyPages(visible, features);
   const shareCount = await buildSharePages([...visible, ...features]);
