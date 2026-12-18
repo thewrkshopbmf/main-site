@@ -18,6 +18,7 @@ Thumbs.db
 
 # Build outputs (generated each build)
 /daily/
+/today/
 /blog/
 /leadership/
 /share/

@@ -898,6 +898,7 @@ function ttsBuildBar(anchor, follow) {
 document.addEventListener('DOMContentLoaded', () => {
   const setups = [
     { id: 'listenDailyBtn', target: '.daily-article, .daily-feature', idle: '▶ Read aloud' },
+    { id: 'listenTodayBtn', target: '.td-daily', idle: '▶ Listen to today’s Daily' },
     { id: 'listenHomeBtn',  target: '.daily-feature', idle: '🔊 Listen to Today’s Devotional' },
     { id: 'listenPostBtn',  target: '.blog-post', idle: '▶ Listen to this post', follow: true }
   ];

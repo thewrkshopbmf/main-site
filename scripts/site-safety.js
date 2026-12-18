@@ -45,11 +45,14 @@
   // campaign tags. Runs before Analytics loads, so it is in place for the first page view.
   function labelVisit() {
     var m = /[?&]via=([a-z0-9-]{1,40})(?:&|$)/i.exec(location.search);
-    if (!m || /[?&]utm_source=/.test(location.search)) return;
-    var via = m[1].toLowerCase();
+    if (/[?&]utm_source=/.test(location.search)) return;
+    // /today/ is only linked from the morning text, so an unlabeled direct visit there came from it.
+    var fromText = !m && /^\/today\/?$/.test(location.pathname) && !document.referrer;
+    if (!m && !fromText) return;
+    var via = m ? m[1].toLowerCase() : 'text';
     var medium = SOCIAL.test(via) ? 'social' : via === 'text' ? 'sms' : 'referral';
     var tags = 'utm_source=' + via + '&utm_medium=' + medium + '&utm_campaign=' + via;
-    var where = location.origin + location.pathname + location.search.replace(/([?&])via=[^&]*/i, '$1' + tags);
+    var where = location.origin + location.pathname + (m ? location.search.replace(/([?&])via=[^&]*/i, '$1' + tags) : (location.search ? location.search + '&' : '?') + tags);
     var dl = window.dataLayer = window.dataLayer || [];
     (function () { dl.splice(dl.length ? 1 : 0, 0, arguments); })('set', 'page_location', where);
   }
