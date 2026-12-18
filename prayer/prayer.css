@@ -143,3 +143,8 @@
 .pr-page .pr-pager a { color: var(--pr-ember); }
 .pr-page .pt-crumbs a { text-decoration: underline; text-underline-offset: .2em; }
 .pr-page main p a, .pr-page main li a { text-decoration: underline; text-underline-offset: .18em; }
+
+/* The Prayer Wall, up front on the hub */
+.pr-wall-first { padding-top: 1.75rem; padding-bottom: 1rem; }
+.pr-wall-first .td-big-body .td-kicker { display: block; margin-bottom: .4rem; }
+.pr-wall-share { text-align: center; margin: .9rem 0 0; font-weight: 600; }
