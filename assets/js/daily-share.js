@@ -121,7 +121,9 @@
 
   // opts: { type, title, text, url, image: function returning Promise<{blob, name}> }
   function buildMenu(opts) {
-    var body = (opts.longText || opts.text) + '\n' + opts.url;
+    // Each button labels its link, so Analytics can tell a friend's text from a Facebook post
+    function from(name) { return window.wrkVia ? window.wrkVia(opts.url, name) : opts.url; }
+    var body = (opts.longText || opts.text) + '\n' + from('friend');
     var enc = encodeURIComponent;
     var menu = document.createElement('div');
     menu.className = 'share-menu';
@@ -198,11 +200,11 @@
       }, function () { window.prompt('Copy this:', body); });
     } });
     item('X', { method: 'x', external: true,
-      href: 'https://twitter.com/intent/tweet?text=' + enc(opts.text) + '&url=' + enc(opts.url) });
+      href: 'https://twitter.com/intent/tweet?text=' + enc(opts.text) + '&url=' + enc(from('x')) });
     item('Facebook', { method: 'facebook', external: true, copyFirst: true,
-      href: 'https://www.facebook.com/sharer/sharer.php?u=' + enc(opts.url) });
+      href: 'https://www.facebook.com/sharer/sharer.php?u=' + enc(from('facebook')) });
     item('LinkedIn', { method: 'linkedin', external: true, copyFirst: true,
-      href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(opts.url) });
+      href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(from('linkedin')) });
     item('Email', { method: 'email',
       href: 'mailto:?subject=' + enc(opts.emailSubject) + '&body=' + enc(body) });
 
@@ -287,6 +289,7 @@
     if (!text) return;
     var gem = node.closest('.gem-shareable');
     var url = gem ? itemUrl(gem.id) : pageUrl;
+    if (window.wrkVia) url = window.wrkVia(url, 'friend');
     ev.clipboardData.setData('text/plain', text + '\n\n— ' + BRAND + '\n' + url);
     ev.clipboardData.setData('text/html',
       text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>') +

@@ -19,7 +19,7 @@ export default async (req) => {
     const image = await fetchSubstackCover(daily.date);
     const url = daily.href ? `${SITE_URL}${daily.href}` : `${SITE_URL}/daily.html`;
     const mail = dailyEmail(daily, { url, unsubscribeUrl: `${SITE_URL}/email/unsubscribe`, image });
-    const res = await sendEmail('/emails', { from: FROM, to: [TO], subject: `[Test] ${mail.subject}`, html: mail.html, text: mail.text });
+    const res = await sendEmail('/emails', { from: FROM, to: [TO], subject: `[Test] ${mail.subject}`, html: mail.html, text: mail.text }, 'daily-email');
     return Response.json({ sent_to: TO, daily: daily.date, image: image ? image.src : null, id: res.id || null },
       { headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   } catch (err) {
