@@ -72,7 +72,7 @@
 # Two Dailies were stored with the wrong date (Oct 2026 fix); keep their old addresses working
 # A day link with no page (not released yet, or almost a year old) opens the newest Daily instead
 [[redirects]]
-  from = "/today/*"
+  from = "/today/:day"
   to = "/today/"
   status = 302
 
