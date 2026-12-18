@@ -321,10 +321,10 @@
         <span class="share-label">Share</span>
         <button type="button" class="share-native" data-url="{{CANONICAL_URL}}" data-title="{{SOCIAL_TITLE}}">Share…</button>
         <button type="button" class="share-copy" data-url="{{CANONICAL_URL}}">Copy link</button>
-        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{CANONICAL_URL_ENC}}" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.facebook.com/sharer/sharer.php?u={{CANONICAL_URL_ENC}}" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://twitter.com/intent/tweet?url={{CANONICAL_URL_ENC}}&amp;text={{SOCIAL_TITLE_ENC}}" target="_blank" rel="noopener">X</a>
-        <a href="mailto:?subject={{SOCIAL_TITLE_ENC}}&amp;body={{CANONICAL_URL_ENC}}">Email</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{CANONICAL_URL_ENC}}%3Fvia%3Dlinkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{CANONICAL_URL_ENC}}%3Fvia%3Dfacebook" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://twitter.com/intent/tweet?url={{CANONICAL_URL_ENC}}%3Fvia%3Dx&amp;text={{SOCIAL_TITLE_ENC}}" target="_blank" rel="noopener">X</a>
+        <a href="mailto:?subject={{SOCIAL_TITLE_ENC}}&amp;body={{CANONICAL_URL_ENC}}%3Fvia%3Dfriend">Email</a>
       </div>
 
       <div class="nav-archive">
@@ -378,14 +378,14 @@
           nativeBtn.style.display = 'none';
         } else {
           nativeBtn.addEventListener('click', function () {
-            navigator.share({ title: nativeBtn.dataset.title, url: nativeBtn.dataset.url }).catch(function () {});
+            navigator.share({ title: nativeBtn.dataset.title, url: (window.wrkVia ? window.wrkVia(nativeBtn.dataset.url, 'friend') : nativeBtn.dataset.url) }).catch(function () {});
           });
         }
       }
       var copyBtn = document.querySelector('.share-copy');
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
-          var url = copyBtn.dataset.url;
+          var url = (window.wrkVia ? window.wrkVia(copyBtn.dataset.url, 'friend') : copyBtn.dataset.url);
           var done = function () {
             copyBtn.textContent = 'Copied ✓';
             setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 2000);

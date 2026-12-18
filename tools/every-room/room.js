@@ -32,7 +32,7 @@
 
   var N = ROOMS.length;
   var KEY = 'tws.everyRoom.v3';
-  var SHARE_URL = 'https://thewrkshop.com/tools/every-room/';
+  var SHARE_URL = 'https://thewrkshop.com/tools/every-room/?via=friend';
 
   var app = document.getElementById('erApp');
   var st = fresh();

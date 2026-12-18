@@ -7,6 +7,9 @@
   var note = box.querySelector('[data-share-note]');
   var url = 'https://thewrkshop.com/join/';
   var message = msgEl ? msgEl.textContent.trim() : url;
+  // The sent link is labeled so Analytics can count men a friend sent
+  message = message.replace(url, url + '?via=friend');
+  url += '?via=friend';
   var subject = 'Thought of you: TheWrkShop';
 
   function track(method) { if (window.gtag) gtag('event', 'share', { method: method, content_type: 'join_page' }); }

@@ -2,14 +2,17 @@
 (function () {
   'use strict';
   document.querySelectorAll('.st-share').forEach(function (bar) {
-    var url = bar.getAttribute('data-url'), title = bar.getAttribute('data-title');
+    var page = bar.getAttribute('data-url'), title = bar.getAttribute('data-title');
+    // Labeled when tapped (site-safety.js loads after this file), so Analytics can count men a friend sent
+    function link() { return window.wrkVia ? window.wrkVia(page, 'friend') : page; }
     var native = bar.querySelector('[data-share="native"]');
     if (native) {
       if (!navigator.share) native.style.display = 'none';
-      else native.addEventListener('click', function () { navigator.share({ title: title, url: url }).catch(function () {}); });
+      else native.addEventListener('click', function () { navigator.share({ title: title, url: link() }).catch(function () {}); });
     }
     var copy = bar.querySelector('[data-share="copy"]');
     if (copy) copy.addEventListener('click', function () {
+      var url = link();
       var done = function () { copy.textContent = 'Copied ✓'; setTimeout(function () { copy.textContent = 'Copy link'; }, 2000); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link:', url); });
       else window.prompt('Copy this link:', url);
