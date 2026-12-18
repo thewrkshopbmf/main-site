@@ -11,6 +11,7 @@ import {
 } from './shared/render-content.js';
 import { SITE_URL, dailyBodyHtml } from '../netlify/shared/daily-email.js';
 import { nextStepsHtml } from './shared/next-steps.js';
+import { bigDoorFor, THREE_DOORS } from './shared/today-doors.js';
 import { topicsFor, topicsLineHtml, topicNames } from './shared/search-topics.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1148,6 +1149,41 @@ function guardAndMoveLines(visible, older, future) {
   ];
 }
 
+// ---------- /today/ : the page the morning text links to ----------
+// Always shows the newest released Daily: Listen first, then the picture doors, then the full Daily.
+async function buildTodayPage(released) {
+  const e = released[released.length - 1];
+  if (!e) return;
+  const tpl = await fs.readFile(path.join(ROOT, 'templates', 'today.html'), 'utf-8');
+  const big = bigDoorFor(released);
+  // On staging, the picture in a link preview has to come from staging too.
+  const onStaging = process.env.CONTEXT === 'branch-deploy' && process.env.BRANCH === 'staging';
+  const base = onStaging ? 'https://staging--curious-profiterole-fae7e1.netlify.app' : SITE_URL;
+  const lead = cleanString(e.headline) || cleanString(e.subtitle) || cleanString(e.title) || 'Today’s Daily';
+  const series = cleanString(e.title) !== lead ? cleanString(e.title) : '';
+  const html = fill(tpl, {
+    TITLE: escapeHtml(lead),
+    DESCRIPTION: escapeHtml(cleanString(e.tagline) || 'Listen to today’s Daily, or find what you need today.'),
+    PAGE_URL: `${base}/today/`,
+    DAY_URL: escapeHtml(`${SITE_URL}${pagePathFor(e)}`),
+    DAY_PATH: escapeHtml(pagePathFor(e)),
+    OG_IMAGE: `${base}/assets/today/${big.image}-card.jpg`,
+    HUMAN_DATE: escapeHtml(toHuman(e.date)),
+    TAGLINE_HTML: e.tagline ? `<p class="td-tagline">${escapeHtml(e.tagline)}</p>` : '',
+    SERIES_HTML: series ? `<p class="td-kicker">${escapeHtml(series)}</p>` : '',
+    BIG_KEY: big.key, BIG_HREF: big.href, BIG_IMAGE: big.image, BIG_ALT: escapeHtml(big.alt),
+    BIG_SAY: escapeHtml(big.say), BIG_TEXT: escapeHtml(big.text), BIG_BUTTON: escapeHtml(big.button),
+    DOORS_HTML: THREE_DOORS.map(d => `    <a class="td-door" href="${d.href}" data-next-step="today-${d.key}">
+      <img src="/assets/today/${d.image}.jpg" alt="" width="1200" height="675" loading="lazy">
+      <span class="td-door-body"><span class="td-say">${escapeHtml(d.say)}</span><span class="td-go">${escapeHtml(d.button)} →</span></span>
+    </a>`).join('\n'),
+    VERSE_TEXT: buildPrimaryVerseTextHTML(e),
+    SECTIONS_HTML: buildInsightHTML(e)
+  });
+  await fs.mkdir(path.join(ROOT, 'today'), { recursive: true });
+  await fs.writeFile(path.join(ROOT, 'today', 'index.html'), html, 'utf-8');
+}
+
 async function main() {
   await fs.mkdir(DATA_DIR, { recursive: true });
 
@@ -1169,7 +1205,9 @@ async function main() {
 
   await rebuildDailyOutputDir();
   await writeArchiveJson(visible);
-  await writeLatestDailyJson(visible.filter(e => e.date <= today));
+  const released = visible.filter(e => e.date <= today);
+  await writeLatestDailyJson(released);
+  await buildTodayPage(released);
   const features = await readFeatureEntries(buildUntil);
   await buildDailyPages(visible, features);
   const shareCount = await buildSharePages([...visible, ...features]);
