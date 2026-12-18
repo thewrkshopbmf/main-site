@@ -47,7 +47,7 @@
     var m = /[?&]via=([a-z0-9-]{1,40})(?:&|$)/i.exec(location.search);
     if (/[?&]utm_source=/.test(location.search)) return;
     // /today/ is only linked from the morning text, so an unlabeled direct visit there came from it.
-    var fromText = !m && /^\/today\/?$/.test(location.pathname) && !document.referrer;
+    var fromText = !m && /^\/today(\/\d\d-\d\d)?\/?$/.test(location.pathname) && !document.referrer;
     if (!m && !fromText) return;
     var via = m ? m[1].toLowerCase() : 'text';
     var medium = SOCIAL.test(via) ? 'social' : via === 'text' ? 'sms' : 'referral';
