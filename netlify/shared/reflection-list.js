@@ -109,7 +109,7 @@ export async function sendPlanDays({ now = new Date(), tool = 'moments' } = {}) 
         return { from: FROM, to: [r.email], subject: mail.subject, html: mail.html, text: mail.text, headers: unsubHeaders(unsub) };
       });
       try {
-        await sendEmail('/emails/batch', emails);
+        await sendEmail('/emails/batch', emails, '7-day-plan-email');
         sent += due.length;
         // Record progress per day number (a batch can hold several day numbers).
         const byDay = new Map();

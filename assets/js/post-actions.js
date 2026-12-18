@@ -89,7 +89,7 @@
       } else {
         nativeBtn.addEventListener('click', function () {
           track('share', { method: 'native', content_type: 'blog', item_id: nativeBtn.dataset.url });
-          navigator.share({ title: nativeBtn.dataset.title, url: nativeBtn.dataset.url }).catch(function () {});
+          navigator.share({ title: nativeBtn.dataset.title, url: (window.wrkVia ? window.wrkVia(nativeBtn.dataset.url, 'friend') : nativeBtn.dataset.url) }).catch(function () {});
         });
       }
     }
@@ -98,6 +98,7 @@
       copyBtn.addEventListener('click', function () {
         var url = copyBtn.dataset.url;
         track('share', { method: 'copy_link', content_type: 'blog', item_id: url });
+        if (window.wrkVia) url = window.wrkVia(url, 'friend');
         var done = function () {
           copyBtn.textContent = 'Copied ✓';
           setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 2000);

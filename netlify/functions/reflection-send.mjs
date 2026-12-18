@@ -40,7 +40,7 @@ export default async (req) => {
     const mail = resultsEmail({ firstName, ...result, nextStep, unsubscribeUrl: unsub });
     await sendEmail('/emails', {
       from: FROM, to: [email], subject: mail.subject, html: mail.html, text: mail.text, headers: unsubHeaders(unsub)
-    });
+    }, '7-day-plan-email');
     return json({ ok: true });
   } catch (err) {
     console.error('reflection-send failed:', err);
