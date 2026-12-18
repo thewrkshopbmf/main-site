@@ -656,7 +656,7 @@ const TTS_WPM = 155;                          // spoken words per minute at 1x
 try { const sp = Number(localStorage.getItem('tws-tts-speed')); if (TTS_SPEEDS.includes(sp)) tts.speed = sp; } catch (e) {}
 
 // Parts of a post the reader skips in follow-along mode.
-const TTS_FOLLOW_SKIP = '.tts-controls, .post-listen, .daily-listen, .daily-audio, .share-row, .post-actions, .topic-links, .nav-rows, .meta, .badge, .excerpt, button, time, script, style, noscript, [hidden], [aria-hidden="true"]';
+const TTS_FOLLOW_SKIP = '.tts-controls, .td-doors, .post-listen, .daily-listen, .daily-audio, .share-row, .post-actions, .topic-links, .nav-rows, .meta, .badge, .excerpt, button, time, script, style, noscript, [hidden], [aria-hidden="true"]';
 
 // Walk the post's text in reading order and group it by the paragraph/heading/list item
 // it sits in. Repeated headings (the title printed again inside the body) are read once.
@@ -731,7 +731,7 @@ function ttsHasSavedSpot() {
 
 // Read only the devotional text (skip buttons, badges, the control bar, nav links).
 function ttsTextFrom(el) {
-  const skip = el.querySelectorAll('.tts-controls, .daily-listen, .daily-meta, .daily-series, .daily-audio, .share-row, .daily-series-note, button, .badge, .nav-archive, .df-actions, time');
+  const skip = el.querySelectorAll('.tts-controls, .td-doors, .daily-listen, .daily-meta, .daily-series, .daily-audio, .share-row, .daily-series-note, button, .badge, .nav-archive, .df-actions, time');
   const prev = [];
   skip.forEach(n => { prev.push(n.style.display); n.style.display = 'none'; });
   const raw = el.innerText || '';
@@ -906,6 +906,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setups.forEach(({ id, target, idle, follow }) => {
     const btn = document.getElementById(id);
     if (!btn) return;
+    idle = btn.dataset.idle || idle;
     if (!('speechSynthesis' in window)) {
       btn.closest('.daily-listen, .post-listen')?.setAttribute('hidden', '');
       btn.hidden = true;

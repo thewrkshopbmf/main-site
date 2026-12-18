@@ -49,3 +49,26 @@ export function bigDoorFor(entries) {
   const key = used[used.length - 1];
   return { key, ...BIG_DOORS[key] };
 }
+
+const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// The picture doors as HTML. `from` names the page in Analytics ("today" or "daily").
+export function doorsHtml(entries, from) {
+  const big = bigDoorFor(entries);
+  return `<section class="td-doors" aria-label="Find what you need">
+      <p class="td-kicker td-label">Take this further</p>
+      <a class="td-big" href="${big.href}" data-next-step="${from}-${big.key}">
+        <img src="/assets/today/${big.image}.jpg" alt="${esc(big.alt)}" width="1200" height="675"${from === 'daily' ? ' loading="lazy"' : ''}>
+        <span class="td-big-body">
+          <span class="td-say">${esc(big.say)}</span>
+          <span class="td-text">${esc(big.text)}</span>
+          <span class="td-btn">${esc(big.button)}</span>
+        </span>
+      </a>
+      <p class="td-kicker td-label">Where are you today?</p>
+${THREE_DOORS.map((d) => `      <a class="td-door" href="${d.href}" data-next-step="${from}-${d.key}">
+        <img src="/assets/today/${d.image}.jpg" alt="" width="1200" height="675" loading="lazy">
+        <span class="td-door-body"><span class="td-say">${esc(d.say)}</span><span class="td-go">${esc(d.button)} →</span></span>
+      </a>`).join('\n')}
+    </section>`;
+}
