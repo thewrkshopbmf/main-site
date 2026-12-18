@@ -11,7 +11,7 @@ import {
 } from './shared/render-content.js';
 import { SITE_URL, dailyBodyHtml } from '../netlify/shared/daily-email.js';
 import { nextStepsHtml } from './shared/next-steps.js';
-import { bigDoorFor, THREE_DOORS } from './shared/today-doors.js';
+import { bigDoorFor, doorsHtml } from './shared/today-doors.js';
 import { topicsFor, topicsLineHtml, topicNames } from './shared/search-topics.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -558,7 +558,7 @@ async function buildDailyPages(visible, features = []) {
     const e = visible[i];
     const prev = i > 0 ? visible[i - 1] : null;
     const next = i < visible.length - 1 ? visible[i + 1] : null;
-    await writeEntryPage(tpl, e, prev, next, { extraHtml: biggerPictureHtml(biggerPicture.get(pagePathFor(e))) });
+    await writeEntryPage(tpl, e, prev, next, { upTo: visible.slice(Math.max(0, i - 20), i + 1), extraHtml: biggerPictureHtml(biggerPicture.get(pagePathFor(e))) });
   }
   for (const f of features) {
     await writeEntryPage(tpl, f, null, null, { feature: true, extraHtml: featureExtrasHtml(f) });
@@ -587,7 +587,10 @@ async function writeEntryPage(tpl, e, prev, next, opts = {}) {
       JSON_LD: jsonLdFor(e, seo),
       SERIES_HTML: eyebrowHtml(e),
       HERO_TITLE: hasLeadershipPage(e) ? 'Leadership &amp; Culture' : 'Daily',
-      NEXT_STEPS_HTML: nextStepsHtml(e, hasLeadershipPage(e) ? 'leadership' : 'daily'),
+      // Dailies get the picture doors right after the reading; leadership posts keep their own cards.
+      DOORS_HTML: hasLeadershipPage(e) ? '' : doorsHtml(opts.upTo || [e], 'daily'),
+      NEXT_STEPS_HTML: hasLeadershipPage(e) ? nextStepsHtml(e, 'leadership') : '',
+      LISTEN_LABEL: hasLeadershipPage(e) ? '▶ Listen to this post' : '▶ Listen to this Daily',
       SIGNUP_TITLE: hasLeadershipPage(e) ? 'Get posts like this in your inbox' : 'Get the Daily in your inbox',
       SIGNUP_TEXT: hasLeadershipPage(e)
         ? 'Leadership posts like this one come out as part of The Daily. Get each one by email the morning it comes out.'
@@ -1174,12 +1177,8 @@ async function buildTodayPage(released) {
     HUMAN_DATE: escapeHtml(toHuman(e.date)),
     TAGLINE_HTML: e.tagline ? `<p class="td-tagline">${escapeHtml(e.tagline)}</p>` : '',
     SERIES_HTML: series ? `<p class="td-kicker">${escapeHtml(series)}</p>` : '',
-    BIG_KEY: big.key, BIG_HREF: big.href, BIG_IMAGE: big.image, BIG_ALT: escapeHtml(big.alt),
-    BIG_SAY: escapeHtml(big.say), BIG_TEXT: escapeHtml(big.text), BIG_BUTTON: escapeHtml(big.button),
-    DOORS_HTML: THREE_DOORS.map(d => `    <a class="td-door" href="${d.href}" data-next-step="today-${d.key}">
-      <img src="/assets/today/${d.image}.jpg" alt="" width="1200" height="675" loading="lazy">
-      <span class="td-door-body"><span class="td-say">${escapeHtml(d.say)}</span><span class="td-go">${escapeHtml(d.button)} →</span></span>
-    </a>`).join('\n'),
+    BIG_ALT: escapeHtml(big.alt),
+    DOORS_HTML: '    ' + doorsHtml(released, 'today'),
     VERSE_TEXT: buildPrimaryVerseTextHTML(e),
     SECTIONS_HTML: buildInsightHTML(e)
   });
