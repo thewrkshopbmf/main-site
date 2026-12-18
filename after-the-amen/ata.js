@@ -303,14 +303,14 @@ function shareButton(btn, getOpts) {
       ev.stopPropagation();
       const o = getOpts();
       try { if (window.gtag) window.gtag('event', 'share', { content_type: o.type, method: 'native' }); } catch (e) {}
-      navigator.share({ text: o.text + '\n' + o.url }).catch(() => {});
+      navigator.share({ text: o.text + '\n' + (window.wrkVia ? window.wrkVia(o.url, 'friend') : o.url) }).catch(() => {});
     });
     return;
   }
   if (window.TWSShare && window.TWSShare.button) { window.TWSShare.button(btn, btn.parentElement, getOpts); return; }
   // Fallback if the shared menu script did not load: the phone's share sheet, or copy the link.
   btn.addEventListener('click', () => {
-    const o = getOpts(), body = o.text + '\n' + o.url;
+    const o = getOpts(), body = o.text + '\n' + (window.wrkVia ? window.wrkVia(o.url, 'friend') : o.url);
     if (navigator.share) navigator.share({ text: body }).catch(() => {});
     else if (navigator.clipboard) navigator.clipboard.writeText(body).then(() => { btn.textContent = 'Link copied ✓'; });
   });

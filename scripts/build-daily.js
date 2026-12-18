@@ -11,6 +11,7 @@ import {
 } from './shared/render-content.js';
 import { SITE_URL, dailyBodyHtml } from '../netlify/shared/daily-email.js';
 import { nextStepsHtml } from './shared/next-steps.js';
+import { bigDoorFor, doorsHtml } from './shared/today-doors.js';
 import { topicsFor, topicsLineHtml, topicNames } from './shared/search-topics.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -557,7 +558,7 @@ async function buildDailyPages(visible, features = []) {
     const e = visible[i];
     const prev = i > 0 ? visible[i - 1] : null;
     const next = i < visible.length - 1 ? visible[i + 1] : null;
-    await writeEntryPage(tpl, e, prev, next, { extraHtml: biggerPictureHtml(biggerPicture.get(pagePathFor(e))) });
+    await writeEntryPage(tpl, e, prev, next, { upTo: visible.slice(Math.max(0, i - 20), i + 1), extraHtml: biggerPictureHtml(biggerPicture.get(pagePathFor(e))) });
   }
   for (const f of features) {
     await writeEntryPage(tpl, f, null, null, { feature: true, extraHtml: featureExtrasHtml(f) });
@@ -586,7 +587,10 @@ async function writeEntryPage(tpl, e, prev, next, opts = {}) {
       JSON_LD: jsonLdFor(e, seo),
       SERIES_HTML: eyebrowHtml(e),
       HERO_TITLE: hasLeadershipPage(e) ? 'Leadership &amp; Culture' : 'Daily',
-      NEXT_STEPS_HTML: nextStepsHtml(e, hasLeadershipPage(e) ? 'leadership' : 'daily'),
+      // Dailies get the picture doors right after the reading; leadership posts keep their own cards.
+      DOORS_HTML: hasLeadershipPage(e) ? '' : doorsHtml(opts.upTo || [e], 'daily'),
+      NEXT_STEPS_HTML: hasLeadershipPage(e) ? nextStepsHtml(e, 'leadership') : '',
+      LISTEN_LABEL: hasLeadershipPage(e) ? '▶ Listen to this post' : '▶ Listen to this Daily',
       SIGNUP_TITLE: hasLeadershipPage(e) ? 'Get posts like this in your inbox' : 'Get the Daily in your inbox',
       SIGNUP_TEXT: hasLeadershipPage(e)
         ? 'Leadership posts like this one come out as part of The Daily. Get each one by email the morning it comes out.'
@@ -1148,6 +1152,37 @@ function guardAndMoveLines(visible, older, future) {
   ];
 }
 
+// ---------- /today/ : the page the morning text links to ----------
+// Always shows the newest released Daily: Listen first, then the picture doors, then the full Daily.
+async function buildTodayPage(released) {
+  const e = released[released.length - 1];
+  if (!e) return;
+  const tpl = await fs.readFile(path.join(ROOT, 'templates', 'today.html'), 'utf-8');
+  const big = bigDoorFor(released);
+  // On staging, the picture in a link preview has to come from staging too.
+  const onStaging = process.env.CONTEXT === 'branch-deploy' && process.env.BRANCH === 'staging';
+  const base = onStaging ? 'https://staging--curious-profiterole-fae7e1.netlify.app' : SITE_URL;
+  const lead = cleanString(e.headline) || cleanString(e.subtitle) || cleanString(e.title) || 'Today’s Daily';
+  const series = cleanString(e.title) !== lead ? cleanString(e.title) : '';
+  const html = fill(tpl, {
+    TITLE: escapeHtml(lead),
+    DESCRIPTION: escapeHtml(cleanString(e.tagline) || 'Listen to today’s Daily, or find what you need today.'),
+    PAGE_URL: `${base}/today/`,
+    DAY_URL: escapeHtml(`${SITE_URL}${pagePathFor(e)}`),
+    DAY_PATH: escapeHtml(pagePathFor(e)),
+    OG_IMAGE: `${base}/assets/today/${big.image}-card.jpg`,
+    HUMAN_DATE: escapeHtml(toHuman(e.date)),
+    TAGLINE_HTML: e.tagline ? `<p class="td-tagline">${escapeHtml(e.tagline)}</p>` : '',
+    SERIES_HTML: series ? `<p class="td-kicker">${escapeHtml(series)}</p>` : '',
+    BIG_ALT: escapeHtml(big.alt),
+    DOORS_HTML: '    ' + doorsHtml(released, 'today'),
+    VERSE_TEXT: buildPrimaryVerseTextHTML(e),
+    SECTIONS_HTML: buildInsightHTML(e)
+  });
+  await fs.mkdir(path.join(ROOT, 'today'), { recursive: true });
+  await fs.writeFile(path.join(ROOT, 'today', 'index.html'), html, 'utf-8');
+}
+
 async function main() {
   await fs.mkdir(DATA_DIR, { recursive: true });
 
@@ -1169,7 +1204,9 @@ async function main() {
 
   await rebuildDailyOutputDir();
   await writeArchiveJson(visible);
-  await writeLatestDailyJson(visible.filter(e => e.date <= today));
+  const released = visible.filter(e => e.date <= today);
+  await writeLatestDailyJson(released);
+  await buildTodayPage(released);
   const features = await readFeatureEntries(buildUntil);
   await buildDailyPages(visible, features);
   const shareCount = await buildSharePages([...visible, ...features]);

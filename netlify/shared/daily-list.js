@@ -1,6 +1,7 @@
 // Shared server-side logic for The Daily email list (Netlify functions only).
 import { randomBytes } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
+import { labelPayload } from './link-labels.js';
 import { SITE_URL, dailyEmail, confirmEmail, emailImageUrl } from './daily-email.js';
 
 export { SITE_URL };
@@ -60,12 +61,13 @@ export function centralNow(date = new Date()) {
   return { date: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour), minute: Number(parts.minute) };
 }
 
-async function resend(path, payload) {
+// `label` is the name Google Analytics shows for visits that come from this email.
+async function resend(path, payload, label = 'site-email') {
   if (!RESEND_API_KEY || !RAW_FROM) throw new Error('Resend is not configured (RESEND_API_KEY / RESEND_FROM_EMAIL).');
   const res = await fetch(`https://api.resend.com${path}`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(labelPayload(payload, label))
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`Resend ${res.status}: ${body.message || body.error || 'send failed'}`);
@@ -177,7 +179,7 @@ export async function sendTodaysDaily({ reason = 'manual', now = new Date(), liv
     });
 
     try {
-      await resend('/emails/batch', emails);
+      await resend('/emails/batch', emails, 'daily-email');
       sent += claimed.length;
     } catch (err) {
       console.error('Daily batch failed:', err.message);

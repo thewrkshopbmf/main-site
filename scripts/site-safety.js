@@ -1,4 +1,4 @@
-/* TheWrkShop site safety: one small script on every page. It does two things.
+/* TheWrkShop site safety: one small script on every page. It does three things.
  *
  * 1. Analytics consent. Visitors whose device is set to a time zone outside the United States are
  *    asked before Google Analytics loads (Europe, the UK, Brazil, Quebec, South Korea and others
@@ -9,6 +9,9 @@
  *    (free, almost always invisible) confirms a person is there, and its one-time token rides
  *    along in the form's JSON as `turnstile_token`. netlify/shared/human-check.js checks it.
  *    The forms themselves don't need to know: their fetch() calls are handled here.
+ *
+ * 3. Source labels. A short ?via=name on any link (thewrkshop.com/join/?via=substack) tells Analytics
+ *    where the visit came from. Share buttons add it with window.wrkVia(url, name).
  *
  * This replaces the old googletagmanager <script async> tag; each page's inline gtag('config')
  * line stays and simply waits until Analytics is allowed to load.
@@ -31,10 +34,34 @@
   function getChoice() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
   function setChoice(v) { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {} }
 
+  /* ---------- Source labels (?via=name) ---------- */
+  var SOCIAL = /^(facebook|instagram|linkedin|x|youtube|tiktok|threads|pinterest)$/;
+  // Adds ?via=name to one of our own links (before any #section). Other links come back unchanged.
+  window.wrkVia = function (url, name) {
+    var m = /^(https:\/\/(?:www\.)?thewrkshop\.com(?:\/[^?#]*)?)(#.*)?$/.exec(String(url || ''));
+    return m ? m[1] + '?via=' + name + (m[2] || '') : url;
+  };
+  // If this page was opened from a labeled link, hand Analytics the same address with the standard
+  // campaign tags. Runs before Analytics loads, so it is in place for the first page view.
+  function labelVisit() {
+    var m = /[?&]via=([a-z0-9-]{1,40})(?:&|$)/i.exec(location.search);
+    if (/[?&]utm_source=/.test(location.search)) return;
+    // /today/ is only linked from the morning text, so an unlabeled direct visit there came from it.
+    var fromText = !m && /^\/today\/?$/.test(location.pathname) && !document.referrer;
+    if (!m && !fromText) return;
+    var via = m ? m[1].toLowerCase() : 'text';
+    var medium = SOCIAL.test(via) ? 'social' : via === 'text' ? 'sms' : 'referral';
+    var tags = 'utm_source=' + via + '&utm_medium=' + medium + '&utm_campaign=' + via;
+    var where = location.origin + location.pathname + (m ? location.search.replace(/([?&])via=[^&]*/i, '$1' + tags) : (location.search ? location.search + '&' : '?') + tags);
+    var dl = window.dataLayer = window.dataLayer || [];
+    (function () { dl.splice(dl.length ? 1 : 0, 0, arguments); })('set', 'page_location', where);
+  }
+
   var gaLoaded = false;
   function loadAnalytics() {
     if (gaLoaded) return;
     gaLoaded = true;
+    try { labelVisit(); } catch (e) {}
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;

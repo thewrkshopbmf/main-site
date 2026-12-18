@@ -237,10 +237,10 @@
           <span class="share-label">Share</span>
           <button type="button" class="share-native" data-url="{{CANONICAL_URL}}" data-title="{{SOCIAL_TITLE}}">Share…</button>
           <button type="button" class="share-copy" data-url="{{CANONICAL_URL}}">Copy link</button>
-          <a data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{CANONICAL_URL_ENC}}" target="_blank" rel="noopener">LinkedIn</a>
-          <a data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u={{CANONICAL_URL_ENC}}" target="_blank" rel="noopener">Facebook</a>
-          <a data-share="x" href="https://twitter.com/intent/tweet?url={{CANONICAL_URL_ENC}}&amp;text={{SOCIAL_TITLE_ENC}}" target="_blank" rel="noopener">X</a>
-          <a data-share="email" href="mailto:?subject={{SOCIAL_TITLE_ENC}}&amp;body={{CANONICAL_URL_ENC}}">Email</a>
+          <a data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{CANONICAL_URL_ENC}}%3Fvia%3Dlinkedin" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u={{CANONICAL_URL_ENC}}%3Fvia%3Dfacebook" target="_blank" rel="noopener">Facebook</a>
+          <a data-share="x" href="https://twitter.com/intent/tweet?url={{CANONICAL_URL_ENC}}%3Fvia%3Dx&amp;text={{SOCIAL_TITLE_ENC}}" target="_blank" rel="noopener">X</a>
+          <a data-share="email" href="mailto:?subject={{SOCIAL_TITLE_ENC}}&amp;body={{CANONICAL_URL_ENC}}%3Fvia%3Dfriend">Email</a>
         </div>
       </section>
 
@@ -322,7 +322,7 @@
   })();
   </script>
 
-  <script src="/assets/js/post-actions.js?v=1"></script>
+  <script src="/assets/js/post-actions.js?v=2"></script>
   <script src="/script.js?v=bloglisten1"></script>
 </body>
 </html>

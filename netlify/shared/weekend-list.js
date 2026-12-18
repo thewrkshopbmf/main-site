@@ -148,7 +148,7 @@ export async function sendThisWeekend({ reason = 'manual', now = new Date(), liv
     });
 
     try {
-      await sendEmail('/emails/batch', emails);
+      await sendEmail('/emails/batch', emails, 'weekend-email');
       sent += claimed.length;
     } catch (err) {
       console.error('Weekend batch failed:', err.message);
