@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{TITLE}} | Today at TheWrkShop</title>
+  <meta name="robots" content="noindex, follow"/>
+  <link rel="canonical" href="{{DAY_URL}}"/>
+  <link rel="stylesheet" href="/style.css"/>
+  <link rel="stylesheet" href="/assets/browse.css"/>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico?v=2">
+  <meta name="description" content="{{DESCRIPTION}}"/>
+  <meta property="og:site_name" content="TheWrkShop"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="{{TITLE}}"/>
+  <meta property="og:description" content="{{DESCRIPTION}}"/>
+  <meta property="og:url" content="{{PAGE_URL}}"/>
+  <meta property="og:image" content="{{OG_IMAGE}}"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="{{BIG_ALT}}"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="{{TITLE}}"/>
+  <meta name="twitter:description" content="{{DESCRIPTION}}"/>
+  <meta name="twitter:image" content="{{OG_IMAGE}}"/>
+  <style>
+    .td{max-width:620px;margin:0 auto;padding:1.75rem 1.1rem 3rem;color:#243d37}
+    .td h1,.td h2,.td .td-say{font-family:Georgia,"Times New Roman",serif;color:#243d37}
+    .td-kicker{font-size:.82rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#42705f;margin:0}
+    .td h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.15;margin:.4rem 0 .5rem}
+    .td-tagline{font-family:Georgia,serif;font-style:italic;font-size:1.12rem;margin:0 0 1.2rem;color:#3d5750}
+    .td .td-listen{display:block;width:100%;min-height:58px;border:0;border-radius:10px;background:#243d37;color:#fffefa;font:700 1.1rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;padding:.9rem 1rem}
+    .td .td-listen:hover,.td .td-listen:focus-visible{background:#335a50}
+    .td-read{display:block;text-align:center;padding:.9rem;color:#243d37;font-weight:600}
+    .td .tts-controls{margin:.75rem 0 0}
+    .td-label{margin:1.6rem 0 .75rem}
+    .td-big,.td-door{display:block;text-decoration:none;color:#243d37;background:#fffefa;border:1px solid #dedfd6;border-radius:14px;overflow:hidden}
+    .td-big img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+    .td-big-body{display:block;padding:1.15rem 1.15rem 1.25rem}
+    .td-say{display:block;font-weight:700;font-size:1.5rem;line-height:1.25}
+    .td-text{display:block;margin:.5rem 0 1rem;line-height:1.5;color:#3f4b47}
+    .td-btn{display:block;text-align:center;background:#243d37;color:#fffefa;font-weight:700;border-radius:8px;padding:.85rem}
+    .td-door{display:flex;align-items:stretch;margin:0 0 .8rem;min-height:118px}
+    .td-door{position:relative;padding-left:38%}
+    .td-door img{position:absolute;left:0;top:0;width:38%;height:100%;object-fit:cover}
+    .td-door span.td-door-body{display:flex;flex-direction:column;justify-content:center;gap:.35rem;padding:.8rem .95rem}
+    .td-door .td-say{font-size:1.14rem}
+    .td-go{font-weight:700;color:#42705f;font-size:.95rem}
+    a.td-big:hover,a.td-door:hover,a.td-big:focus-visible,a.td-door:focus-visible{border-color:#42705f;box-shadow:0 4px 16px rgba(36,61,55,.14)}
+    .td-daily{border-top:1px solid #dedfd6;margin-top:2.2rem;padding-top:1.6rem}
+    .td-daily h2{font-size:1.6rem;margin:0 0 .25rem}
+    .td-end{margin:2rem 0 0}
+    .td-end a{color:#243d37;font-weight:600}
+  </style>
+  <script src="/scripts/site-safety.js" defer></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N48478JV2Z');</script>
+</head>
+<body class="devotional-reading">
+  <div id="site-header"></div>
+  <main class="td">
+    <p class="td-kicker">{{HUMAN_DATE}}</p>
+    <h1>{{TITLE}}</h1>
+    {{TAGLINE_HTML}}
+    <div class="td-listen-wrap"><button type="button" class="td-listen" id="listenTodayBtn" aria-pressed="false">▶ Listen to today’s Daily</button></div>
+    <a class="td-read" href="#read">Read it instead ↓</a>
+
+    <p class="td-kicker td-label">Take today further</p>
+    <a class="td-big" href="{{BIG_HREF}}" data-next-step="today-{{BIG_KEY}}">
+      <img src="/assets/today/{{BIG_IMAGE}}.jpg" alt="{{BIG_ALT}}" width="1200" height="675">
+      <span class="td-big-body">
+        <span class="td-say">{{BIG_SAY}}</span>
+        <span class="td-text">{{BIG_TEXT}}</span>
+        <span class="td-btn">{{BIG_BUTTON}}</span>
+      </span>
+    </a>
+
+    <p class="td-kicker td-label">Where are you today?</p>
+{{DOORS_HTML}}
+
+    <article class="td-daily" id="read">
+      <h2>{{TITLE}}</h2>
+      {{SERIES_HTML}}
+      <div class="verse-block">{{VERSE_TEXT}}</div>
+      {{SECTIONS_HTML}}
+    </article>
+    <p class="td-end"><a href="{{DAY_PATH}}">Share a line from today’s Daily →</a></p>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <nav class="footer-links" aria-label="Browse">
+        <a href="/upstream/">Start Here</a>
+        <a href="/daily.html">The Daily</a>
+        <a href="/get-known.html">Groups</a>
+        <a href="/resources.html">Resources</a>
+        <a href="/#contact">Contact</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <div class="footer-logo"><img src="/assets/images/thewrkshop-logo-transparent-trimmed.png" alt="TheWrkShop" width="233" height="180" loading="lazy"></div>
+      <p>&copy; 2026 <span class="sitename">TheWrkShop</span>. All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="/script.js"></script>
+</body>
+</html>
