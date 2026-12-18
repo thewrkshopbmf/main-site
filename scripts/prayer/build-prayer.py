@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "scripts" / "prayer"
 SITE = "https://thewrkshop.com"
 GA_ID = "G-N48478JV2Z"
-CSS_V = "4"
+CSS_V = "5"
 JS_V = "2"
 
 NIV = ("Scripture quotations are taken from the Holy Bible, New International Version®, NIV®. "
@@ -129,6 +129,7 @@ HEAD = """<!DOCTYPE html>
   <title>{title} | TheWrkShop</title>
   <link rel="stylesheet" href="/style.css"/>
   <link rel="stylesheet" href="/patterns/patterns.css"/>
+  <link rel="stylesheet" href="/assets/today/doors.css?v=1"/>
   <link rel="stylesheet" href="/prayer/prayer.css?v={css_v}"/>
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico?v=2">
   <meta name="description" content="{description}"/>
@@ -154,6 +155,19 @@ HEAD = """<!DOCTYPE html>
   <div id="site-header"></div>
   <main>
 """
+
+# Shown at the end of every article and tool (not the hub, the group guide or the privacy page).
+WALL_DOOR = """    <section class="pt-section td-doors">
+      <div class="pt-narrow">
+        <p class="td-kicker td-label">Don't carry it alone</p>
+        <a class="td-door" href="/prayer/wall/" data-next-step="prayer-prayerWall">
+          <img src="/assets/today/prayer-wall.jpg" alt="" width="1200" height="675" loading="lazy">
+          <span class="td-door-body"><span class="td-say">Let others pray with you.</span><span class="td-go">Open the Prayer Wall →</span></span>
+        </a>
+      </div>
+    </section>
+"""
+WALL_ON = {"pattern-finder", "surrender", "guided-prayer", "7-day"}
 
 TAIL = """  </main>
 
@@ -238,6 +252,7 @@ def build_articles():
       {fine_print()}
     </article>
 """
+        page += WALL_DOOR
         page += tail(["/assets/js/daily-share.js"])
         write(f"prayer/{a['slug']}/index.html", page)
 
@@ -249,6 +264,8 @@ def build_pages():
         url = f"{SITE}/prayer/{p['path'] + '/' if p['path'] else ''}"
         page = head(p["title"], p["description"], url, p["og"], p["type"], p["body_class"])
         page += body
+        if p["path"] in WALL_ON:
+            page += WALL_DOOR
         page += tail([f"/prayer/prayer-tools.js?v={JS_V}"])
         out = f"prayer/{p['path']}/index.html" if p["path"] else "prayer/index.html"
         write(out, page)
