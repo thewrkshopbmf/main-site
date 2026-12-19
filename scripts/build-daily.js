@@ -1186,12 +1186,13 @@ async function writeTodayPage(tpl, released, day) {
     PAGE_URL: `${base}/today/${day}`,
     DAY_URL: escapeHtml(`${SITE_URL}${pagePathFor(e)}`),
     DAY_PATH: escapeHtml(pagePathFor(e)),
-    OG_IMAGE: `${base}/assets/today/${big.image}-card.jpg`,
+    // A Daily can carry its own link picture ("today_card", 1200x630); otherwise the big door's card is used.
+    OG_IMAGE: cleanString(e.today_card) ? `${base}${cleanString(e.today_card)}` : `${base}/assets/today/${big.image}-card.jpg`,
     LISTEN_LABEL: day ? '▶ Listen to this Daily' : '▶ Listen to today’s Daily',
     HUMAN_DATE: escapeHtml(toHuman(e.date)),
     TAGLINE_HTML: e.tagline ? `<p class="td-tagline">${escapeHtml(e.tagline)}</p>` : '',
     SERIES_HTML: series ? `<p class="td-kicker">${escapeHtml(series)}</p>` : '',
-    BIG_ALT: escapeHtml(big.alt),
+    BIG_ALT: escapeHtml(cleanString(e.today_card) ? (cleanString(e.today_card_alt) || lead) : big.alt),
     DOORS_HTML: '    ' + doorsHtml(released, 'today'),
     VERSE_TEXT: buildPrimaryVerseTextHTML(e),
     SECTIONS_HTML: buildInsightHTML(e)
