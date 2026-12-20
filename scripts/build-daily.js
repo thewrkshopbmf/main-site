@@ -13,6 +13,7 @@ import { SITE_URL, dailyBodyHtml } from '../netlify/shared/daily-email.js';
 import { nextStepsHtml } from './shared/next-steps.js';
 import { bigDoorFor, doorsHtml } from './shared/today-doors.js';
 import { verseLinksHtml } from './shared/verse-links.js';
+import { linkSiteAddresses } from '../netlify/shared/site-links.js';
 import { topicsFor, topicsLineHtml, topicNames } from './shared/search-topics.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -302,7 +303,7 @@ function renderBlock(block) {
   if (!block) return '';
 
   if (block.type === 'paragraph') {
-    return `<p>${escapeHtml(block.text)}</p>`;
+    return `<p>${linkSiteAddresses(escapeHtml(block.text), { attrs: ' style="color:#243d37;font-weight:700;"' })}</p>`;
   }
 
   if (block.type === 'subhead') {
