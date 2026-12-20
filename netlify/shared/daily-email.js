@@ -4,6 +4,7 @@
 
 import { renderFlowEmailHtml, flowPlainText } from './flow-block.js';
 import { EMAIL_COLORS as C } from './email-colors.js';
+import { linkSiteAddresses } from './site-links.js';
 
 export { EMAIL_COLORS } from './email-colors.js';
 export const SITE_URL = 'https://thewrkshop.com';
@@ -30,7 +31,7 @@ function blockHtml(block) {
   const items = Array.isArray(block.items) ? block.items : [];
   switch (block.type) {
     case 'paragraph':
-      return `<p style="${p}">${escapeHtml(block.text)}</p>`;
+      return `<p style="${p}">${linkSiteAddresses(escapeHtml(block.text), { base: SITE_URL, attrs: ` style="color:${C.accent};font-weight:700;"` })}</p>`;
     case 'subhead':
       return `<p style="${p}margin-top:16px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:${C.accent};">${escapeHtml(block.text)}</p>`;
     case 'callout':

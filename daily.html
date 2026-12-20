@@ -416,7 +416,15 @@
     function renderBlock(block) {
       if (!block) return '';
 
-      if (block.type === 'paragraph') return `<p>${escapeHtml(block.text)}</p>`;
+      if (block.type === 'paragraph') {
+        // A site address written in the text becomes a link (same rule as netlify/shared/site-links.js)
+        const html = escapeHtml(block.text).replace(/(^|[\s(“‘])((?:https?:\/\/)?(?:www\.)?thewrkshop\.com(?![\w-])(?:\/[^\s<>"'&,;)”’]*)?)/gi, (all, before, address) => {
+          const shown = address.replace(/[.!?:]+$/, '');
+          const path = shown.replace(/^(?:https?:\/\/)?(?:www\.)?thewrkshop\.com/i, '') || '/';
+          return `${before}<a href="${path}" style="color:#243d37;font-weight:700;">${shown}</a>${address.slice(shown.length)}`;
+        });
+        return `<p>${html}</p>`;
+      }
       if (block.type === 'callout') {
         const prefix = escapeHtml(block.prefix || '👉');
         return `<p class="daily-callout"><span>${prefix}</span> ${escapeHtml(block.text)}</p>`;
