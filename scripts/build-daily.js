@@ -12,6 +12,7 @@ import {
 import { SITE_URL, dailyBodyHtml } from '../netlify/shared/daily-email.js';
 import { nextStepsHtml } from './shared/next-steps.js';
 import { bigDoorFor, doorsHtml } from './shared/today-doors.js';
+import { verseLinksHtml } from './shared/verse-links.js';
 import { topicsFor, topicsLineHtml, topicNames } from './shared/search-topics.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -389,7 +390,7 @@ function buildPrimaryVerseTextHTML(entry) {
       const ref = cleanString(s.ref);
       const text = cleanString(s.text);
       if (ref && text) return `<strong>${escapeHtml(ref)}</strong><br>${escapeHtml(text)}`;
-      if (ref) return `<strong>${escapeHtml(ref)}</strong>`;
+      if (ref) return `<strong>${escapeHtml(ref)}</strong>${verseLinksHtml(ref)}`;
       return escapeHtml(text);
     })
     .filter(Boolean)

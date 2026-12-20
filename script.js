@@ -731,7 +731,7 @@ function ttsHasSavedSpot() {
 
 // Read only the devotional text (skip buttons, badges, the control bar, nav links).
 function ttsTextFrom(el) {
-  const skip = el.querySelectorAll('.tts-controls, .td-doors, .daily-listen, .daily-meta, .daily-series, .daily-audio, .share-row, .daily-series-note, button, .badge, .nav-archive, .df-actions, time');
+  const skip = el.querySelectorAll('.tts-controls, .td-doors, .verse-links, .daily-listen, .daily-meta, .daily-series, .daily-audio, .share-row, .daily-series-note, button, .badge, .nav-archive, .df-actions, time');
   const prev = [];
   skip.forEach(n => { prev.push(n.style.display); n.style.display = 'none'; });
   const raw = el.innerText || '';
@@ -779,9 +779,18 @@ function ttsUpdateUI() {
   });
 }
 
+// Counts Listen taps and finished listens in Analytics, once each per page visit. No names, nothing about who.
+const ttsTracked = {};
+function ttsTrack(name) {
+  if (ttsTracked[name] || !window.gtag) return;
+  ttsTracked[name] = true;
+  try { gtag('event', name, { from_page: location.pathname }); } catch (e) {}
+}
+
 function ttsSpeakCurrent(session) {
   if (session !== tts.session) return;
   if (tts.idx >= tts.chunks.length) {           // finished
+    ttsTrack('listen_finish');
     tts.playing = false; tts.idx = 0; tts.chunks = []; tts.els = []; tts.words = []; ttsSaveSpot(true); ttsUpdateUI(); return;
   }
   const utter = new SpeechSynthesisUtterance(tts.chunks[tts.idx]);
@@ -931,6 +940,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tts.button = tts.button || btn; tts.idleLabel = tts.idleLabel || idle; tts.targetSelector = tts.targetSelector || target;
     btn.addEventListener('click', () => {
       choose();
+      if (!tts.playing) ttsTrack('listen_start');
       if (tts.playing) ttsPause(); else ttsStart();
     });
   });
