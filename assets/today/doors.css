@@ -19,4 +19,7 @@ a.td-big:hover,a.td-door:hover,a.td-big:focus-visible,a.td-door:focus-visible{bo
 .td-say{font-family:Georgia,"Times New Roman",serif;color:#243d37}
 .td-listen-wrap{margin:1.25rem 0 1.5rem}
 .td-doors{margin:2.2rem 0}
-@media print{.td-doors,.td-listen-wrap{display:none!important}}
+.verse-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
+a.verse-link{display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1rem;border-radius:8px;background:#243d37;color:#fffefa;font-weight:700;font-size:1rem;line-height:1.25;text-decoration:none}
+a.verse-link:hover,a.verse-link:focus-visible{background:#335a50;color:#fffefa}
+@media print{.td-doors,.td-listen-wrap,.verse-links{display:none!important}}
