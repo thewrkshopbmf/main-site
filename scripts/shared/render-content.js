@@ -1,5 +1,6 @@
 import { normalizeFlowBlock, flowPlainText, renderFlowHtml } from '../../netlify/shared/flow-block.js';
 import { nextStepsHtml } from './next-steps.js';
+import { verseLinksHtml } from './verse-links.js';
 // scripts/shared/render-content.js
 
 export function todayCentralISO() {
@@ -542,7 +543,7 @@ export function buildDailyVerseTextHTML(entry) {
       const ref = cleanString(s.ref);
       const text = cleanString(s.text);
       if (ref && text) return `<strong>${escapeHtml(ref)}</strong><br>${escapeHtml(text)}`;
-      if (ref) return `<strong>${escapeHtml(ref)}</strong>`;
+      if (ref) return `<strong>${escapeHtml(ref)}</strong>${verseLinksHtml(ref)}`;
       return escapeHtml(text);
     })
     .filter(Boolean)
