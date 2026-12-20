@@ -1,10 +1,13 @@
 // POST /search/miss  { q, kind, note?, email?, first_name?, from?, company (honeypot) }
 // The site search (/search/) calls this when a search finds nothing (or only loosely related
 // pages), or when a visitor taps "Tell Steven what you're looking for". Emails Steven so he can
-// pull something from the vault or build it. Nothing is stored.
+// pull something from the vault or build it. The words and the day are also saved (nothing about who
+// searched; see shared/search-log.js) for his weekly report.
 import { json, isEmail, FROM, sendEmail } from '../shared/daily-list.js';
 import { emailLayout, escapeHtml, EMAIL_COLORS as C } from '../shared/daily-email.js';
 import { humanCheck } from '../shared/human-check.js';
+import { logMiss } from '../shared/search-log.js';
+import { siteOf } from '../shared/prayer-wall.js';
 
 const NOTIFY_TO = process.env.SEARCH_NOTIFY_EMAIL || process.env.CONTACT_NOTIFY_EMAIL || 'steven@thewrkshop.com';
 const KINDS = {
@@ -32,6 +35,9 @@ export default async (req) => {
   if (!q && !note) return json({ ok: false, error: 'Please type what you’re looking for.' }, 400);
   if (email && !isEmail(email)) return json({ ok: false, error: 'Please check your email address, or leave it blank.' }, 400);
 
+  const site = siteOf(req);
+  await logMiss({ site, q, kind });
+
   const when = new Date().toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'medium', timeStyle: 'short' });
   const rows = [
     ['They searched for', q ? `“${q}”` : '(no search words)'],
@@ -52,8 +58,9 @@ ${q ? `<p style="margin:0 0 14px;line-height:1.6;"><a href="https://thewrkshop.c
 
   try {
     await sendEmail('/emails', {
-      from: FROM, to: [NOTIFY_TO], ...(email ? { reply_to: email } : {}),
-      subject: `Site search, ${k.subject}: “${q || note.slice(0, 40)}”`,
+      // On staging, a test can send Steven's copy to Resend's throw-away inbox
+      from: FROM, to: [site === 'staging' && body.test_notify ? 'delivered@resend.dev' : NOTIFY_TO], ...(email ? { reply_to: email } : {}),
+      subject: `${site === 'staging' ? '[Staging] ' : ''}Site search, ${k.subject}: “${q || note.slice(0, 40)}”`,
       html: emailLayout({ title: 'Someone is looking for something', preheader: q ? `They searched for “${q}”.` : 'A note from the site search.', bodyHtml }),
       text
     });
