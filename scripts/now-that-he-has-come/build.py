@@ -28,7 +28,7 @@ SRC = os.path.join(ROOT, 'content', 'now-that-he-has-come')
 C = json.load(open(os.path.join(SRC, 'collection.json'), encoding='utf-8'))
 DAYS, NAME, BASE = C['days'], C['title'], '/now-that-he-has-come/'
 SIGN = '— TheWrkShop'
-V = '1'
+V = '2'
 
 JOURNAL = (BASE + 'journal/', 'After the Encounter: the six-day journal', 'Four short prompts a day. Write on your phone or print it.')
 # One clear invitation per day: (address, name, line)
@@ -117,18 +117,20 @@ def day_page(r):
           "isAccessibleForFree": True, "author": PUB, "publisher": PUB,
           "isPartOf": {"@type": "CreativeWorkSeries", "name": NAME, "url": SITE + BASE}, "about": r['ref']}
     href, rname, rline = RESOURCE[n]
-    return shell(title, desc, url(n), ld) + f'''<body class="pt-page wg-page wg-day nt-page" data-release="{r["date"]}">
+    page = shell(title, desc, url(n), ld).replace('  <link rel="icon"', '  <link rel="stylesheet" href="/assets/today/doors.css"/>\n  <link rel="icon"', 1)
+    return page + f'''<body class="pt-page wg-page wg-day nt-page" data-release="{r["date"]}">
   <div id="site-header"></div>
   <main>
-    <article>
+    <article class="nt-day">
       <header class="wg-dayhead">
         <div class="pt-narrow">
-          <nav class="pt-crumbs" aria-label="Breadcrumb"><a href="/resources.html">Resources</a> / <a href="{BASE}">{NAME}</a> / Day {n}</nav>
-          <div class="wg-topline"><span class="pt-eyebrow">December {dd(n)} · {r["theme"]}</span><span class="wg-count" aria-label="Day {n} of 6">{n}<span>/6</span></span></div>
+          <nav class="pt-crumbs tts-skip" aria-label="Breadcrumb"><a href="/resources.html">Resources</a> / <a href="{BASE}">{NAME}</a> / Day {n}</nav>
+          <div class="wg-topline tts-skip"><span class="pt-eyebrow">December {dd(n)} · {r["theme"]}</span><span class="wg-count" aria-label="Day {n} of 6">{n}<span>/6</span></span></div>
           <h1 class="wg-title">{esc(r["title"])}</h1>
           <p class="wg-tagline">{esc(r["tagline"])}</p>
+          <div class="daily-listen td-listen-wrap"><button type="button" class="td-listen" id="listenReadingBtn" data-idle="▶ Listen to this reading" aria-pressed="false">▶ Listen to this reading</button></div>
           <p class="wg-scripture"><span>Today’s Scripture</span> <a href="{ba.bible_link(r["ref"])}" target="_blank" rel="noopener">{esc(r["ref"])} (NIV)</a></p>
-          <p class="wg-hint">Read the passage first. Then come back for the reading.</p>
+          <p class="wg-hint tts-skip">Read the passage first. Then come back for the reading.</p>
         </div>
       </header>
 
@@ -159,6 +161,7 @@ def day_page(r):
         </aside>
         <p class="nt-sign">{SIGN}</p>
 
+        <div class="tts-skip">
         <a class="wg-deeper" href="{href}">
           <span class="wg-label">Continue your formation</span>
           <strong>{esc(rname)}</strong>
@@ -167,6 +170,7 @@ def day_page(r):
         {ba.TOOLS}
 
         {pager(n)}
+        </div>
       </div>
     </article>
   </main>

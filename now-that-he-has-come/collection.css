@@ -1,5 +1,7 @@
 /* Now That He Has Come. Everything else comes from /advent/advent.css so the look carries over. */
 .nt-sign { text-align: center; font-family: var(--serif); font-size: 1.15rem; color: var(--ink); margin: 0 0 2rem; }
+.nt-page .tts-controls[hidden] { display: none; }
+.nt-page .tts-controls { margin-top: .75rem; }
 .wg-welcome .nt-sign { text-align: left; margin-top: 1.5rem; }
 .nt-journal { margin-top: 1.25rem; }
 .nt-page .wg-card p + p, .nt-page .wg-card ul + p { margin-top: .75rem; }

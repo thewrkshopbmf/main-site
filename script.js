@@ -731,7 +731,7 @@ function ttsHasSavedSpot() {
 
 // Read only the devotional text (skip buttons, badges, the control bar, nav links).
 function ttsTextFrom(el) {
-  const skip = el.querySelectorAll('.tts-controls, .td-doors, .verse-links, .daily-listen, .daily-meta, .daily-series, .daily-audio, .share-row, .daily-series-note, button, .badge, .nav-archive, .df-actions, time');
+  const skip = el.querySelectorAll('.tts-controls, .tts-skip, .td-doors, .verse-links, .daily-listen, .daily-meta, .daily-series, .daily-audio, .share-row, .daily-series-note, button, .badge, .nav-archive, .df-actions, time');
   const prev = [];
   skip.forEach(n => { prev.push(n.style.display); n.style.display = 'none'; });
   const raw = el.innerText || '';
@@ -908,6 +908,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const setups = [
     { id: 'listenDailyBtn', target: '.daily-article, .daily-feature', idle: '▶ Read aloud' },
     { id: 'listenTodayBtn', target: '.td-daily', idle: '▶ Listen to today’s Daily' },
+    { id: 'listenReadingBtn', target: '.nt-day', idle: '▶ Listen to this reading' },
     { id: 'listenHomeBtn',  target: '.daily-feature', idle: '🔊 Listen to Today’s Devotional' },
     { id: 'listenPostBtn',  target: '.blog-post', idle: '▶ Listen to this post', follow: true }
   ];
