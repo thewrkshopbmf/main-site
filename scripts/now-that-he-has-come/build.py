@@ -44,10 +44,10 @@ RESOURCE = {
 SEO = {
     1: ('encounter with God', 'After an Encounter With God: Returning to Ordinary Life',
         'What happens after an encounter with God, when the job, the house and the struggles are the same? The shepherds in Luke 2:20 went back changed.',
-        ['spiritual-growth', 'integrity'], ['moments']),
+        ['spiritual-growth', 'integrity'], ['gifts']),
     2: ('breaking old patterns', 'Breaking Old Patterns: Going Home a Different Way',
         'Breaking old patterns takes more than seeing them. The wise men in Matthew 2:12 went home a different way. Which familiar road do you keep taking?',
-        ['spiritual-growth', 'thought-life'], ['kingdom']),
+        ['spiritual-growth', 'thought-life'], ['afterAmen']),
     3: ('making room for God', 'Making Room for God When Christmas Is Over (John 14:23)',
         'Making room for God is more than a few extra minutes in your schedule. John 14:23 on treating God like a visitor, and living with Him instead.',
         ['spiritual-growth', 'prayer'], ['everyRoom']),
@@ -60,6 +60,11 @@ SEO = {
     6: ('planning for the new year', 'New Year’s Eve Devotional: Who Owns the Year Ahead?',
         'A New Year’s Eve devotional on James 4:13–17. Planning for the new year isn’t the problem. Acting as if we own it is. Hold your plans open.',
         ['trusting-god', 'purpose'], ['kingdom']),
+}
+
+# A day's own picture (1200x630) for the morning text's link card, and what it shows.
+CARD = {
+    1: ('/assets/today/day-2026-12-26-card.jpg', 'Three shepherds returning to their flock at sunrise, one with an arm raised in praise'),
 }
 
 
@@ -334,6 +339,8 @@ def daily(r):
                 {"type": "link", "text": rname, "href": href},
                 {"type": "paragraph", "text": f'Day {n} of 6 in {NAME}. Every reading is at thewrkshop.com{BASE}'}]),
         ]}
+    if n in CARD:
+        entry['today_card'], entry['today_card_alt'] = CARD[n]
     name = f'{r["date"]}_{ref_slug(r["ref"])}_{file_slug(r["title"])}.json'
     with open(os.path.join(ROOT, 'content', 'daily', name), 'w', encoding='utf-8') as fh:
         json.dump(entry, fh, ensure_ascii=False, indent=2)
