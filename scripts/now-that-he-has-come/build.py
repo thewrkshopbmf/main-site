@@ -28,7 +28,7 @@ SRC = os.path.join(ROOT, 'content', 'now-that-he-has-come')
 C = json.load(open(os.path.join(SRC, 'collection.json'), encoding='utf-8'))
 DAYS, NAME, BASE = C['days'], C['title'], '/now-that-he-has-come/'
 SIGN = '— TheWrkShop'
-V = '1'
+V = '2'
 
 JOURNAL = (BASE + 'journal/', 'After the Encounter: the six-day journal', 'Four short prompts a day. Write on your phone or print it.')
 # One clear invitation per day: (address, name, line)
@@ -44,10 +44,10 @@ RESOURCE = {
 SEO = {
     1: ('encounter with God', 'After an Encounter With God: Returning to Ordinary Life',
         'What happens after an encounter with God, when the job, the house and the struggles are the same? The shepherds in Luke 2:20 went back changed.',
-        ['spiritual-growth', 'integrity'], ['moments']),
+        ['spiritual-growth', 'integrity'], ['gifts']),
     2: ('breaking old patterns', 'Breaking Old Patterns: Going Home a Different Way',
         'Breaking old patterns takes more than seeing them. The wise men in Matthew 2:12 went home a different way. Which familiar road do you keep taking?',
-        ['spiritual-growth', 'thought-life'], ['kingdom']),
+        ['spiritual-growth', 'thought-life'], ['afterAmen']),
     3: ('making room for God', 'Making Room for God When Christmas Is Over (John 14:23)',
         'Making room for God is more than a few extra minutes in your schedule. John 14:23 on treating God like a visitor, and living with Him instead.',
         ['spiritual-growth', 'prayer'], ['everyRoom']),
@@ -60,6 +60,11 @@ SEO = {
     6: ('planning for the new year', 'New Year’s Eve Devotional: Who Owns the Year Ahead?',
         'A New Year’s Eve devotional on James 4:13–17. Planning for the new year isn’t the problem. Acting as if we own it is. Hold your plans open.',
         ['trusting-god', 'purpose'], ['kingdom']),
+}
+
+# A day's own picture (1200x630) for the morning text's link card, and what it shows.
+CARD = {
+    1: ('/assets/today/day-2026-12-26-card.jpg', 'Three shepherds returning to their flock at sunrise, one with an arm raised in praise'),
 }
 
 
@@ -117,18 +122,20 @@ def day_page(r):
           "isAccessibleForFree": True, "author": PUB, "publisher": PUB,
           "isPartOf": {"@type": "CreativeWorkSeries", "name": NAME, "url": SITE + BASE}, "about": r['ref']}
     href, rname, rline = RESOURCE[n]
-    return shell(title, desc, url(n), ld) + f'''<body class="pt-page wg-page wg-day nt-page" data-release="{r["date"]}">
+    page = shell(title, desc, url(n), ld).replace('  <link rel="icon"', '  <link rel="stylesheet" href="/assets/today/doors.css"/>\n  <link rel="icon"', 1)
+    return page + f'''<body class="pt-page wg-page wg-day nt-page" data-release="{r["date"]}">
   <div id="site-header"></div>
   <main>
-    <article>
+    <article class="nt-day">
       <header class="wg-dayhead">
         <div class="pt-narrow">
-          <nav class="pt-crumbs" aria-label="Breadcrumb"><a href="/resources.html">Resources</a> / <a href="{BASE}">{NAME}</a> / Day {n}</nav>
-          <div class="wg-topline"><span class="pt-eyebrow">December {dd(n)} · {r["theme"]}</span><span class="wg-count" aria-label="Day {n} of 6">{n}<span>/6</span></span></div>
+          <nav class="pt-crumbs tts-skip" aria-label="Breadcrumb"><a href="/resources.html">Resources</a> / <a href="{BASE}">{NAME}</a> / Day {n}</nav>
+          <div class="wg-topline tts-skip"><span class="pt-eyebrow">December {dd(n)} · {r["theme"]}</span><span class="wg-count" aria-label="Day {n} of 6">{n}<span>/6</span></span></div>
           <h1 class="wg-title">{esc(r["title"])}</h1>
           <p class="wg-tagline">{esc(r["tagline"])}</p>
+          <div class="daily-listen td-listen-wrap"><button type="button" class="td-listen" id="listenReadingBtn" data-idle="▶ Listen to this reading" aria-pressed="false">▶ Listen to this reading</button></div>
           <p class="wg-scripture"><span>Today’s Scripture</span> <a href="{ba.bible_link(r["ref"])}" target="_blank" rel="noopener">{esc(r["ref"])} (NIV)</a></p>
-          <p class="wg-hint">Read the passage first. Then come back for the reading.</p>
+          <p class="wg-hint tts-skip">Read the passage first. Then come back for the reading.</p>
         </div>
       </header>
 
@@ -159,6 +166,7 @@ def day_page(r):
         </aside>
         <p class="nt-sign">{SIGN}</p>
 
+        <div class="tts-skip">
         <a class="wg-deeper" href="{href}">
           <span class="wg-label">Continue your formation</span>
           <strong>{esc(rname)}</strong>
@@ -167,6 +175,7 @@ def day_page(r):
         {ba.TOOLS}
 
         {pager(n)}
+        </div>
       </div>
     </article>
   </main>
@@ -330,6 +339,8 @@ def daily(r):
                 {"type": "link", "text": rname, "href": href},
                 {"type": "paragraph", "text": f'Day {n} of 6 in {NAME}. Every reading is at thewrkshop.com{BASE}'}]),
         ]}
+    if n in CARD:
+        entry['today_card'], entry['today_card_alt'] = CARD[n]
     name = f'{r["date"]}_{ref_slug(r["ref"])}_{file_slug(r["title"])}.json'
     with open(os.path.join(ROOT, 'content', 'daily', name), 'w', encoding='utf-8') as fh:
         json.dump(entry, fh, ensure_ascii=False, indent=2)
