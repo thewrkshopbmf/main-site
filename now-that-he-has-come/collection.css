@@ -1,0 +1,37 @@
+/* Now That He Has Come. Everything else comes from /advent/advent.css so the look carries over. */
+.nt-sign { text-align: center; font-family: var(--serif); font-size: 1.15rem; color: var(--ink); margin: 0 0 2rem; }
+.wg-welcome .nt-sign { text-align: left; margin-top: 1.5rem; }
+.nt-journal { margin-top: 1.25rem; }
+.nt-page .wg-card p + p, .nt-page .wg-card ul + p { margin-top: .75rem; }
+.nt-page .wg-card ul { margin: .75rem 0 0; padding-left: 1.3rem; line-height: 1.7; font-size: 1.06rem; }
+
+.nj-logo { display: none; }
+.nj-intro { margin: 0 0 1.4rem; line-height: 1.7; }
+.nj-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.1rem; }
+.nj-save { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; }
+.nj-save input { width: 1.2rem; height: 1.2rem; }
+.nj-status { min-height: 1.4em; margin: .4rem 0 0; font-weight: 700; }
+.nj-day { border-top: 1px solid #e4d6b8; padding: 2rem 0; }
+.nj-day:first-child { border-top: 0; padding-top: 0; }
+.nj-day h2 { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; line-height: 1.2; margin: .3rem 0 1.25rem; color: var(--ink); }
+.nj-field { margin: 0 0 1.25rem; }
+.nj-field label { display: block; font-family: var(--serif); font-size: 1.12rem; line-height: 1.5; margin-bottom: .5rem; }
+.nj-field .wg-label { display: block; margin: 0 0 .2rem; }
+.nj-when { color: var(--steel); letter-spacing: .02em; text-transform: none; font-weight: 400; margin-left: .4rem; }
+.nj-field textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; line-height: 1.6; padding: .7rem; border: 1px solid #8a958f; border-radius: 8px; background: var(--white); resize: vertical; }
+.nj-foot { display: none; }
+
+@media print {
+  .nt-page .wg-body::after { content: "Now That He Has Come · TheWrkShop.com · © 2026 TheWrkShop. All rights reserved."; }
+  .wg-deeper { display: none; }
+  .nj-page .wg-body::after { content: none; }
+  .nj-page .wg-body { padding: 0; }
+  .nj-page .nj-actions, .nj-page .nj-save, .nj-page .nj-status { display: none !important; }
+  .nj-page .wg-dayhead { border: 0; text-align: center; padding-top: 2.4in; }
+  .nj-logo { display: block; width: 150px; height: auto; margin: 0 auto 2rem; }
+  .nj-intro { max-width: 4.6in; margin: 1.5rem auto 0; }
+  .nj-day { break-before: page; border: 0; padding: 0; }
+  .nj-field { break-inside: avoid; margin-bottom: .14in; }
+  .nj-field textarea { height: 1.3in; border: 1px solid #b9bfb8; resize: none; }
+  .nj-foot { display: block; text-align: center; font-size: 9pt; color: #555; margin: .1in 0 0; }
+}

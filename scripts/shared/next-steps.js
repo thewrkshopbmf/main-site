@@ -48,6 +48,11 @@ export const TOPICS = {
     text: 'Discover how God built you to serve and where you might fit.',
     words: ['gift', 'gifts', 'gifted', 'calling', 'purpose', 'serve', 'serving', 'in your hand', 'entrusted', 'talents', 'sent', 'poured out', 'built to']
   },
+  everyRoom: {
+    href: '/tools/every-room/', icon: '🚪', title: 'The Every Room Check',
+    text: 'Are you the same man in every room? Three minutes, nine rooms, completely private.',
+    words: [] // only when a post asks for it with "next_steps"
+  },
   groups: {
     href: '/get-known.html', icon: '🤝', title: 'Don’t do this alone',
     text: 'Join an online group of men who will tell you the truth. Start with a short form and a 20-minute call.',

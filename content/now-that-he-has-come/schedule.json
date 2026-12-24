@@ -1,0 +1,47 @@
+{
+  "title": "Now That He Has Come",
+  "home": "/now-that-he-has-come/",
+  "pages": [
+    {
+      "path": "/now-that-he-has-come/",
+      "release": "2026-12-26",
+      "title": "Now That He Has Come",
+      "until": "/advent/"
+    },
+    {
+      "path": "/now-that-he-has-come/journal/",
+      "release": "2026-12-26",
+      "title": "After the Encounter journal"
+    },
+    {
+      "path": "/now-that-he-has-come/day-1/",
+      "release": "2026-12-26",
+      "title": "What Happens After the Encounter?"
+    },
+    {
+      "path": "/now-that-he-has-come/day-2/",
+      "release": "2026-12-27",
+      "title": "Going Home a Different Way"
+    },
+    {
+      "path": "/now-that-he-has-come/day-3/",
+      "release": "2026-12-28",
+      "title": "Making Room After Bethlehem"
+    },
+    {
+      "path": "/now-that-he-has-come/day-4/",
+      "release": "2026-12-29",
+      "title": "The Distance Between Celebration and Surrender"
+    },
+    {
+      "path": "/now-that-he-has-come/day-5/",
+      "release": "2026-12-30",
+      "title": "What Are You Taking With You?"
+    },
+    {
+      "path": "/now-that-he-has-come/day-6/",
+      "release": "2026-12-31",
+      "title": "Before I Ask God for Another Year"
+    }
+  ]
+}
