@@ -11,6 +11,7 @@ Run after editing the source (not part of the Netlify build):
 Writes now-that-he-has-come/ (landing, day-1..6, journal), content/daily/2026-12-26..31 and
 content/now-that-he-has-come/schedule.json (read by scripts/build-advent-release.js).
 """
+import glob
 import importlib.util
 import json
 import os
@@ -35,9 +36,9 @@ RESOURCE = {
     1: JOURNAL,
     2: ('/tools/pattern-finder/', 'The Pattern Finder', 'Name the familiar road. A private 3–5 minute reflection on what drives your reactions.'),
     3: ('/tools/every-room/', 'The Every Room Check', 'You read about the rooms we keep closed. Take three private minutes to walk through yours.'),
-    4: JOURNAL,
+    4: ('/tools/every-room/', 'The Every Room Check: ask the people who see you', 'Finish the check, then send it to your spouse, kids or friends. Their answers come back to you.'),
     5: JOURNAL,
-    6: ('/prayer/surrender/', 'The Surrender Tool', 'Sort what is yours to do from what is God’s to determine, and leave with one step and a prayer.'),
+    6: ('/tools/steward-or-owner/', 'Steward or Owner?', 'See where you have been living like an owner, and practice the shift back. Private, with a 7-day practice.'),
 }
 # search_phrase, seo_title, seo_description, topics, next_steps (the big picture door)
 SEO = {
@@ -50,15 +51,15 @@ SEO = {
     3: ('making room for God', 'Making Room for God When Christmas Is Over (John 14:23)',
         'Making room for God is more than a few extra minutes in your schedule. John 14:23 on treating God like a visitor, and living with Him instead.',
         ['spiritual-growth', 'prayer'], ['everyRoom']),
-    4: ('Jesus is Lord', 'Jesus Is Lord: Do I Say It or Live It? (Luke 6:46)',
-        'We say Jesus is Lord. What happens when His words conflict with what we want? Luke 6:46 on the distance between celebration and surrender.',
-        ['integrity', 'pride-humility'], ['heart']),
-    5: ('search me and know my heart', 'Search Me and Know My Heart: A Year-End Prayer',
-        'Before you set goals, pray “search me and know my heart.” Psalm 139 on what you are carrying into another year, and what needs care or healing.',
-        ['trials', 'spiritual-growth'], ['prayer']),
-    6: ('not my will', 'New Year’s Eve Devotional: Not My Will, but Yours',
-        'A New Year’s Eve devotional on Luke 22:42. Before asking God for another year, place your plans before Him and pray, “Not my will, but Yours.”',
-        ['trusting-god', 'prayer'], ['afterAmen']),
+    4: ('spiritual growth', 'Signs of Spiritual Growth: Who Sees the Difference?',
+        'We usually measure spiritual growth from the inside. Matthew 5:14–16 asks a harder question: what are the people around you experiencing?',
+        ['spiritual-growth', 'integrity'], ['heart']),
+    5: ('remember what God has done', 'Remember What God Has Done Before the New Year',
+        'Why is it so hard to remember what God has done? Deuteronomy 8 warns that success can make us forget. A year-end reading on remembering well.',
+        ['gratitude', 'pride-humility'], ['prayer']),
+    6: ('planning for the new year', 'New Year’s Eve Devotional: Who Owns the Year Ahead?',
+        'A New Year’s Eve devotional on James 4:13–17. Planning for the new year isn’t the problem. Acting as if we own it is. Hold your plans open.',
+        ['trusting-god', 'purpose'], ['kingdom']),
 }
 
 
@@ -243,14 +244,14 @@ def landing():
 ''' + FOOT
 
 
-# Receive, Examine, Respond use the manuscript's own journal questions; Return is the same each day.
+# Receive, Examine, Respond use the manuscript's own journal questions for Days 1-3; Return is the same each day.
 JQ = {
     1: ('What has God revealed to me recently?', 'Why has it mattered to me?', 'Where should it change how I live?'),
     2: ('What patterns do I keep returning to?', 'What makes them difficult to leave?', 'What is one faithful alternative?'),
     3: ('Where do I compartmentalize God?', 'What makes me resistant to His involvement?', 'How can I practice abiding there?'),
-    4: ('What instruction from Jesus have I resisted?', 'What am I trying to protect?', 'What would obedience look like?'),
-    5: ('What am I still carrying?', 'What has it been doing within me?', 'What needs confession, care or trust?'),
-    6: ('What do I desire for the coming year?', 'Which desire am I least willing to surrender?', 'How can I place it before God?'),
+    4: ('What did someone who sees me up close tell me?', 'What was hard to hear, and what encouraged me?', 'What is one thing I want them to experience differently?'),
+    5: ('What has God done this year that I must remember?', 'Where have I told the story as though I did it alone?', 'Who needs to hear one of these stories?'),
+    6: ('What have I been calling mine?', 'Which plan would be hardest to leave open?', 'What would make this a faithful year?'),
 }
 RETURN = 'What did I discover when I tried to live what I received?'
 
@@ -333,6 +334,11 @@ def daily(r):
     with open(os.path.join(ROOT, 'content', 'daily', name), 'w', encoding='utf-8') as fh:
         json.dump(entry, fh, ensure_ascii=False, indent=2)
         fh.write('\n')
+
+
+for old in glob.glob(os.path.join(ROOT, 'content', 'daily', '2026-12-*.json')):
+    if json.load(open(old, encoding='utf-8')).get('series') == NAME:
+        os.remove(old)
 
 
 def write(rel, text):
