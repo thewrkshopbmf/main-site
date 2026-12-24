@@ -12,7 +12,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REDIRECTS = path.join(ROOT, '_redirects');
 
 const today = todayCentralISO();
-const { pages } = JSON.parse(await fs.readFile(path.join(ROOT, 'content', 'advent', 'schedule.json'), 'utf-8'));
+// Also covers "Now That He Has Come" (Dec 26-31), which opens the same way.
+const pages = [];
+for (const [dir, home] of [['advent', '/advent/'], ['now-that-he-has-come', '/now-that-he-has-come/']]) {
+  const s = JSON.parse(await fs.readFile(path.join(ROOT, 'content', dir, 'schedule.json'), 'utf-8'));
+  pages.push(...s.pages.map(p => ({ ...p, until: p.until || home })));
+}
 
 let lines = [];
 try { lines = (await fs.readFile(REDIRECTS, 'utf-8')).split('\n').filter(Boolean); } catch {}
@@ -20,11 +25,11 @@ const ours = new Set(pages.flatMap(p => [p.path, p.path + 'index.html', p.path.r
 lines = lines.filter(l => !ours.has(l.split(/\s+/)[0]));
 
 const locked = isStagingPreview() ? [] : pages.filter(p => p.release > today);
-const rules = locked.flatMap(p => [p.path, p.path + 'index.html', p.path.replace(/\/$/, '')].map(u => `${u}   /advent/   302!`));
+const rules = locked.flatMap(p => [p.path, p.path + 'index.html', p.path.replace(/\/$/, '')].map(u => `${u}   ${p.until}   302!`));
 
 // Rules go ahead of the catch-all "200" passthroughs so they apply.
 const isPassthrough = (l) => /\s200!?$/.test(l);
 const ordered = [...lines.filter(l => !isPassthrough(l)), ...rules, ...lines.filter(isPassthrough)];
 await fs.writeFile(REDIRECTS, ordered.join('\n') + '\n', 'utf-8');
 
-console.log(`Advent: ${pages.length - locked.length} of ${pages.length} readings open on ${today}${isStagingPreview() ? ' (staging preview: all open)' : ''}`);
+console.log(`Advent and Now That He Has Come: ${pages.length - locked.length} of ${pages.length} readings open on ${today}${isStagingPreview() ? ' (staging preview: all open)' : ''}`);

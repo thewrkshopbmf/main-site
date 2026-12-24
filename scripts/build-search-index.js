@@ -21,7 +21,7 @@ const strip = (s = '') => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' '
 const pick = (html, re) => { const m = html.match(re); return m ? strip(m[1]) : ''; };
 
 function kindOf(u) {
-  if (u.startsWith('/daily/') || u.startsWith('/advent/')) return 'Daily';
+  if (u.startsWith('/daily/') || u.startsWith('/advent/') || u.startsWith('/now-that-he-has-come/')) return 'Daily';
   if (u.startsWith('/blog/')) return 'Blog';
   if (u.startsWith('/leadership/')) return 'Leadership';
   if (u.startsWith('/questions/')) return 'Question';

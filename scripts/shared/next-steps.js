@@ -53,6 +53,11 @@ export const TOPICS = {
     text: 'Feel far from God? A private 10-minute walk through 1 Kings 19 with Elijah, ending in a letter written to you.',
     words: ['surviving', 'far from god', 'distant from god', 'distance from god', 'god feels far', 'god feels distant', 'feel far', 'feels far', 'dry season', 'dryness', 'weary', 'worn out', 'exhausted', 'exhaustion', 'burnout', 'burned out', 'running on empty', 'numb', 'broom tree', 'had enough', 'drifted from god', 'drifting from god', 'forsaken', 'downcast']
   },
+  everyRoom: {
+    href: '/tools/every-room/', icon: '🚪', title: 'The Every Room Check',
+    text: 'Are you the same man in every room? Three minutes, nine rooms, completely private.',
+    words: [] // only when a post asks for it with "next_steps"
+  },
   groups: {
     href: '/get-known.html', icon: '🤝', title: 'Don’t do this alone',
     text: 'Join an online group of men who will tell you the truth. Start with a short form and a 20-minute call.',
