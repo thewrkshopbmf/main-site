@@ -65,6 +65,11 @@ SEO = {
 # A day's own picture (1200x630) for the morning text's link card, and what it shows.
 CARD = {
     1: ('/assets/today/day-2026-12-26-card.jpg', 'Three shepherds returning to their flock at sunrise, one with an arm raised in praise'),
+    2: ('/assets/today/day-2026-12-27-card.jpg', 'Three travelers and their camels taking a different road at sunrise, a walled city behind them'),
+    3: ('/assets/today/day-2026-12-28-card.jpg', 'A table with bread, a burning lamp and two cups beside a door standing open to the sunrise'),
+    4: ('/assets/today/day-2026-12-29-card.jpg', 'One person carrying a lantern on a dark road, its light falling on four people around him'),
+    5: ('/assets/today/day-2026-12-30-card.jpg', 'Twelve stones stacked on the bank of a river at sunrise'),
+    6: ('/assets/today/day-2026-12-31-card.jpg', 'A lamp burning on a stone wall beside a road that climbs toward first light'),
 }
 
 
