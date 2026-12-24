@@ -20,7 +20,7 @@
     "integrity"
   ],
   "next_steps": [
-    "moments"
+    "gifts"
   ],
   "og_image": "/assets/og/now-that-he-has-come.png",
   "og_image_alt": "Now That He Has Come, Day 1: What Happens After the Encounter? TheWrkShop.",
@@ -198,5 +198,7 @@
         }
       ]
     }
-  ]
+  ],
+  "today_card": "/assets/today/day-2026-12-26-card.jpg",
+  "today_card_alt": "Three shepherds returning to their flock at sunrise, one with an arm raised in praise"
 }
