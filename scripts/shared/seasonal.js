@@ -22,7 +22,7 @@ const addDays = (iso, n) => {
 // then stays up. Leave '' to keep it off the live site. The staging preview always shows it.
 export const GIVE_LAUNCH = '';
 
-// Coaching & consulting page, homepage section and More-menu link: hidden on the live site until
+// Coaching & consulting page, homepage section, store card and More-menu link: hidden on the live site until
 // COACHING_LAUNCH (YYYY-MM-DD, Central), then stays up. Leave '' to keep it off the live site.
 // The staging preview always shows it. S says when.
 export const COACHING_LAUNCH = '';

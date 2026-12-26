@@ -29,6 +29,9 @@
     .pill { align-self:flex-start; display:inline-flex; align-items:center; gap:.35rem; font-size:.75rem; font-weight:700; background:#243d37; color:#f3f3ed; padding:.2rem .6rem; border-radius:999px; }
     .list { padding-left:1.1rem; margin:.2rem 0 0; }
     .list li { margin:.2rem 0; color:#2b2b2b; }
+    /* Coaching card: hidden until COACHING_LAUNCH (scripts/shared/seasonal.js) */
+    .card[hidden] { display:none; }
+    .coaching-card { border-top:4px solid #243d37; background:#f0e8da; }
     .shop-notify { max-width: 720px; margin: 2rem auto 0; text-align: center; }
     .shop-notify-form { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: .75rem; }
     .shop-notify-form input { flex: 1 1 240px; max-width: 360px; padding: .65rem .8rem; border-radius: 8px; border: 1px solid rgba(0,0,0,.18); font: inherit; background:#fff; }
@@ -89,6 +92,20 @@
         <div class="cta-row">
           <a class="btn primary" href="/downloads/thewrkshop-starter-pack.pdf" download>Download the Starter Pack</a>
           <a class="btn ghost" href="/sub-pages/resources/starter-kit.html">See the Starter Kit</a>
+        </div>
+      </article>
+
+      <article class="card coaching-card coaching-launch" hidden>
+        <div class="k">Work with us</div>
+        <h3>Coaching &amp; Consulting</h3>
+        <p>For the problem you keep fixing that keeps coming back. The first conversation is free.</p>
+        <ul class="list">
+          <li>One-on-one coaching for leaders</li>
+          <li>Consulting for businesses, churches and ministries</li>
+          <li>A plan and price in writing before you commit</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn primary" href="/coaching.html" data-next-step="store_coaching">Request a conversation</a>
         </div>
       </article>
     </section>
