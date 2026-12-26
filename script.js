@@ -327,6 +327,7 @@ document.addEventListener("DOMContentLoaded", function () {
       rebindNavToggle();
       enhanceSiteNavigation();
       showGiveIfLive();
+      showCoachingIfLive();
     });
   }
 });
@@ -340,6 +341,18 @@ async function showGiveIfLive() {
     if (!res.ok) return;
     const { live } = await res.json();
     if (live) document.querySelectorAll('.nav-give').forEach(el => { el.hidden = false; });
+  } catch {}
+}
+
+// --------- Coaching & consulting ----------
+// Same idea: /data/coaching.json is live only on staging, or on the live site from COACHING_LAUNCH
+// (scripts/shared/seasonal.js). Shows the homepage section and the More-menu link together.
+async function showCoachingIfLive() {
+  try {
+    const res = await fetch('/data/coaching.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const { live } = await res.json();
+    if (live) document.querySelectorAll('.coaching-launch').forEach(el => { el.hidden = false; });
   } catch {}
 }
 

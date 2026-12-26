@@ -90,3 +90,8 @@
   .hh-below { margin-top: 18px; }
   .home-hero.hh .hp-hero-lead { font-size: 16px; margin-bottom: 14px; }
 }
+
+/* Coaching & consulting line (hidden until COACHING_LAUNCH) */
+.hp-section[hidden] { display: none; }
+.hp-coaching { background: #f0e8da; }
+.hp-coaching > div { flex: 1 1 320px; }

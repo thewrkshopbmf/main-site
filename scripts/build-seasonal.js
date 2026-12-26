@@ -30,6 +30,10 @@ const give = SEASONAL_PAGES.find(p => p.file === 'give.html');
 await fs.mkdir(path.join(ROOT, 'data'), { recursive: true });
 await fs.writeFile(path.join(ROOT, 'data', 'giving.json'), JSON.stringify({ live: isLive(give) }) + '\n', 'utf-8');
 
+// The coaching section on the homepage and the More-menu link read this one.
+const coaching = SEASONAL_PAGES.find(p => p.file === 'coaching.html');
+await fs.writeFile(path.join(ROOT, 'data', 'coaching.json'), JSON.stringify({ live: isLive(coaching) }) + '\n', 'utf-8');
+
 for (const p of SEASONAL_PAGES) {
   console.log(`${p.file}: ${isLive(p) ? 'in season (live)' : 'out of season (redirects home)'} on ${today}`);
 }

@@ -22,10 +22,16 @@ const addDays = (iso, n) => {
 // then stays up. Leave '' to keep it off the live site. The staging preview always shows it.
 export const GIVE_LAUNCH = '';
 
+// Coaching & consulting page, homepage section and More-menu link: hidden on the live site until
+// COACHING_LAUNCH (YYYY-MM-DD, Central), then stays up. Leave '' to keep it off the live site.
+// The staging preview always shows it. S says when.
+export const COACHING_LAUNCH = '';
+
 // Easter page: Palm Sunday through two weeks after Easter.
 export const SEASONAL_PAGES = [
   { file: 'Easter.html', path: '/Easter.html', window: (year) => { const e = easterDate(year); return [addDays(e, -7), addDays(e, 14)]; } },
-  { file: 'give.html', path: '/give.html', previewOnStaging: true, window: () => [GIVE_LAUNCH || '9999-12-31', '9999-12-31'] }
+  { file: 'give.html', path: '/give.html', previewOnStaging: true, window: () => [GIVE_LAUNCH || '9999-12-31', '9999-12-31'] },
+  { file: 'coaching.html', path: '/coaching.html', previewOnStaging: true, window: () => [COACHING_LAUNCH || '9999-12-31', '9999-12-31'] }
 ];
 
 export const isStagingPreview = () => process.env.CONTEXT === 'branch-deploy' && process.env.BRANCH === 'staging';

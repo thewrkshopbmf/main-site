@@ -1,6 +1,7 @@
 // POST /contact/send — the "Contact Us" form on the homepage.
 // Saves the message, emails it to TheWrkShop (reply goes straight to the sender),
 // and sends the sender a short "we got it" note.
+// /coaching.html posts here too, with kind: 'coaching' (different subject lines and note).
 import { db, json, sendEmail, FROM } from '../shared/daily-list.js';
 import { emailLayout, escapeHtml, EMAIL_COLORS as C } from '../shared/daily-email.js';
 import { humanCheck } from '../shared/human-check.js';
@@ -39,6 +40,7 @@ export default async (req) => {
   const name = str(body.name, 100);
   const email = str(body.email, 254).toLowerCase();
   const message = str(body.message, 5000);
+  const coaching = body.kind === 'coaching';
   if (!name) return reply(false, 'Please tell us your name.');
   if (!isEmail(email)) return reply(false, 'Please enter a valid email address.');
   if (message.length < 2) return reply(false, 'Please write a message.');
@@ -58,7 +60,7 @@ export default async (req) => {
   }
 
   const notifyHtml = emailLayout({
-    title: 'New message from the website',
+    title: coaching ? 'New coaching or consulting request' : 'New message from the website',
     preheader: `${name}: ${message.slice(0, 80)}`,
     bodyHtml: `<p style="margin:0 0 6px;"><strong>${escapeHtml(name)}</strong> &lt;${escapeHtml(email)}&gt;</p>
 <p style="margin:0 0 16px;color:${C.muted};font-size:14px;">Reply to this email to answer them directly.</p>
@@ -68,16 +70,16 @@ export default async (req) => {
   const thanksHtml = emailLayout({
     title: 'We got your message',
     preheader: 'Thanks for reaching out to TheWrkShop.',
-    bodyHtml: `<p style="margin:0 0 14px;line-height:1.6;">${escapeHtml(name)}, thanks for reaching out to TheWrkShop. We’ve received your message and will get back to you soon.</p>
-<p style="margin:0 0 14px;line-height:1.6;">In the meantime, stay bold, stay faithful, and keep building with purpose.</p>`,
+    bodyHtml: `<p style="margin:0 0 14px;line-height:1.6;">${escapeHtml(name)}, thanks for reaching out to TheWrkShop. ${coaching ? 'We’ve received your coaching and consulting request. Steven will read it and reply by email to set up a first conversation.' : 'We’ve received your message and will get back to you soon.'}</p>
+<p style="margin:0 0 14px;line-height:1.6;">${coaching ? 'Until then, one question to sit with: what keeps coming back, no matter how many times you fix it?' : 'In the meantime, stay bold, stay faithful, and keep building with purpose.'}</p>`,
     footerHtml: '— TheWrkShop Team'
   });
 
   const results = await Promise.allSettled([
-    sendEmail('/emails', { from: FROM, to: [NOTIFY_TO], reply_to: email, subject: `Website message from ${name}`, html: notifyHtml,
+    sendEmail('/emails', { from: FROM, to: [NOTIFY_TO], reply_to: email, subject: coaching ? `Coaching/consulting request from ${name}` : `Website message from ${name}`, html: notifyHtml,
       text: `${name} <${email}>\n\n${message}\n\nReply to this email to answer them directly.` }),
-    sendEmail('/emails', { from: FROM, to: [email], subject: 'We got your message', html: thanksHtml,
-      text: `${name}, thanks for reaching out to TheWrkShop. We've received your message and will get back to you soon.\n\n— TheWrkShop Team` })
+    sendEmail('/emails', { from: FROM, to: [email], subject: coaching ? 'We got your request' : 'We got your message', html: thanksHtml,
+      text: `${name}, thanks for reaching out to TheWrkShop. ${coaching ? "We've received your coaching and consulting request. Steven will read it and reply by email to set up a first conversation." : "We've received your message and will get back to you soon."}\n\n— TheWrkShop Team` })
   ]);
   results.forEach(r => { if (r.status === 'rejected') console.error('contact-send email failed:', r.reason); });
 
