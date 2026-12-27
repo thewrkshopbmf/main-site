@@ -235,7 +235,10 @@
       .then(function () { askBtn.disabled = false; });
   });
 
-  var start = new URLSearchParams(location.search).get('q') || '';
+  var params = new URLSearchParams(location.search);
+  var start = params.get('q') || '';
+  // Opened from Steven's own alert email: show the page, but don't send him the same search again.
+  if (start && params.get('seen') === '1') remember(start);
   input.value = start;
   status.textContent = 'Loading…';
   fetch('/data/search-index.json')
