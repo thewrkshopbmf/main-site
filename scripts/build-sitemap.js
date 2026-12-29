@@ -68,6 +68,7 @@ const RECURSIVE_PUBLIC_DIRS = [
   'after-the-amen',
   'advent',
   'now-that-he-has-come',
+  'newyear',
   'patterns',
   'tools',
   'privacy',
