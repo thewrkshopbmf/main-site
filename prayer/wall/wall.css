@@ -13,6 +13,7 @@
 .pw-hero-verse { margin: 1.75rem 0 0; padding: 0 0 0 1rem; border-left: 2px solid var(--pw-lamp); max-width: 38rem; }
 .pw-hero-verse p { margin: 0; font-family: var(--pw-serif); font-style: italic; font-size: 1.15rem; line-height: 1.6; color: var(--ink); }
 .pw-hero-verse cite { display: block; margin-top: 0.35rem; font-style: normal; font-size: 0.85rem; color: var(--pw-mist); }
+.pw-how { margin: 1.25rem 0 0; max-width: 38rem; font-size: 0.95rem; line-height: 1.6; }
 
 /* the wall itself: notes set on stone */
 .pw-main { background: var(--pw-stone); padding-top: 2.25rem; }
