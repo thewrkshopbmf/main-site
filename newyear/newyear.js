@@ -38,7 +38,7 @@
     // When a film ends it simply rests on its last frame, the invitation to pray.
   });
 
-  // "Send this to one man": the phone's own share sheet, or copy the link on a computer. The plain link opens a text.
+  // "Send this to one person": the phone's own share sheet, or copy the link on a computer. The plain link opens a text.
   var send = document.querySelector('.ny-send a');
   var note = document.querySelector('.ny-send span');
   var link = 'https://thewrkshop.com/newyear/?via=friend';
