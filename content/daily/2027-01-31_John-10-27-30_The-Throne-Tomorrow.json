@@ -138,6 +138,11 @@
         {
           "type": "paragraph",
           "text": "Return to the Authority Snapshot: identify one observed change, one unresolved area, and one sustainable 30-day practice. Name a Scripture anchor, a support person or community, and a restart plan after a setback. Begin tomorrow without grading yourself."
+        },
+        {
+          "type": "link",
+          "text": "Go back to your Authority Snapshot",
+          "href": "/tools/authority-snapshot/#day-31"
         }
       ]
     },

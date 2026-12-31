@@ -124,6 +124,11 @@ RES = {
  30: ('/get-known.html', 'Don’t do this alone', 'Join an online group of men who will tell you the truth. It starts with a 20-minute call.'),
  31: ('/prayer/7-day/', 'Seven Days of Prayer', 'One passage and one practice a day. No streaks. Start tomorrow.'),
 }
+# The page a day's practice asks for, linked right under the practice: (address, link text)
+PRACTICE_LINK = {
+ 7: ('/tools/authority-snapshot/#day-7', 'Open the Authority Snapshot'),
+ 31: ('/tools/authority-snapshot/#day-31', 'Go back to your Authority Snapshot'),
+}
 # S's artwork, from the manifests he sends (artwork-*.json): the full picture is in assets/daily/, and a 1200x630
 # crop in assets/today/ is the morning text's link card. Days without artwork use the big door's picture.
 ART = {a['day']: a for f in sorted(glob.glob(os.path.join(SRC, 'artwork-*.json'))) for a in json.load(open(f, encoding='utf-8'))['assets']}
@@ -269,6 +274,7 @@ def day_page(r):
         pic = f'''<figure class="daily-hero-image wt-art"><img src="/assets/daily/{a["proposed_web_filename"]}" alt="{esc(smart(a["alt_text"]))}" width="{a["width"]}" height="{a["height"]}" loading="eager"></figure>
         '''
     href, rname, rline = RES[n]
+    plink = f'\n            <p class="tts-skip"><a href="{PRACTICE_LINK[n][0]}">{esc(PRACTICE_LINK[n][1])} →</a></p>' if n in PRACTICE_LINK else ''
     return shell(f'{r["title"]} ({r["ref"]}) | {NAME} | TheWrkShop', desc, url(n), article_ld(r['title'], desc, url(n), r['date'], r['ref'])) + f'''<body class="pt-page wg-page wg-day nt-page wt-page" data-release="{r["date"]}">
   <div id="site-header"></div>
   <main>
@@ -303,7 +309,7 @@ def day_page(r):
           </div>
           <div class="wg-card">
             <h2 class="wg-label">One Practice</h2>
-            {html_blocks(r["practice"])}
+            {html_blocks(r["practice"])}{plink}
           </div>
         </section>
 
@@ -460,7 +466,7 @@ def daily(r):
             sec('the_reading', 'The Reading', para(r['reading'])),
             sec('the_question', 'The Question That Follows You', [{"type": "callout", "prefix": "👉", "text": r['question']}]),
             sec('the_prayer', 'The Prayer', para(r['prayer'])),
-            sec('one_practice', 'One Practice', para(r['practice'])),
+            sec('one_practice', 'One Practice', para(r['practice']) + ([{"type": "link", "text": PRACTICE_LINK[n][1], "href": PRACTICE_LINK[n][0]}] if n in PRACTICE_LINK else [])),
             sec('hidden_gems', 'The Truth to Carry', [{"type": "quote", "text": r['truth']}, {"type": "paragraph", "text": SIGN}]),
             sec('the_journey', 'Continue Your Formation', [
                 {"type": "link", "text": rname, "href": href},
