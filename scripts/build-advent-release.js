@@ -12,9 +12,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REDIRECTS = path.join(ROOT, '_redirects');
 
 const today = todayCentralISO();
-// Also covers "Now That He Has Come" (Dec 26-31), which opens the same way.
+// Also covers "Now That He Has Come" (Dec 26-31) and "Who Is on the Throne?" (January), which open the same way.
 const pages = [];
-for (const [dir, home] of [['advent', '/advent/'], ['now-that-he-has-come', '/now-that-he-has-come/']]) {
+for (const [dir, home] of [['advent', '/advent/'], ['now-that-he-has-come', '/now-that-he-has-come/'], ['who-is-on-the-throne', '/who-is-on-the-throne/']]) {
   const s = JSON.parse(await fs.readFile(path.join(ROOT, 'content', dir, 'schedule.json'), 'utf-8'));
   pages.push(...s.pages.map(p => ({ ...p, until: p.until || home })));
 }
@@ -32,4 +32,4 @@ const isPassthrough = (l) => /\s200!?$/.test(l);
 const ordered = [...lines.filter(l => !isPassthrough(l)), ...rules, ...lines.filter(isPassthrough)];
 await fs.writeFile(REDIRECTS, ordered.join('\n') + '\n', 'utf-8');
 
-console.log(`Advent and Now That He Has Come: ${pages.length - locked.length} of ${pages.length} readings open on ${today}${isStagingPreview() ? ' (staging preview: all open)' : ''}`);
+console.log(`Advent, Now That He Has Come and Who Is on the Throne?: ${pages.length - locked.length} of ${pages.length} readings open on ${today}${isStagingPreview() ? ' (staging preview: all open)' : ''}`);

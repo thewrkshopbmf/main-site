@@ -69,6 +69,7 @@ const RECURSIVE_PUBLIC_DIRS = [
   'advent',
   'now-that-he-has-come',
   'newyear',
+  'who-is-on-the-throne',
   'patterns',
   'tools',
   'privacy',
@@ -287,7 +288,7 @@ async function main() {
   let adventLocked = new Set();
   try {
     const pages = [];
-    for (const dir of ['advent', 'now-that-he-has-come']) {
+    for (const dir of ['advent', 'now-that-he-has-come', 'who-is-on-the-throne']) {
       pages.push(...JSON.parse(await fs.readFile(path.join(ROOT, 'content', dir, 'schedule.json'), 'utf-8')).pages);
     }
     const today = todayCentralISO();
