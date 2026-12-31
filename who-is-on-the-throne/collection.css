@@ -1,5 +1,7 @@
 /* Who Is on the Throne? Everything else comes from the Advent and Now That He Has Come styles. */
 .wt-verse { font-family: var(--serif); font-size: 1.12rem; line-height: 1.6; color: var(--ink); margin: .9rem 0 0; padding-left: 1rem; border-left: 3px solid var(--gold-warm); }
+.wt-art { margin: 0 0 2.25rem; }
+.wt-art img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .wt-intro { background: var(--gold-soft); border: 1px solid #e4d6b8; border-radius: 10px; padding: 1.1rem 1.3rem; margin: 0 0 2.25rem; }
 .wt-intro summary { cursor: pointer; min-height: 44px; list-style: none; }
 .wt-intro summary::-webkit-details-marker { display: none; }

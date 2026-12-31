@@ -179,6 +179,10 @@
       ]
     }
   ],
+  "hero_image": "/assets/daily/wiott-2027-01-06.webp",
+  "hero_image_alt": "A partly broken loaf of bread on a wooden table beside an empty chair in warm sunlight.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
   "today_card": "/assets/today/day-2027-01-06-card.jpg",
-  "today_card_alt": "A loaf of bread and a basket on a table beside a lake at sunrise"
+  "today_card_alt": "A partly broken loaf of bread on a wooden table beside an empty chair in warm sunlight."
 }

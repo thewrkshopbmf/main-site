@@ -614,7 +614,7 @@ async function writeEntryPage(tpl, e, prev, next, opts = {}) {
         : '',
       TAGLINE_HTML: (e.tagline ? `<p class="daily-tagline" id="dTagline">${escapeHtml(e.tagline)}</p>` : '')
         + (cleanString(e.hero_image)
-          ? `<figure class="daily-hero-image" style="margin:1rem auto 1.25rem;max-width:480px;"><img src="${escapeHtml(cleanString(e.hero_image))}" alt="${escapeHtml(cleanString(e.hero_image_alt) || cleanString(e.headline) || e.title || '')}" style="display:block;width:100%;height:auto;border-radius:12px;" loading="eager"></figure>`
+          ? `<figure class="daily-hero-image" style="margin:1rem auto 1.25rem;max-width:480px;"><img src="${escapeHtml(cleanString(e.hero_image))}" alt="${escapeHtml(cleanString(e.hero_image_alt) || cleanString(e.headline) || e.title || '')}"${Number(e.hero_image_width) && Number(e.hero_image_height) ? ` width="${Number(e.hero_image_width)}" height="${Number(e.hero_image_height)}"` : ''} style="display:block;width:100%;height:auto;border-radius:12px;" loading="eager"></figure>`
           : ''),
       AUDIO_HTML: (() => {
         const file = cleanString(e.audio_file);
@@ -666,6 +666,7 @@ async function writeEntryPage(tpl, e, prev, next, opts = {}) {
 //   seo_title        – what Google shows as the blue link (keep under ~60 chars)
 //   seo_description  – the snippet under it (aim for 140–160 chars)
 //   hero_image       – optional site path to an image shown under the title
+//   hero_image_width / hero_image_height – its size in pixels, so the page doesn't jump while it loads
 //   og_image         – site path to a 1200x630 social card (scripts/og/make-og-card.py)
 //   og_image_alt     – alt text for that card (og:image:alt / twitter:image:alt)
 //   audio_file       – optional site path to an audio file (e.g. /assets/audio/<slug>.m4a); shows a built-in player under the title
