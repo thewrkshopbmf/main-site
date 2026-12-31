@@ -23,6 +23,12 @@
   [headers.values]
   Cache-Control = "no-store"
 
+# New Year's 2027 films, posters and font (file names carry a version, so they can be cached for a year)
+[[headers]]
+  for = "/newyear/media/*"
+  [headers.values]
+  Cache-Control = "public, max-age=31536000, immutable"
+
 # Basic security headers for every page
 [[headers]]
   for = "/*"

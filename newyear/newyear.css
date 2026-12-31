@@ -1,0 +1,63 @@
+/* /newyear/ : New Year's 2027. Stands alone (no style.css) so it stays dark, quiet and fast. */
+@font-face{font-family:"Playfair Display";src:url(/newyear/media/playfair-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--black:#070c0e;--char:#11181a;--gold:#d9b579;--bone:#f4efe6;--ash:#a9aca6;--serif:"Playfair Display",Georgia,serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--black);-webkit-text-size-adjust:100%}
+body{background:var(--black);color:var(--bone);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.15;text-wrap:balance}
+.ny-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ny-top{text-align:center}
+.ny-top a{display:inline-block;padding:12px 16px 8px;color:var(--gold);text-decoration:none;font-weight:700;font-size:14px}
+
+.ny-film{display:grid;justify-items:center}
+.ny-words{text-align:center;padding:0 20px 14px}
+h1{font-size:clamp(1.45rem,6.4vw,1.8rem)}
+h2{font-size:clamp(2rem,8vw,2.6rem)}
+.ny-when{color:var(--gold);margin-bottom:10px}
+.ny-lead{color:var(--ash);margin:12px auto 10px;max-width:32ch}
+/* The film keeps its own 9:16 shape at every size. */
+.ny-frame{position:relative;width:min(100%,calc((100vh - 24px)*9/16));width:min(100%,calc((100svh - 24px)*9/16));aspect-ratio:9/16;background:var(--black)}
+.ny-frame video{display:block;width:100%;height:100%;object-fit:contain;background:var(--black)}
+.ny-play{position:absolute;left:50%;top:61%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;min-height:56px;padding:0 28px 0 22px;border:0;border-radius:28px;background:var(--gold);color:#14110a;font:600 18px/1 var(--sans);cursor:pointer}
+.ny-film:not(.ny-film--first) .ny-play{top:66%}
+.ny-play:hover{background:#e8c78f}
+.ny-play:focus-visible{outline-color:var(--bone)}
+.ny-play svg{width:22px;height:22px;fill:currentColor}
+.ny-after{width:100%;max-width:460px;padding:18px 24px 0}
+.ny-note{color:var(--ash);font-size:15px}
+summary{display:inline-block;padding:12px 0;color:var(--gold);text-decoration:underline;text-underline-offset:4px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.ny-script{padding:8px 0 24px}
+.ny-script p{margin-bottom:14px}
+.ny-script .ny-cue{color:var(--ash);font-size:15px;font-style:italic}
+
+/* Room to breathe. Nothing else belongs in here. */
+.ny-quiet{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 28px}
+.ny-quiet p{font-family:var(--serif);font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.4;max-width:20ch;text-wrap:balance}
+.ny-quiet--last{min-height:75vh;min-height:75svh}
+.ny-quiet .ny-jan{font-size:1.35rem;max-width:none}
+.ny-jan span{display:block;font:400 15px/1.6 var(--sans);color:var(--ash);margin-bottom:6px}
+.ny-jan b{font-weight:400;color:var(--gold)}
+.ny-jan a{color:inherit}
+.ny-quiet--last{align-content:center;gap:56px}
+.ny-quiet .ny-send{font:400 17px/1.6 var(--sans);max-width:none}
+.ny-send a{display:inline-block;padding:12px}
+.ny-send span{display:block;min-height:1.6em;color:var(--ash);font-size:15px}
+.ny-foot{display:flex;justify-content:center;gap:28px;padding:20px;background:var(--char);font-size:15px}
+.ny-foot a{color:var(--ash);padding:8px 0}
+
+@media (min-width:860px){
+  .ny-top{text-align:left;padding:8px 32px 0}
+  .ny-film{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(48px,7vw,120px);max-width:1120px;margin:auto;padding:0 48px;justify-items:start}
+  .ny-words{grid-area:2/1;text-align:left;padding:0}
+  .ny-lead{margin-left:0;font-size:19px}
+  h1{font-size:clamp(3rem,5vw,4.4rem)}
+  h1 span{display:block}
+  h2{font-size:clamp(2.6rem,4.4vw,3.8rem)}
+  .ny-frame{grid-area:1/2/5/3;width:auto;height:min(calc(100vh - 88px),900px)}
+  .ny-after{grid-area:3/1;padding:22px 0 0}
+}
+@media print{.ny-frame,.ny-top,.ny-foot{display:none}body,html{background:#fff;color:#000}}
