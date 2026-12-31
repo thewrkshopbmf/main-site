@@ -162,5 +162,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-25.webp",
+  "hero_image_alt": "A blank calendar on a wooden table beside a cup of coffee and an empty chair.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-25-card.jpg",
+  "today_card_alt": "A blank calendar on a wooden table beside a cup of coffee and an empty chair."
 }

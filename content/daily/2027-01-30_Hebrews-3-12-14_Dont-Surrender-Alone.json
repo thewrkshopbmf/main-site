@@ -158,5 +158,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-30.webp",
+  "hero_image_alt": "Two people walking side by side down a country road between stone walls.",
+  "hero_image_width": 1344,
+  "hero_image_height": 756,
+  "today_card": "/assets/today/day-2027-01-30-card.jpg",
+  "today_card_alt": "Two people walking side by side down a country road between stone walls."
 }

@@ -162,5 +162,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-12.webp",
+  "hero_image_alt": "An open hand resting beside a small wooden box that holds a pocket watch, a key and a coin.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-12-card.jpg",
+  "today_card_alt": "An open hand resting beside a small wooden box that holds a pocket watch, a key and a coin."
 }

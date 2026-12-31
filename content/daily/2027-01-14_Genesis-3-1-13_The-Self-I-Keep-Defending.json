@@ -166,5 +166,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-14.webp",
+  "hero_image_alt": "A person half hidden by olive branches and ivy near an open gap in a garden wall.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-14-card.jpg",
+  "today_card_alt": "A person half hidden by olive branches and ivy near an open gap in a garden wall."
 }

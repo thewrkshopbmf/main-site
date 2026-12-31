@@ -170,5 +170,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-21.webp",
+  "hero_image_alt": "A small fire burning on a lakeshore at dawn between two log seats.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-21-card.jpg",
+  "today_card_alt": "A small fire burning on a lakeshore at dawn between two log seats."
 }

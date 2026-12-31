@@ -166,5 +166,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-09.webp",
+  "hero_image_alt": "A withered plant beside an empty wooden bench on a dry, rocky hillside.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-09-card.jpg",
+  "today_card_alt": "A withered plant beside an empty wooden bench on a dry, rocky hillside."
 }
