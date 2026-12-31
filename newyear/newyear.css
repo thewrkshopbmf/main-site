@@ -42,6 +42,10 @@ summary::-webkit-details-marker{display:none}
 .ny-jan span{display:block;font:400 15px/1.6 var(--sans);color:var(--ash);margin-bottom:6px}
 .ny-jan b{font-weight:400;color:var(--gold)}
 .ny-jan a{color:inherit}
+.ny-quiet--last{align-content:center;gap:56px}
+.ny-quiet .ny-send{font:400 17px/1.6 var(--sans);max-width:none}
+.ny-send a{display:inline-block;padding:12px}
+.ny-send span{display:block;min-height:1.6em;color:var(--ash);font-size:15px}
 .ny-foot{display:flex;justify-content:center;gap:28px;padding:20px;background:var(--char);font-size:15px}
 .ny-foot a{color:var(--ash);padding:8px 0}
 

@@ -30,4 +30,21 @@
     });
     // When a film ends it simply rests on its last frame, the invitation to pray.
   });
+
+  // "Send this to one man": the phone's own share sheet, or copy the link on a computer. The plain link opens a text.
+  var send = document.querySelector('.ny-send a');
+  var note = document.querySelector('.ny-send span');
+  var link = 'https://thewrkshop.com/newyear/?via=friend';
+  var words = 'Before you decide what you want from 2027, take a moment with this.';
+  send.addEventListener('click', function (e) {
+    if (navigator.share) {
+      e.preventDefault();
+      navigator.share({ text: words, url: link }).catch(function () {});
+    } else if (navigator.clipboard && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      e.preventDefault();
+      navigator.clipboard.writeText(words + ' ' + link).then(
+        function () { note.textContent = 'Copied. Paste it into a message.'; },
+        function () { note.textContent = link; });
+    }
+  });
 })();
