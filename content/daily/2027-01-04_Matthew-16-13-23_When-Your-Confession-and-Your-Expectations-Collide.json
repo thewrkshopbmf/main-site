@@ -155,6 +155,10 @@
       ]
     }
   ],
+  "hero_image": "/assets/daily/wiott-2027-01-04.webp",
+  "hero_image_alt": "A traveler with a walking staff pauses where a broad road and a steep rocky path diverge.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
   "today_card": "/assets/today/day-2027-01-04-card.jpg",
-  "today_card_alt": "A man where two roads part at sunrise, one leading to a walled city and one climbing to a cross"
+  "today_card_alt": "A traveler with a walking staff pauses where a broad road and a steep rocky path diverge."
 }

@@ -124,8 +124,9 @@ RES = {
  30: ('/get-known.html', 'Don’t do this alone', 'Join an online group of men who will tell you the truth. It starts with a 20-minute call.'),
  31: ('/prayer/7-day/', 'Seven Days of Prayer', 'One passage and one practice a day. No streaks. Start tomorrow.'),
 }
-# A day's own picture (1200x630) for the morning text's link card. Days without one use the big door's picture.
-CARD = json.load(open(os.path.join(SRC, 'cards.json'), encoding='utf-8'))
+# S's artwork, from the manifests he sends (artwork-*.json): the full picture is in assets/daily/, and a 1200x630
+# crop in assets/today/ is the morning text's link card. Days without artwork use the big door's picture.
+ART = {a['day']: a for f in sorted(glob.glob(os.path.join(SRC, 'artwork-*.json'))) for a in json.load(open(f, encoding='utf-8'))['assets']}
 
 
 def smart(s):
@@ -262,6 +263,11 @@ def day_page(r):
           <em>A few questions for you, a friend or your group.</em>
         </a>
         '''
+    pic = ''
+    if n in ART:
+        a = ART[n]
+        pic = f'''<figure class="daily-hero-image wt-art"><img src="/assets/daily/{a["proposed_web_filename"]}" alt="{esc(smart(a["alt_text"]))}" width="{a["width"]}" height="{a["height"]}" loading="eager"></figure>
+        '''
     href, rname, rline = RES[n]
     return shell(f'{r["title"]} ({r["ref"]}) | {NAME} | TheWrkShop', desc, url(n), article_ld(r['title'], desc, url(n), r['date'], r['ref'])) + f'''<body class="pt-page wg-page wg-day nt-page wt-page" data-release="{r["date"]}">
   <div id="site-header"></div>
@@ -281,7 +287,7 @@ def day_page(r):
       </header>
 
       <div class="pt-narrow wg-body">
-        {intro}<section class="wg-reading" aria-labelledby="h-reading">
+        {pic}{intro}<section class="wg-reading" aria-labelledby="h-reading">
           <h2 id="h-reading" class="wg-label">The Reading</h2>
             {html_blocks(r["reading"])}
         </section>
@@ -460,8 +466,12 @@ def daily(r):
                 {"type": "link", "text": rname, "href": href},
                 {"type": "paragraph", "text": f'Day {n} of 31 in {NAME} Every reading is at thewrkshop.com{BASE}'}]),
         ]}
-    if str(n) in CARD:
-        entry['today_card'], entry['today_card_alt'] = f'/assets/today/day-{r["date"]}-card.jpg', CARD[str(n)]
+    if n in ART:
+        a = ART[n]
+        assert a['date'] == r['date'] and smart(a['title']) == r['title'].upper(), n
+        entry.update({"hero_image": '/assets/daily/' + a['proposed_web_filename'], "hero_image_alt": smart(a['alt_text']),
+                      "hero_image_width": a['width'], "hero_image_height": a['height'],
+                      "today_card": f'/assets/today/day-{r["date"]}-card.jpg', "today_card_alt": smart(a['alt_text'])})
     name = f'{r["date"]}_{slugify(r["ref"].replace(":", "-"))}_{slugify(r["title"])}.json'
     with open(os.path.join(ROOT, 'content', 'daily', name), 'w', encoding='utf-8') as fh:
         json.dump(entry, fh, ensure_ascii=False, indent=2)
