@@ -1,0 +1,168 @@
+{
+  "date": "2027-01-03",
+  "title": "Who Is on the Throne? · Day 3",
+  "subtitle": "Who Gets the Final Word?",
+  "tagline": "The final word is revealed not by the conversation, but by the decision that follows it.",
+  "headline": "Who Gets the Final Word?",
+  "slug": "throne-who-gets-the-final-word",
+  "series": "Who Is on the Throne?",
+  "seo_title": "Sermon on the Mount: Who Gets the Final Word?",
+  "seo_description": "At the end of the Sermon on the Mount, two builders hear the same words. Matthew 7:21–27 on the gap between knowing Scripture and living it.",
+  "search_phrase": "Sermon on the Mount",
+  "keywords": [
+    "Sermon on the Mount",
+    "January devotional",
+    "daily devotional for men",
+    "Matthew 7:21–27"
+  ],
+  "topics": [
+    "integrity",
+    "spiritual-growth"
+  ],
+  "next_steps": [
+    "kingdom"
+  ],
+  "og_image": "/assets/og/who-is-on-the-throne.png",
+  "og_image_alt": "Who Is on the Throne? Day 3: Who Gets the Final Word? TheWrkShop.",
+  "scriptures": [
+    {
+      "ref": "Matthew 7:21–27",
+      "text": "“everyone who hears these words of mine and puts them into practice” — Matthew 7:24 (NIV)"
+    }
+  ],
+  "collection_page": "/who-is-on-the-throne/day-3/",
+  "sections": [
+    {
+      "key": "the_reading",
+      "label": "The Reading",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "There is a moment in nearly every significant conversation when listening ends and deciding begins."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sometimes that decision reveals that the words you acknowledged never received the authority you appeared to give them."
+        },
+        {
+          "type": "paragraph",
+          "text": "We can do something very similar with Scripture."
+        },
+        {
+          "type": "paragraph",
+          "text": "We recognize the importance of forgiveness, yet continue rehearsing an offense. We agree that our words matter, yet give ourselves permission to speak differently when we feel justified. We acknowledge that worrying does not add anything to our lives, yet may refuse wise support while trying to guarantee every outcome ourselves."
+        },
+        {
+          "type": "paragraph",
+          "text": "The matter is not whether every struggle can be resolved simply by deciding differently. Some require time, healing, understanding and help. But Jesus does ask us to consider what we do with the truth we have heard."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the conclusion of the Sermon on the Mount, He describes two builders."
+        },
+        {
+          "type": "paragraph",
+          "text": "Both hear His words. One puts them into practice, and the other does not. Both houses experience rain, rising streams and wind. Jesus locates the critical difference in the foundation upon which each house was built."
+        },
+        {
+          "type": "paragraph",
+          "text": "The storm does not create the condition of either foundation. It discloses what was being built before it arrived. A lifetime of hearing can produce impressive familiarity with the language of the Kingdom without producing a life constructed upon Jesus’ words. The ordinary moment of enactment, long before any storm, is therefore not incidental to the house we are building."
+        },
+        {
+          "type": "paragraph",
+          "text": "And we may be particularly vulnerable to mistaking familiarity for obedience."
+        },
+        {
+          "type": "paragraph",
+          "text": "A verse can become so familiar that we hardly notice the moment in which it should be informing our response."
+        },
+        {
+          "type": "paragraph",
+          "text": "We remember it in a quiet room. But what happens when we are interrupted, offended, under pressure or given an opportunity to put ourselves first?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jesus’ teaching provides a foundation that is meant to bear the weight of the life we actually live."
+        },
+        {
+          "type": "paragraph",
+          "text": "That is why the uncomfortable moment in which His words challenge our preferred response may be considerably more valuable to our formation than another moment of agreement."
+        },
+        {
+          "type": "paragraph",
+          "text": "The final word is not always the one we quote."
+        },
+        {
+          "type": "paragraph",
+          "text": "Often, it is the one upon which we act."
+        }
+      ]
+    },
+    {
+      "key": "the_question",
+      "label": "The Question That Follows You",
+      "blocks": [
+        {
+          "type": "callout",
+          "prefix": "👉",
+          "text": "What did my most recent ordinary decision reveal about the teaching I claim to believe?"
+        }
+      ]
+    },
+    {
+      "key": "the_prayer",
+      "label": "The Prayer",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Father, help me see where I have become familiar with Your Word without allowing it to guide my conduct. Show me the distance between what I acknowledge and what I practice. Give me wisdom to recognize what faithful obedience looks like in my circumstances, and grace to take the next step rather than settle for agreement alone. Amen."
+        }
+      ]
+    },
+    {
+      "key": "one_practice",
+      "label": "One Practice",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Choose one command in Matthew 5–7; write a specific situation in which it would change your conduct today. Act when that opportunity comes, then note what you actually did rather than what you intended."
+        }
+      ]
+    },
+    {
+      "key": "hidden_gems",
+      "label": "The Truth to Carry",
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "The authority I recognize becomes visible in the response I choose."
+        },
+        {
+          "type": "paragraph",
+          "text": "— TheWrkShop"
+        }
+      ]
+    },
+    {
+      "key": "the_journey",
+      "label": "Continue Your Formation",
+      "blocks": [
+        {
+          "type": "link",
+          "text": "The Invisible Life",
+          "href": "/tools/invisible-life/"
+        },
+        {
+          "type": "paragraph",
+          "text": "Day 3 of 31 in Who Is on the Throne? Every reading is at thewrkshop.com/who-is-on-the-throne/"
+        }
+      ]
+    }
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-03.webp",
+  "hero_image_alt": "Two stone houses on different foundations, one on bedrock and one on sandy ground.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-03-card.jpg",
+  "today_card_alt": "Two stone houses on different foundations, one on bedrock and one on sandy ground."
+}
