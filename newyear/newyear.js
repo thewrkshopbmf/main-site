@@ -28,6 +28,13 @@
       reveal();
       videos.forEach(function (other) { if (other !== video) other.pause(); });
     });
+    // Analytics: one start and one finish per visit, e.g. same_throne_start / same_throne_finish.
+    // Nothing is sent unless site-safety.js has allowed Analytics to load.
+    function count(step) {
+      if (typeof window.gtag === 'function') window.gtag('event', video.getAttribute('data-count') + '_' + step);
+    }
+    video.addEventListener('play', function () { count('start'); }, { once: true });
+    video.addEventListener('ended', function () { count('finish'); }, { once: true });
     // When a film ends it simply rests on its last frame, the invitation to pray.
   });
 
