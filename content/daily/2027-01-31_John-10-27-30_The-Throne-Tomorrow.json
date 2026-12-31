@@ -170,5 +170,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-31.webp",
+  "hero_image_alt": "A shepherd walking with his flock across a hillside at sunrise.",
+  "hero_image_width": 1344,
+  "hero_image_height": 756,
+  "today_card": "/assets/today/day-2027-01-31-card.jpg",
+  "today_card_alt": "A shepherd walking with his flock across a hillside at sunrise."
 }

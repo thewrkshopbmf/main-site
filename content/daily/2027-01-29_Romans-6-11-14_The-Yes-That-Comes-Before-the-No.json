@@ -158,5 +158,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-29.webp",
+  "hero_image_alt": "A man steps through an open doorway from a dark stone room into the light.",
+  "hero_image_width": 1344,
+  "hero_image_height": 756,
+  "today_card": "/assets/today/day-2027-01-29-card.jpg",
+  "today_card_alt": "A man steps through an open doorway from a dark stone room into the light."
 }

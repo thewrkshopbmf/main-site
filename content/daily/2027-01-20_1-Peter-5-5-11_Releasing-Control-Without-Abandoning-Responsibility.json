@@ -174,5 +174,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-20.webp",
+  "hero_image_alt": "A hand working a small trowel into the soil of a freshly planted field.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-20-card.jpg",
+  "today_card_alt": "A hand working a small trowel into the soil of a freshly planted field."
 }

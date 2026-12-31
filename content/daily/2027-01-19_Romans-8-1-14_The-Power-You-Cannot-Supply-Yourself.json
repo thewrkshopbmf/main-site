@@ -162,5 +162,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-19.webp",
+  "hero_image_alt": "A clay oil lamp burning on a wooden table beside a few spare wicks.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-19-card.jpg",
+  "today_card_alt": "A clay oil lamp burning on a wooden table beside a few spare wicks."
 }

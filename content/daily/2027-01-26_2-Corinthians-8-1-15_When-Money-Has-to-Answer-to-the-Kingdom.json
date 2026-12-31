@@ -158,5 +158,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-26.webp",
+  "hero_image_alt": "Two pairs of hands sharing a basket of bread and vegetables.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-26-card.jpg",
+  "today_card_alt": "Two pairs of hands sharing a basket of bread and vegetables."
 }
