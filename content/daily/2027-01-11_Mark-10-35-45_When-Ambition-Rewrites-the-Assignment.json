@@ -171,5 +171,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-11.webp",
+  "hero_image_alt": "A basin of water and a towel on a low bench in front of an empty carved chair.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-11-card.jpg",
+  "today_card_alt": "A basin of water and a towel on a low bench in front of an empty carved chair."
 }

@@ -154,5 +154,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-24.webp",
+  "hero_image_alt": "Two men in a workshop talking across a table.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-24-card.jpg",
+  "today_card_alt": "Two men in a workshop talking across a table."
 }

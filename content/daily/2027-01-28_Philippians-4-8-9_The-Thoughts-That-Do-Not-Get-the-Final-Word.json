@@ -166,5 +166,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-28.webp",
+  "hero_image_alt": "An open notebook on a table beside a window with storm clouds outside.",
+  "hero_image_width": 1344,
+  "hero_image_height": 756,
+  "today_card": "/assets/today/day-2027-01-28-card.jpg",
+  "today_card_alt": "An open notebook on a table beside a window with storm clouds outside."
 }

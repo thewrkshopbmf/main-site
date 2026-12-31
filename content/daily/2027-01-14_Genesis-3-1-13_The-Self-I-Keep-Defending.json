@@ -166,5 +166,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-14.webp",
+  "hero_image_alt": "A man stands back in the shade beside an ivy-covered garden wall, looking toward a sunlit opening.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-14-card.jpg",
+  "today_card_alt": "A man stands back in the shade beside an ivy-covered garden wall, looking toward a sunlit opening."
 }

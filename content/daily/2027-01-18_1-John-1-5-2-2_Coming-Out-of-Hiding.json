@@ -150,5 +150,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-18.webp",
+  "hero_image_alt": "Light from an open door falls across the stone floor of a dark room.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-18-card.jpg",
+  "today_card_alt": "Light from an open door falls across the stone floor of a dark room."
 }

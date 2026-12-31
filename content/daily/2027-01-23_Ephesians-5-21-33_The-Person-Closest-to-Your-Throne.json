@@ -150,5 +150,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-23.webp",
+  "hero_image_alt": "A husband and wife sitting close together at a kitchen table with a cup of coffee.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-23-card.jpg",
+  "today_card_alt": "A husband and wife sitting close together at a kitchen table with a cup of coffee."
 }

@@ -170,5 +170,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-15.webp",
+  "hero_image_alt": "A pair of worn boots by an open door that leads to a stone path.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-15-card.jpg",
+  "today_card_alt": "A pair of worn boots by an open door that leads to a stone path."
 }

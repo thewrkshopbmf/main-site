@@ -162,5 +162,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-10.webp",
+  "hero_image_alt": "A man stands alone in a shaded archway, watching a crowd gathered in a sunlit courtyard.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-10-card.jpg",
+  "today_card_alt": "A man stands alone in a shaded archway, watching a crowd gathered in a sunlit courtyard."
 }

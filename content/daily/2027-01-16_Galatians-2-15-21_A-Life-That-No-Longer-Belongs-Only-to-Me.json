@@ -150,5 +150,11 @@
         }
       ]
     }
-  ]
+  ],
+  "hero_image": "/assets/daily/wiott-2027-01-16.webp",
+  "hero_image_alt": "Two hands resting on a wooden table on either side of an old medal.",
+  "hero_image_width": 1672,
+  "hero_image_height": 941,
+  "today_card": "/assets/today/day-2027-01-16-card.jpg",
+  "today_card_alt": "Two hands resting on a wooden table on either side of an old medal."
 }
