@@ -5,6 +5,9 @@
     var em = a.querySelector('em');
     if (em) em.textContent = 'Opens January ' + Number(a.getAttribute('data-release').slice(8));
   });
+  // Day 1 opened early, on New Year's Eve.
+  var first = document.querySelector('.wg-list li[data-release="2027-01-01"]');
+  if (first) first.classList.remove('is-locked');
   var btn = document.getElementById('wt-today');
   if (!btn) return;
   var t;

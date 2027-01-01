@@ -497,11 +497,12 @@ def write(rel, text):
 
 
 write('', landing())
-pages = [{"path": BASE, "release": "2027-01-01", "title": NAME, "until": "/now-that-he-has-come/"}]
+# S opened the landing page and Day 1 on New Year's Eve, alongside the /newyear/ film.
+pages = [{"path": BASE, "release": "2026-12-31", "title": NAME, "until": "/now-that-he-has-come/"}]
 for r in DAYS:
     write(f'day-{r["n"]}', day_page(r))
     daily(r)
-    pages.append({"path": url(r['n']), "release": r['date'], "title": r['title']})
+    pages.append({"path": url(r['n']), "release": "2026-12-31" if r['n'] == 1 else r['date'], "title": r['title']})
 for i, m in enumerate(MV, 1):
     write(f'reflection-{i}', reflection_page(i))
     pages.append({"path": rurl(i), "release": f'2027-01-{m[3]:02d}', "title": RTITLES[i - 1]})
