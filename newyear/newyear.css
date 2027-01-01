@@ -42,7 +42,7 @@ h2{font-size:clamp(2rem,8vw,2.6rem)}
 .ny-card{display:block;color:var(--bone);text-decoration:none}
 .ny-card img{display:block;width:100%;height:auto;margin-bottom:26px}
 .ny-card .ny-when,.ny-card .ny-lead{display:block}
-.ny-card .ny-lead{max-width:36ch;margin:12px auto 0}
+.ny-card .ny-lead{max-width:36ch;text-wrap:balance;margin:12px auto 0}
 .ny-card:hover h2{color:var(--gold)}
 .ny-go{display:inline-block;margin:28px 0 20px;padding:17px 30px;border-radius:28px;background:var(--gold);color:#14110a;font-weight:600;font-size:18px;line-height:1.2;text-decoration:none}
 .ny-go:hover{background:#e8c78f}
