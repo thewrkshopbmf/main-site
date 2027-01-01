@@ -44,6 +44,36 @@
   video.addEventListener('play', function () { count('start'); });
   video.addEventListener('ended', function () { count('finish'); });
 
+  // When the film ends it rests on the invitation to pray. After a few quiet seconds the page glides
+  // slowly down to the prayer line and the January series. Any touch, key or scroll leaves the page alone.
+  var glided = false;
+  video.addEventListener('ended', function () {
+    if (glided || calm || document.hidden) return;
+    var start = window.pageYOffset;
+    var signs = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+    var timer, raf;
+    function stop() {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      signs.forEach(function (e) { window.removeEventListener(e, stop); });
+    }
+    signs.forEach(function (e) { window.addEventListener(e, stop, { passive: true }); });
+    timer = setTimeout(function () {
+      var far = document.getElementById('next').getBoundingClientRect().top;
+      // Already scrolled on, or moved since the film ended: nothing to do.
+      if (far < 80 || Math.abs(window.pageYOffset - start) > 20) return stop();
+      glided = true;
+      var began = null, took = 3800;
+      raf = requestAnimationFrame(function step(now) {
+        if (began === null) began = now;
+        var t = Math.min(1, (now - began) / took);
+        var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        window.scrollTo({ top: start + far * eased, behavior: 'instant' });
+        if (t < 1) raf = requestAnimationFrame(step); else stop();
+      });
+    }, 4000);
+  });
+
   // Scrolling away pauses the film; coming back picks it up again.
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (seen) {
