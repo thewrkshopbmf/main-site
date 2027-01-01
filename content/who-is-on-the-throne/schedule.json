@@ -4,13 +4,13 @@
   "pages": [
     {
       "path": "/who-is-on-the-throne/",
-      "release": "2027-01-01",
+      "release": "2026-12-31",
       "title": "Who Is on the Throne?",
       "until": "/now-that-he-has-come/"
     },
     {
       "path": "/who-is-on-the-throne/day-1/",
-      "release": "2027-01-01",
+      "release": "2026-12-31",
       "title": "The Throne Is Already Occupied"
     },
     {
