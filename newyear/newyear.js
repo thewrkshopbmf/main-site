@@ -34,7 +34,7 @@
   video.addEventListener('click', function () { if (video.muted && !heard) sound(); else toggle(); });
   ['play', 'pause', 'ended', 'volumechange'].forEach(function (e) { video.addEventListener(e, draw); });
 
-  // Analytics: start, sound and finish, once per visit. Nothing is sent unless site-safety.js has allowed it.
+  // Analytics: start, sound, 25, 50, 75 and finish, once per visit. Nothing is sent unless site-safety.js has allowed it.
   var sent = {};
   function count(step) {
     if (sent[step]) return;
@@ -43,6 +43,12 @@
   }
   video.addEventListener('play', function () { count('start'); });
   video.addEventListener('ended', function () { count('finish'); });
+  // How far people get: same_throne_25, _50 and _75, as the film passes each point.
+  video.addEventListener('timeupdate', function () {
+    if (!video.duration || video.seeking) return;
+    var done = video.currentTime / video.duration * 100;
+    [25, 50, 75].forEach(function (mark) { if (done >= mark) count(String(mark)); });
+  });
 
   // When the film ends it rests on the invitation to pray. After a few quiet seconds the page glides
   // slowly down to the prayer line and the January series. Any touch, key or scroll leaves the page alone.
