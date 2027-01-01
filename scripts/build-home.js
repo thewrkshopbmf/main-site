@@ -74,6 +74,9 @@ async function main() {
   const today = todayCentralISO();
   const done = [];
 
+  // New Year's film strip: on the homepage through January 7, 2027, then it comes down by itself.
+  if (today > '2027-01-07') html = html.replace(/[ \t]*<!-- newyear-strip[\s\S]*?<!-- \/newyear-strip -->\n?/, '');
+
   // 1) Today's Daily
   const d = await readJson('data/daily.json');
   const archive = (await readJson('data/daily-archive.json')) || [];
