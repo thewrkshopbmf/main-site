@@ -19,31 +19,33 @@ h2{font-size:clamp(2rem,8vw,2.6rem)}
 .ny-when{color:var(--gold);margin-bottom:10px}
 .ny-lead{color:var(--ash);margin:12px auto 10px;max-width:32ch}
 /* The film keeps its own 9:16 shape at every size. */
-.ny-frame{position:relative;width:min(100%,calc((100vh - 24px)*9/16));width:min(100%,calc((100svh - 24px)*9/16));aspect-ratio:9/16;background:var(--black)}
-.ny-frame video{display:block;width:100%;height:100%;object-fit:contain;background:var(--black)}
-.ny-play{position:absolute;left:50%;top:61%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;min-height:56px;padding:0 28px 0 22px;border:0;border-radius:28px;background:var(--gold);color:#14110a;font:600 18px/1 var(--sans);cursor:pointer}
-.ny-film:not(.ny-film--first) .ny-play{top:66%}
-.ny-play:hover{background:#e8c78f}
-.ny-play:focus-visible{outline-color:var(--bone)}
-.ny-play svg{width:22px;height:22px;fill:currentColor}
-.ny-after{width:100%;max-width:460px;padding:18px 24px 0}
-.ny-note{color:var(--ash);font-size:15px}
-summary{display:inline-block;padding:12px 0;color:var(--gold);text-decoration:underline;text-underline-offset:4px;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-.ny-script{padding:8px 0 24px}
-.ny-script p{margin-bottom:14px}
-.ny-script .ny-cue{color:var(--ash);font-size:15px;font-style:italic}
+/* Title, film and the "more below" cue all fit on the first screen. */
+.ny-frame{position:relative;width:min(100%,calc((100vh - 150px)*9/16));width:min(100%,calc((100svh - 150px)*9/16));aspect-ratio:9/16;background:var(--black)}
+.ny-frame video{display:block;width:100%;height:100%;object-fit:contain;background:var(--black);cursor:pointer}
+.ny-bar{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:4px;padding:28px 8px 8px;background:linear-gradient(transparent,rgba(7,12,14,.75));pointer-events:none}
+.ny-bar button{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:46px;height:46px;border:0;border-radius:23px;background:rgba(7,12,14,.55);color:var(--bone);font:600 16px/1 var(--sans);white-space:nowrap;cursor:pointer}
+.ny-bar button:hover{background:rgba(7,12,14,.9)}
+.ny-bar svg{width:22px;height:22px;fill:currentColor}
+.ny-bar .ny-sound{margin-left:auto}
+.is-muted .ny-sound{background:var(--gold);color:#14110a;padding:0 18px 0 14px}
+.is-muted .ny-sound:hover{background:#e8c78f}
+.ny-frame:not(.is-muted) .ny-sound span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.is-muted .i-on,.ny-frame:not(.is-paused) .i-play,.is-paused .i-pause{display:none}
+.ny-more{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;color:var(--bone);text-decoration:none;font-size:15px}
+.ny-more svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.ny-more svg{animation:ny-nod 2.2s ease-in-out infinite}html{scroll-behavior:smooth}}
+@keyframes ny-nod{0%,60%,100%{transform:none}30%{transform:translateY(5px)}}
 
-/* Room to breathe. Nothing else belongs in here. */
-.ny-quiet{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 28px}
-.ny-quiet p{font-family:var(--serif);font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.4;max-width:20ch;text-wrap:balance}
-.ny-quiet--last{min-height:75vh;min-height:75svh}
-.ny-quiet .ny-jan{font-size:1.35rem;max-width:none}
-.ny-jan span{display:block;font:400 15px/1.6 var(--sans);color:var(--ash);margin-bottom:6px}
-.ny-jan b{font-weight:400;color:var(--gold)}
-.ny-jan a{color:inherit}
-.ny-quiet--last{align-content:center;gap:56px}
-.ny-quiet .ny-send{font:400 17px/1.6 var(--sans);max-width:none}
+.ny-quiet{text-align:center;padding:88px 28px 80px}
+.ny-quiet p{font-family:var(--serif);font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.4;max-width:20ch;margin:auto;text-wrap:balance}
+.ny-series{max-width:620px;margin:auto;padding:0 20px 72px;text-align:center}
+.ny-card{display:block;color:var(--bone);text-decoration:none}
+.ny-card img{display:block;width:100%;height:auto;margin-bottom:26px}
+.ny-card .ny-when,.ny-card .ny-lead{display:block}
+.ny-card .ny-lead{max-width:36ch;text-wrap:balance;margin:12px auto 0}
+.ny-card:hover h2{color:var(--gold)}
+.ny-go{display:inline-block;margin:28px 0 20px;padding:17px 30px;border-radius:28px;background:var(--gold);color:#14110a;font-weight:600;font-size:18px;line-height:1.2;text-decoration:none}
+.ny-go:hover{background:#e8c78f}
 .ny-send a{display:inline-block;padding:12px}
 .ny-send span{display:block;min-height:1.6em;color:var(--ash);font-size:15px}
 .ny-foot{display:flex;justify-content:center;gap:28px;padding:20px;background:var(--char);font-size:15px}
@@ -58,6 +60,6 @@ summary::-webkit-details-marker{display:none}
   h1 span{display:block}
   h2{font-size:clamp(2.6rem,4.4vw,3.8rem)}
   .ny-frame{grid-area:1/2/5/3;width:auto;height:min(calc(100vh - 88px),900px)}
-  .ny-after{grid-area:3/1;padding:22px 0 0}
+  .ny-more{grid-area:3/1;padding:0;margin-top:26px;font-size:17px}
 }
 @media print{.ny-frame,.ny-top,.ny-foot{display:none}body,html{background:#fff;color:#000}}

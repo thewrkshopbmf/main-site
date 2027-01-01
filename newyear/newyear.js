@@ -1,42 +1,63 @@
-/* /newyear/ : one tap starts a film with its sound. Nothing autoplays, loops or leads into the next film.
+/* /newyear/ : the film starts by itself without sound (browsers block sound until someone taps).
+   "Tap for sound" starts it again from the beginning with the voice. It never loops.
    Without this script the browser's own video controls still work. */
 (function () {
   'use strict';
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var videos = [].slice.call(document.querySelectorAll('.ny-frame video'));
+  var video = document.querySelector('.ny-frame video');
+  var frame = video.parentNode;
+  var bar = frame.querySelector('.ny-bar');
+  var buttons = {};
+  [].forEach.call(bar.querySelectorAll('button'), function (b) { buttons[b.getAttribute('data-do')] = b; });
+  var label = buttons.sound.querySelector('span');
+  var heard = false;      // has the film been started with sound yet?
+  var away = false;       // paused only because it was scrolled out of view
 
-  videos.forEach(function (video) {
-    var frame = video.parentNode;
-    var button = frame.querySelector('.ny-play');
-    video.controls = false;
-    button.hidden = false;
+  function play() { var p = video.play(); if (p && p.catch) p.catch(draw); }
+  function draw() {
+    frame.classList.toggle('is-muted', video.muted);
+    frame.classList.toggle('is-paused', video.paused);
+    buttons.play.setAttribute('aria-label', video.paused ? 'Play' : 'Pause');
+    label.textContent = !video.muted ? 'Turn sound off' : heard ? 'Sound on' : 'Tap for sound';
+  }
+  function sound() {
+    if (video.muted && !heard) { heard = true; video.currentTime = 0; count('sound'); video.muted = false; video.volume = 1; play(); }
+    else video.muted = !video.muted;
+    draw();
+  }
+  function toggle() { if (video.paused) play(); else video.pause(); }
 
-    function reveal() { button.hidden = true; video.controls = true; }
+  buttons.play.addEventListener('click', toggle);
+  buttons.sound.addEventListener('click', sound);
+  buttons.restart.addEventListener('click', function () { video.currentTime = 0; play(); });
+  // The first tap anywhere on the film turns the sound on; after that a tap pauses and plays.
+  video.addEventListener('click', function () { if (video.muted && !heard) sound(); else toggle(); });
+  ['play', 'pause', 'ended', 'volumechange'].forEach(function (e) { video.addEventListener(e, draw); });
 
-    button.addEventListener('click', function () {
-      video.muted = false;
-      video.volume = 1;
-      reveal();
-      var started = video.play();
-      video.focus({ preventScroll: true });
-      frame.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-      // If the browser refuses, its own controls are already showing.
-      if (started && started.catch) started.catch(function () {});
-    });
+  // Analytics: start, sound and finish, once per visit. Nothing is sent unless site-safety.js has allowed it.
+  var sent = {};
+  function count(step) {
+    if (sent[step]) return;
+    sent[step] = true;
+    if (typeof window.gtag === 'function') window.gtag('event', video.getAttribute('data-count') + '_' + step);
+  }
+  video.addEventListener('play', function () { count('start'); });
+  video.addEventListener('ended', function () { count('finish'); });
 
-    video.addEventListener('play', function () {
-      reveal();
-      videos.forEach(function (other) { if (other !== video) other.pause(); });
-    });
-    // Analytics: one start and one finish per visit, e.g. same_throne_start / same_throne_finish.
-    // Nothing is sent unless site-safety.js has allowed Analytics to load.
-    function count(step) {
-      if (typeof window.gtag === 'function') window.gtag('event', video.getAttribute('data-count') + '_' + step);
-    }
-    video.addEventListener('play', function () { count('start'); }, { once: true });
-    video.addEventListener('ended', function () { count('finish'); }, { once: true });
-    // When a film ends it simply rests on its last frame, the invitation to pray.
-  });
+  // Scrolling away pauses the film; coming back picks it up again.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (seen) {
+      var visible = seen[0].isIntersecting;
+      if (!visible && !video.paused) { away = true; video.pause(); }
+      else if (visible && away) { away = false; play(); }
+    }, { threshold: 0.15 }).observe(frame);
+  }
+
+  video.controls = false;
+  video.muted = true;
+  bar.hidden = false;
+  draw();
+  if (!calm) play();
 
   // "Send this to one person": the phone's own share sheet, or copy the link on a computer. The plain link opens a text.
   var send = document.querySelector('.ny-send a');

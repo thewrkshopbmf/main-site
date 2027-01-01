@@ -10,7 +10,7 @@
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico?v=2">
   <link rel="preload" href="/newyear/media/playfair-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/newyear/media/same-throne-poster-v3.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="/newyear/newyear.css?v=2"/>
+  <link rel="stylesheet" href="/newyear/newyear.css?v=5"/>
   <meta property="og:site_name" content="TheWrkShop"/>
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="A New Year. The Same Throne?"/>
@@ -38,7 +38,7 @@
   </script>
   <script src="/scripts/site-safety.js" defer></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N48478JV2Z');</script>
-  <script src="/newyear/newyear.js?v=3" defer></script>
+  <script src="/newyear/newyear.js?v=5" defer></script>
 </head>
 <body>
   <header class="ny-top"><a href="/">TheWrkShop</a></header>
@@ -49,16 +49,19 @@
         <h1 id="throne">A New Year. <span>The Same Throne?</span></h1>
       </div>
       <div class="ny-frame">
-        <video data-count="same_throne" controls playsinline preload="metadata" width="720" height="1280" poster="/newyear/media/same-throne-poster-v3.jpg" aria-labelledby="throne" aria-describedby="throne-note">
+        <video data-count="same_throne" controls playsinline preload="metadata" width="720" height="1280" poster="/newyear/media/same-throne-poster-v3.jpg" aria-labelledby="throne">
           <source src="/newyear/media/same-throne-v7.mp4" type="video/mp4">
           <a href="/newyear/media/same-throne-v7.mp4">Watch the video</a>
         </video>
-        <button class="ny-play" type="button" hidden aria-label="Play with sound: A New Year. The Same Throne?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Play with sound</button>
+        <div class="ny-bar" hidden>
+          <button type="button" data-do="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+          <button type="button" data-do="restart" aria-label="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.5L7 6.2l5 4.7V7.2a5.4 5.4 0 1 1-5.4 5.4H4.4A7.6 7.6 0 1 0 12 5z"/></svg></button>
+          <button type="button" data-do="sound" class="ny-sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="i-on" d="M14.5 8.2v7.6a4.3 4.3 0 0 0 0-7.6z"/></svg><span>Tap for sound</span></button>
+        </div>
       </div>
-      <div class="ny-after">
-        <p class="ny-note" id="throne-note">52 seconds, with voice and music. The words appear on screen. The silences are intentional.</p>
-        <details>
-          <summary>Read the transcript<span class="ny-sr">: A New Year. The Same Throne?</span></summary>
+      <a class="ny-more" href="#next"><span>There’s more below</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+      <!-- For screen readers only: everything here is already on screen in the film. -->
+      <div class="ny-sr" id="throne-words">
           <div class="ny-script">
             <p class="ny-cue">A man stands at a window at night, looking out over a city as distant fireworks go off. Cinematic music plays.</p>
             <p>2027. A new year.</p>
@@ -76,17 +79,21 @@
             <p class="ny-cue">The picture goes dark, and the music ends. The rest is silent.</p>
             <p>You don’t need to watch another video right now. Take the next minute and talk to our Heavenly Father about what you just heard.</p>
           </div>
-        </details>
       </div>
     </section>
 
-    <section class="ny-quiet" aria-label="Time with God">
+    <section class="ny-quiet" id="next" aria-label="Time with God">
       <p>Take the next minute and talk to our Heavenly Father.</p>
     </section>
 
-    <section class="ny-quiet ny-quiet--last" aria-label="January 2027">
-      <!-- The January collection. Its page opens Jan 1, 2027 at 12:01 am Central. -->
-      <p class="ny-jan"><span>Our January 2027 devotional collection</span> <b><a href="/who-is-on-the-throne/">Who Is on the Throne?</a></b></p>
+    <section class="ny-series" aria-labelledby="series">
+      <a class="ny-card" href="/who-is-on-the-throne/">
+        <img src="/assets/daily/wiott-2027-01-01.webp" alt="" width="1672" height="941" loading="lazy">
+        <span class="ny-when">31 days · January 2027</span>
+        <h2 id="series">Who Is on the Throne?</h2>
+        <span class="ny-lead">The greatest decision of the new year is not what you will do, but who will govern what you do.</span>
+      </a>
+      <a class="ny-go" href="/who-is-on-the-throne/day-1/">Begin with Day 1</a>
       <p class="ny-send"><a href="sms:?&amp;body=Before%20you%20decide%20what%20you%20want%20from%202027%2C%20take%20a%20moment%20with%20this.%20https%3A%2F%2Fthewrkshop.com%2Fnewyear%2F%3Fvia%3Dfriend">Send this to one person</a><span role="status"></span></p>
     </section>
   </main>
